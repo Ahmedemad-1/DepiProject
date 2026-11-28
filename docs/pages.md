@@ -73,6 +73,6 @@ All paths are inside `client/src/`.
 | `config/brand.js`, `config/photos.js` | restaurant name, tagline, address, phone, hours (one place); site photo paths. Owner: Ahmed Taher |
 | `styles/theme.css`, `layout.css`, `home.css`, `components.css`, `menu.css`, `dish-details.css`, `pages.css`, `fonts.css`, `loader.css` | the Velora design system (rules: `docs/design/ui-guidelines.md`). Do not edit. Owner: Ahmed Taher |
 | `styles/app.css` | the only place for NEW css (new class names). |
-| `../public/images/*`, `../public/fonts/*`, `../public/logo.svg` | Velora site photos, fonts and logo. Ten popular dishes now have local photos; the remaining missing files are listed in `docs/dish-photos-checklist.md`. |
+| `../public/images/*`, `../public/fonts/*`, `../public/logo.svg` | Velora site photos, fonts and logo. Dish photos are missing: add them using the names in `db.json` |
 
 Every document the project needs is listed in `docs/DELIVERABLES.md`.

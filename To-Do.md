@@ -16,7 +16,7 @@ Decisions in the repository: pickup only, small/medium/large sizes, optional ext
 
 ## Current snapshot
 
-The current branch is `feature/backend-contract`. Login/Register, Checkout, OrderTracking, and the admin dashboard/management pages have implementations. Cart, Orders, Reservation, and Profile still render placeholders. `ProtectedRoute` enforces customer/admin access in development and production; json-server itself does not enforce roles. FastAPI routers, SQLAlchemy models, and seed logic are present. API tests were added in `server/tests/test_api.py`, but `py -m pytest -q` could not run because no Python installation is available. Deployment and browser flows remain unverified. Ten popular dishes now have local photos; 59 dishes still lack local photos and 13 use remote image URLs.
+The current branch is `feature/backend-contract`. Login/Register, Checkout, OrderTracking, and the admin dashboard/management pages have implementations. Cart, Orders, Reservation, and Profile still render placeholders. `ProtectedRoute` enforces customer/admin access in development and production; json-server itself does not enforce roles. FastAPI routers, SQLAlchemy models, and seed logic are present. API tests were added in `server/tests/test_api.py`, but `py -m pytest -q` could not run because no Python installation is available. Deployment and browser flows remain unverified. Dish image coverage has not been checked record by record.
 
 ## Phase 0: Decisions
 
@@ -58,8 +58,7 @@ The current branch is `feature/backend-contract`. Login/Register, Checkout, Orde
 - [x] Dish details: sizes, extras, live unit price, add to cart, unavailable state, and not-found state are implemented in `client/src/pages/DishDetails.jsx`.
 - [x] About and NotFound pages are implemented.
 - **Optional:** Separate `CategoryTabs`, `SearchBar`, `FilterBar`, `SizeSelector`, `ExtrasSelector`, and `QuantitySelector` components are placeholders, but the corresponding browsing/customization behavior is inline in the pages. Extract them only if useful or required by the team.
-- [x] Add local photos for 10 popular dishes and record their license credits in `docs/dish-photos-checklist.md`.
-- [ ] Add the remaining 59 local dish photos listed in `docs/dish-photos-checklist.md`; 13 other dishes use remote URLs.
+- [ ] Verify dish photos against the menu data and add missing photos if needed. The image folder has site photos; dish image coverage was not checked record by record.
 - [ ] Confirm the address, phone, email, and opening hours in `client/src/config/brand.js` with the team.
 
 ## Phase 5: Login and registration
