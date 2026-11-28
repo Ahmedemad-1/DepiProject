@@ -1,9 +1,12 @@
 # API contract
 
-The frontend talks to this API. For now it is served by **json-server** from
-`server/mock/db.json`; the real backend must keep the same paths and fields.
+The frontend can use either the **json-server** mock from `server/mock/db.json` or the
+FastAPI backend. Both use the project's camelCase data fields.
 
-Base URL (dev): `http://localhost:3001` (set with `VITE_API_URL` in `client/.env`)
+Mock base URL: `http://localhost:3001` (json-server)
+
+Real backend base URL: `http://localhost:8000` (FastAPI). Set `VITE_API_MODE=real` and
+`VITE_API_URL` in `client/.env` to use it.
 
 ## Mock API (json-server) – what exists today
 | Method | Path | Purpose |
@@ -23,25 +26,53 @@ Base URL (dev): `http://localhost:3001` (set with `VITE_API_URL` in `client/.env
 | GET | `/reservations?userId=2` | My reservations |
 | PATCH | `/reservations/:id` | Admin: confirm / cancel (`status`) |
 
-## Real backend (target)
+## Real backend
 | Method | Path | Notes |
 |---|---|---|
-| POST | `/auth/register`, `/auth/login` | Returns a JWT; passwords stored hashed |
-| GET | `/menu`, `/menu/{id}` | Public |
-| POST / PUT / DELETE | `/menu`, `/menu/{id}` | Admin only |
-| POST | `/orders` | Customer; body includes the items |
+| GET | `/health` | Public; `{"status":"ok"}` |
+| POST | `/auth/register` | Public; creates a customer and returns a token + safe user; 201, 409 duplicate email |
+| POST | `/auth/login` | Public; returns a token + safe user; 401 for invalid credentials |
+| GET | `/categories` | Public; includes optional `description` and `image` |
+| GET | `/settings` | Public; returns the settings object from `server/mock/db.json` |
+| GET | `/menu` | Public; filters: `categoryId`, `isVegetarian`, `q` |
+| GET | `/menu/{id}` | Public; 404 when missing |
+| POST | `/menu` | Admin; creates a dish; 201 |
+| PUT / PATCH | `/menu/{id}` | Admin; replace or partially update a dish |
+| DELETE | `/menu/{id}` | Admin; 204; old order lines keep their copied name and price |
+| POST | `/orders` | Customer; nested items; server computes every price and total; 201 |
 | GET | `/orders` | Customer: own orders. Admin: all orders |
-| PATCH | `/orders/{id}/status` | Admin only |
-| POST | `/reservations` | Customer |
+| GET | `/orders/{id}` | Owner or admin; includes nested `items`; 403 for another customer |
+| PATCH | `/orders/{id}/status` | Admin advances status or cancels while `received`; owner may cancel their own order while `received` |
+| POST | `/reservations` | Customer; starts as `pending`; 201 |
 | GET | `/reservations` | Customer: own. Admin: all |
-| PATCH | `/reservations/{id}` | Admin only |
+| PATCH | `/reservations/{id}` | Admin confirms/cancels; owner may cancel their own pending reservation |
 
-Differences from the mock (menu path, nested order items, JWT) will be listed here when the backend is built.
+All protected routes require `Authorization: Bearer <token>`. Missing or invalid tokens return 401; customer access to admin-only actions returns 403. The real API nests `items` in an order and uses JWT authentication; the mock keeps order items in a separate `orderItems` collection. The frontend adapter handles these differences.
+
+Registration and login return `{ "accessToken": "...", "tokenType": "bearer", "user": { "id", "name", "email", "phone", "role" } }`. Passwords and password hashes are never included in responses.
+
+### Real order request
+```json
+{
+  "pickupTime": "2026-11-30T18:30:00",
+  "paymentMethod": "cash",
+  "items": [
+    { "menuItemId": 117, "quantity": 2, "size": "medium", "extras": [] }
+  ]
+}
+```
+
+The API ignores client-supplied user IDs, prices, and totals. It checks availability, supported sizes and extras, then returns the computed order with nested `items`. Card numbers, expiry dates, and CVVs are not accepted by this API. `card_demo` is only a payment-method label.
+
+Validation errors use FastAPI's JSON `detail`; business-rule errors use a clear string detail. Common statuses are 400 (invalid business input), 401 (not signed in), 403 (not allowed), 404 (missing record), 409 (conflict or invalid state transition), and 422 (request validation).
 
 ## Additions made by the Velora merge (backward compatible)
-- `categories[].description` (string, optional, may be empty): short line shown on the Home category cards and above a category on the Menu page. Only "Desserts" has text (taken from Velora). The backend (`server/schema.sql`, `models`, `schemas`) does not have this column yet: add it as a nullable text column, or ignore it (the website works without it).
-- `categories[].image` (string, optional): photo for the Home category card (a URL or `/images/...` path). Only Velora's categories have one.
-- `menuItems[].imageSquare` (string, optional): a second, square photo used by the Home showcase and the dish page; when missing the website uses `image`. Dishes that have it are the ones the Home showcase rotates through.
+- `categories[].description` (string, optional, may be empty): short line shown on category cards and the Menu page.
+- `categories[].image` (string, optional): photo for a category card (a URL or `/images/...` path).
+- `menuItems[].imageSquare` (string, optional): a second, square photo; when missing the website uses `image`.
+- `menuItems[].descriptionAr` (string, optional) and `menuItems[].availableSizes` (array of supported size names): these fields are present in the mock data and are retained by the real API.
+- Each `availableSizes` array lists the sizes that dish actually offers; it can contain one or more of `small`, `medium`, and `large`.
+- SQL stores these JSON field names in snake_case columns: `categories.description`, `categories.image`, `menu_items.description_ar`, `menu_items.image_square`, and `menu_items.available_sizes`. `available_sizes` stores a JSON array of size names.
 - **Velora's 13 original dishes were added to `menuItems`** (ids 117-129, in Velora's order) with their original names, descriptions, vegetarian flags and Unsplash photo URLs, plus 7 categories (ids 13-19: Starters, Salads, Pizza, Pasta, Burgers, Main Courses, Drinks). Velora's "Desserts" dish went into the existing Desserts category (id 9). Extras per category are Velora's original ones. `nameAr` and `descriptionAr` are empty strings (no translation was invented).
 - **Currency is now US dollars.** `settings.currency` = "USD". Velora's 13 dishes keep their original dollar prices. The original dishes, their extras and the 4 sample orders were converted from EGP at a flat **50 EGP = $1** (`price / 50`, 2 decimals), so most Egyptian dishes cost under $5 (range $0.20 to $19). Edit any price in `db.json` or with the menu editor. Prices may have cents; unit price is rounded to cents.
 - `settings.restaurantName` is now `"VELORA"`.

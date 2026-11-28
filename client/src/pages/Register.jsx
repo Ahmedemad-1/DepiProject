@@ -5,6 +5,7 @@
  */
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import FormInput from "../components/FormInput.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { sitePhoto } from "../config/photos.js";
@@ -97,10 +98,19 @@ export default function Register() {
       });
       login(user);
       navigate("/", { replace: true });
-    } catch {
-      setFormError(
-        "We couldn’t create your account. Check your connection and try again.",
-      );
+    } catch (error) {
+      if (error.status === 409) {
+        setErrors((current) => ({
+          ...current,
+          email:
+            "An account already uses this email. Sign in or use another email.",
+        }));
+        document.getElementById("register-email")?.focus();
+      } else {
+        setFormError(
+          "We couldn’t create your account. Check your connection and try again.",
+        );
+      }
     } finally {
       setSubmitting(false);
     }
@@ -109,114 +119,114 @@ export default function Register() {
   return (
     <main id="main">
       <section
-        className="page-head login-head"
-        style={{ "--photo": `url(${sitePhoto.hero[3]})` }}
+        className="page-head auth-page-head"
+        style={{ "--photo": `url(${sitePhoto.authHead})` }}
+        aria-labelledby="register-title"
       >
         <div className="container">
           <p className="tag">A place at the table</p>
-          <h1>Make yourself at home</h1>
+          <h1 id="register-title">Make yourself at home</h1>
           <p className="lead">
-            Create an account to order and reserve with ease.
+            Create your account and make every visit easier.
           </p>
         </div>
       </section>
-      <section className="sec login-section">
+      <section className="sec auth-section">
         <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-lg-5 d-none d-lg-flex">
-              <aside className="login-aside">
-                <span className="login-aside-mark" aria-hidden="true">
-                  ✳
-                </span>
-                <p className="tag">Good food, good company</p>
-                <h2>Your next favorite meal is waiting.</h2>
-                <p className="muted">
-                  Create your account to keep track of orders and plan your next
-                  visit.
-                </p>
-              </aside>
-            </div>
-            <div className="col-md-8 col-lg-5">
-              <div className="form-card login-card">
-                <p className="login-card-kicker">Get started</p>
-                <h2 className="sm mb-4">Create your account</h2>
-                <form onSubmit={submit} noValidate>
-                  <div className="d-grid gap-3">
-                    <FormInput
-                      id="register-name"
-                      label="Name"
-                      name="name"
-                      value={values.name}
-                      onChange={changeValue}
-                      error={errors.name}
-                      autoComplete="name"
-                    />
-                    <FormInput
-                      id="register-email"
-                      label="Email"
-                      name="email"
-                      type="email"
-                      value={values.email}
-                      onChange={changeValue}
-                      error={errors.email}
-                      autoComplete="email"
-                      inputMode="email"
-                    />
-                    <FormInput
-                      id="register-phone"
-                      label="Phone"
-                      name="phone"
-                      type="tel"
-                      value={values.phone}
-                      onChange={changeValue}
-                      error={errors.phone}
-                      autoComplete="tel"
-                      inputMode="tel"
-                      placeholder="01XXXXXXXXX"
-                    />
-                    <FormInput
-                      id="register-password"
-                      label="Password"
-                      name="password"
-                      type="password"
-                      value={values.password}
-                      onChange={changeValue}
-                      error={errors.password}
-                      autoComplete="new-password"
-                      minLength={6}
-                    />
-                    <FormInput
-                      id="register-confirmPassword"
-                      label="Confirm password"
-                      name="confirmPassword"
-                      type="password"
-                      value={values.confirmPassword}
-                      onChange={changeValue}
-                      error={errors.confirmPassword}
-                      autoComplete="new-password"
-                      minLength={6}
-                    />
-                  </div>
-                  <div className="form-foot">
-                    <button
-                      type="submit"
-                      className="btn-solid"
-                      disabled={submitting}
-                    >
-                      {submitting ? "Creating account…" : "Create Account"}
-                    </button>
-                    <p className="mb-0">
-                      Already registered? <Link to="/login">Sign in</Link>
-                    </p>
-                  </div>
-                  {formError && (
-                    <p className="form-error" role="alert">
-                      {formError}
-                    </p>
-                  )}
-                </form>
+          <div
+            className="form-card auth-card auth-card-register"
+            id="auth-form"
+          >
+            <p className="auth-card-kicker">Join us</p>
+            <h2 className="auth-card-title">Set your place.</h2>
+            <p className="auth-card-copy">Add a few details to get started.</p>
+            <form onSubmit={submit} noValidate>
+              <div className="row g-3 auth-register-fields">
+                <div className="col-md-6">
+                  <FormInput
+                    id="register-name"
+                    label="Name"
+                    name="name"
+                    value={values.name}
+                    onChange={changeValue}
+                    error={errors.name}
+                    autoComplete="name"
+                  />
+                </div>
+                <div className="col-md-6">
+                  <FormInput
+                    id="register-email"
+                    label="Email address"
+                    name="email"
+                    type="email"
+                    value={values.email}
+                    onChange={changeValue}
+                    error={errors.email}
+                    autoComplete="email"
+                    inputMode="email"
+                  />
+                </div>
+                <div className="col-12">
+                  <FormInput
+                    id="register-phone"
+                    label="Mobile number"
+                    name="phone"
+                    type="tel"
+                    value={values.phone}
+                    onChange={changeValue}
+                    error={errors.phone}
+                    autoComplete="tel"
+                    inputMode="tel"
+                    placeholder="01XXXXXXXXX"
+                  />
+                </div>
+                <div className="col-md-6">
+                  <FormInput
+                    id="register-password"
+                    label="Password"
+                    name="password"
+                    type="password"
+                    value={values.password}
+                    onChange={changeValue}
+                    error={errors.password}
+                    autoComplete="new-password"
+                    minLength={6}
+                  />
+                </div>
+                <div className="col-md-6">
+                  <FormInput
+                    id="register-confirmPassword"
+                    label="Confirm password"
+                    name="confirmPassword"
+                    type="password"
+                    value={values.confirmPassword}
+                    onChange={changeValue}
+                    error={errors.confirmPassword}
+                    autoComplete="new-password"
+                    minLength={6}
+                  />
+                </div>
               </div>
-            </div>
+              {formError && (
+                <p className="form-error" role="alert">
+                  {formError}
+                </p>
+              )}
+              <div className="auth-form-foot">
+                <button
+                  type="submit"
+                  className="btn-solid auth-submit"
+                  disabled={submitting}
+                >
+                  {submitting ? "Creating account…" : "Create account"}
+                  {!submitting && <ArrowRight size={16} aria-hidden="true" />}
+                </button>
+                <p className="auth-switch">
+                  Already have an account?{" "}
+                  <Link to="/login#auth-form">Sign in</Link>
+                </p>
+              </div>
+            </form>
           </div>
         </div>
       </section>

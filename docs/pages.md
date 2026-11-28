@@ -1,10 +1,8 @@
 # Pages, files, and owners
 
-Every page and component below **already exists as a placeholder file** with a comment at the top
-that lists what to build, which API functions to use, and the rules to follow.
-To work on a page: open its file, read the header comment, paste or write your code,
-and delete the lines between `PLACEHOLDER (delete from here)` and `PLACEHOLDER (to here)`.
-All routes are already registered in `client/src/App.jsx`.
+Every page and component below already exists. Some are implemented and some remain
+placeholders; check the current file before editing. All routes are already registered in
+`client/src/App.jsx`.
 
 Owners are suggestions (see `CLAUDE.md` section 3). Change the `OWNER` line in a file if the team reassigns it.
 
@@ -19,15 +17,15 @@ All paths are inside `client/src/`.
 | `/cart` | `pages/Cart.jsx` | Shorouk |
 | `/about` | `pages/About.jsx` (**built**, Velora page) | Ahmed Taher |
 | `/contact` | `pages/Contact.jsx` (**built**, Velora page; EXTRA route that Nocturne did not have) | Ahmed Taher / Heba Talaat |
-| `/login` | `pages/Login.jsx` | Heba Talaat |
-| `/register` | `pages/Register.jsx` | Heba Talaat |
+| `/login` | `pages/Login.jsx` (**built**: mock login or JWT login through the API service) | Heba Talaat |
+| `/register` | `pages/Register.jsx` (**built**: mock registration or JWT registration through the API service) | Heba Talaat |
 | `*` (404) | `pages/NotFound.jsx` (**built**) | Ahmed Taher |
 
 ## Customer pages (login required)
 | Route | File | Suggested owner |
 |---|---|---|
 | `/reservation` | `pages/Reservation.jsx` | Heba Talaat |
-| `/checkout` | `pages/Checkout.jsx` | Shorouk |
+| `/checkout` | `pages/Checkout.jsx` (**built**: sends order items together; API service adapts to mock/real API) | Shorouk |
 | `/orders` | `pages/Orders.jsx` | Shorouk |
 | `/orders/:id` | `pages/OrderTracking.jsx` | Shorouk |
 | `/profile` | `pages/Profile.jsx` | Heba Talaat |
@@ -56,15 +54,15 @@ All paths are inside `client/src/`.
 | `FormInput.jsx` | Login, Register, Reservation, Checkout | Heba Talaat |
 | `DishForm.jsx`, `ConfirmModal.jsx` | ManageMenu, Profile | Heba Talaat |
 | `Loader.jsx`, `ErrorMessage.jsx` | any page that loads data (**built**, Velora style) | Shared |
-| `PagePlaceholder.jsx` | placeholders only, Velora-styled (delete when everything is built) | – |
+| `PagePlaceholder.jsx` | temporary Velora-styled content used by unfinished pages | – |
 
 ## Context, services, utils
 | File | What it is |
 |---|---|
-| `context/AuthContext.jsx` | Working base: `useAuth()` gives `{ user, login, logout }` (saved in localStorage). Owner: Heba Talaat |
+| `context/AuthContext.jsx` | `useAuth()` gives `{ user, login, logout }`; user state is saved in localStorage and the API service manages the JWT separately. Owner: Heba Talaat |
 | `context/CartContext.jsx` | **Working** (implemented during the merge): `useCart()` gives `{ items, itemCount, total, addItem, updateQuantity, removeItem, clearCart }`, saved in localStorage. Shorouk: review it and build Cart, Checkout, Orders on top. |
 | `hooks/useMenu.js` | loads dishes + categories once (Home, Menu, showcase, DishDetails) |
-| `services/api.js` | All network calls (already has the functions every page needs) |
+| `services/api.js` | All network calls; selects json-server or FastAPI with `VITE_API_MODE` and maps the API differences |
 | `utils/formatPrice.js` | `formatPrice()`, `calcUnitPrice()`, `SIZE_MULTIPLIERS` |
 | `utils/cart.js` | `makeLineId()` (same dish + size + extras = same cart line) |
 | `utils/links.js`, `utils/splash.js` | `telHref()`; hides the loading splash (from Velora) |

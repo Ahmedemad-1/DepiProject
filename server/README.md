@@ -1,23 +1,57 @@
 # Server (backend + database)
 
-**Owner:** Ahmed Emad. **Status:** placeholder files created, backend not built yet.
-**Stack:** PROPOSED Python + FastAPI + SQLite (not final). If you pick Node/Express instead,
-delete `app/`, `seed.py`, `requirements.txt` and create the Express equivalents.
+**Owner:** Ahmed Emad. **Stack:** Python + FastAPI + SQLite + SQLAlchemy.
 
-Until the real backend is ready, the frontend uses the mock API:
+The frontend can use either the real API or the mock API:
 `server/mock/db.json` served by json-server (see `client/README.md`).
 
 ## The contract
-The real backend must expose the **same data shape** as the mock API, documented in `docs/api.md`,
-so the frontend only changes `VITE_API_URL` (and the few paths listed as different in `docs/api.md`).
+The real backend retains the mock data's camelCase fields. The frontend selects it with
+`VITE_API_MODE=real` and uses the endpoint differences documented in `docs/api.md`.
 
-## Files (each one starts with a comment that says what to do)
+## Run the backend locally
+
+Requirements: Python 3.10 or newer.
+
+### Windows PowerShell
+
+```powershell
+cd server
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+python seed.py
+uvicorn app.main:app --reload
+```
+
+### macOS / Linux
+
+```bash
+cd server
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
+python seed.py
+uvicorn app.main:app --reload
+```
+
+The API runs at `http://localhost:8000`; interactive documentation is at
+`http://localhost:8000/docs`. Keep the server terminal open. `seed.py` upserts the mock
+records and hashes demo passwords; it does not clear unrelated rows. Do not commit `.env`
+or the generated SQLite database.
+
+To keep using json-server, follow the frontend steps in `client/README.md`. For FastAPI,
+set `VITE_API_MODE=real` and `VITE_API_URL=http://localhost:8000` in `client/.env`.
+
+## Files
 ```
 server/
 ├── mock/db.json            mock database for json-server (82 dishes, demo users, sample orders)
 ├── schema.sql              relational schema (SQLite)
 ├── seed.py                 loads mock/db.json into the real database (hash the passwords!)
-├── requirements.txt        Python packages (proposed)
+├── requirements.txt        Python packages used by the backend
 ├── .env.example            settings template (copy to .env)
 ├── app/
 │   ├── main.py             FastAPI app, CORS, routers
@@ -31,11 +65,13 @@ server/
 └── tests/test_api.py       automated API tests (optional)
 ```
 
-## Planned work order
-1. Tables from `schema.sql` and `seed.py` (by 6 Nov)
-2. Auth + menu endpoints (by 13 Nov)
-3. Orders + reservations + admin endpoints (by 20 Nov)
-4. API documentation (FastAPI generates it at `/docs`), deployment, tests (by 30 Nov)
+## Implemented backend features
+- SQLite models and idempotent seed data import with hashed passwords.
+- JWT registration/login and role checks for admin routes.
+- Public category, settings, and menu reads; admin menu management.
+- Server-priced pickup orders with ownership checks and status transitions.
+- Reservations with date, hours, party-size, duplicate, and access checks.
+- FastAPI interactive docs at `/docs`.
 
 ## Demo-data warning
 Passwords in `mock/db.json` are plain text on purpose (mock API only). The real backend must store hashes.

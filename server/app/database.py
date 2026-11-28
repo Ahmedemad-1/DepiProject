@@ -1,14 +1,32 @@
-"""
-FILE    : server/app/database.py
-OWNER   : Ahmed Emad
-STACK   : PROPOSED Python + FastAPI + SQLite. If you choose Node/Express instead,
-          delete the server/app folder and replace these files with the Express equivalents.
-PURPOSE : Database connection and session (SQLite via SQLAlchemy).
+"""SQLite engine, shared SQLAlchemy metadata, and request-scoped sessions."""
 
-TODO:
-  1. Create the engine from DATABASE_URL (default sqlite:///./restaurant.db).
-  2. Create SessionLocal and the Base class for models.
-  3. Provide get_db() that opens and closes a session per request.
+from collections.abc import Generator
 
-Remove this PLACEHOLDER note when the file is real. Follow docs/api.md and CLAUDE.md section 12.
-"""
+from sqlalchemy import create_engine, event
+from sqlalchemy.orm import Session, sessionmaker
+
+from app.config import settings
+from app.models import Base
+
+
+connect_args = {"check_same_thread": False} if settings.database_url.startswith("sqlite") else {}
+engine = create_engine(settings.database_url, connect_args=connect_args)
+
+
+if settings.database_url.startswith("sqlite"):
+    @event.listens_for(engine, "connect")
+    def enable_sqlite_foreign_keys(connection, _record):
+        cursor = connection.cursor()
+        cursor.execute("PRAGMA foreign_keys=ON")
+        cursor.close()
+
+
+SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
+
+
+def get_db() -> Generator[Session, None, None]:
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
