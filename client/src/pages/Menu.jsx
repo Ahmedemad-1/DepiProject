@@ -103,8 +103,8 @@ export default function Menu() {
         <div className="container">
           <h1>Our Menu</h1>
           <p className="lead">
-            Seasonal plates, fresh pasta and wood-fired favourites. Choose a
-            course or search for a dish.
+            Browse Egyptian favorites, grilled dishes, pizza, pasta, burgers,
+            desserts, and drinks. Filter by category or search for a dish.
           </p>
         </div>
       </section>

@@ -5,8 +5,7 @@
  * PURPOSE : Landing page: hero, rotating dish showcase, categories, about teaser, booking call-to-action.
  * ORIGIN  : Velora design by [FRIEND'S NAME]; data and rules from the Nocturne system.
  * DATA    : categories and dishes from useMenu() (services/api.js). Copy is Velora's.
- * TODO    : the hero/about text still describes a wood-fired, pasta-led Italian menu while the
- *           database menu is Egyptian. The team must align the copy with the real menu.
+ * COPY    : describes the current menu and pickup / reservation options.
  */
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -35,9 +34,8 @@ export default function Home() {
           <p className="tag">{BRAND.tagline}</p>
           <h1>A Taste Worth Remembering</h1>
           <p className="lead">
-            {BRAND.name} brings seasonal ingredients, wood fired heat and
-            unhurried service to one warm table. Come hungry, stay for the
-            evening.
+            Explore Egyptian favorites alongside pizza, pasta, burgers, grilled
+            dishes, desserts, and drinks. Choose pickup or reserve a table.
           </p>
           <div className="d-grid d-sm-flex flex-wrap gap-3">
             <Link to="/menu" className="btn-solid">
@@ -102,21 +100,18 @@ export default function Home() {
               </div>
             </div>
             <div className="col-md-7 col-lg-6 about-offset">
-              <h2 id="about-h">Cooked slowly, served warmly</h2>
+              <h2 id="about-h">A menu made for the table</h2>
               <p>
-                {BRAND.name} began with a simple idea: a restaurant should feel
-                like the best table at a friend’s house. Our kitchen cooks with
-                seasonal produce from nearby growers, pasta rolled every morning
-                and a wood-fired oven that never rests.
+                The {BRAND.name} menu brings together Egyptian favorites,
+                grilled dishes, pizza, pasta, burgers, desserts, and drinks.
+                Browse each dish and its available options.
               </p>
               <p className="muted">
-                Every plate starts with ingredients we’d happily serve at home:
-                this year’s olive oil, aged beef from trusted farms, herbs cut
-                the same day. The room is candlelit, the pace is relaxed, and
-                the team knows the menu by heart.
+                Choose pickup or use the reservation form to request a table.
+                Some dishes offer different sizes or optional extras.
               </p>
               <Link to="/about" className="btn-solid mt-4">
-                Discover our story{" "}
+                About {BRAND.name}{" "}
                 <ArrowRight className="arrow" size={16} aria-hidden="true" />
               </Link>
             </div>
@@ -129,7 +124,8 @@ export default function Home() {
         <div className="container">
           <h2 id="reserve">Make your evening special</h2>
           <p className="mx-auto mb-4" style={{ maxWidth: 520 }}>
-            Book a table for dinner or a celebration. We’ll keep the candle lit.
+            Plan your visit with a table reservation, or browse the menu to
+            choose a pickup order.
           </p>
           <Link to="/reservation" className="btn-solid">
             Book a Table

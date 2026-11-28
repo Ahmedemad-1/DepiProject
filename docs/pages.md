@@ -14,7 +14,7 @@ All paths are inside `client/src/`.
 | `/` | `pages/Home.jsx` (**built**: Velora hero, dish showcase, categories, about, booking band; data from the API) | Ahmed Taher |
 | `/menu` | `pages/Menu.jsx` (**built**: tabs, search, price band in USD, vegetarian switch) | Ahmed Taher |
 | `/menu/:id` | `pages/DishDetails.jsx` (**built**: size, extras, quantity, Add to Cart) | Ahmed Taher |
-| `/cart` | `pages/Cart.jsx` | Shorouk |
+| `/cart` | `pages/Cart.jsx` (**placeholder**) | Shorouk |
 | `/about` | `pages/About.jsx` (**built**, Velora page) | Ahmed Taher |
 | `/contact` | `pages/Contact.jsx` (**built**, Velora page; EXTRA route that Nocturne did not have) | Ahmed Taher / Heba Talaat |
 | `/login` | `pages/Login.jsx` (**built**: mock login or JWT login through the API service) | Heba Talaat |
@@ -24,26 +24,26 @@ All paths are inside `client/src/`.
 ## Customer pages (login required)
 | Route | File | Suggested owner |
 |---|---|---|
-| `/reservation` | `pages/Reservation.jsx` | Heba Talaat |
-| `/checkout` | `pages/Checkout.jsx` (**built**: sends order items together; API service adapts to mock/real API) | Shorouk |
-| `/orders` | `pages/Orders.jsx` | Shorouk |
-| `/orders/:id` | `pages/OrderTracking.jsx` | Shorouk |
-| `/profile` | `pages/Profile.jsx` | Heba Talaat |
+| `/reservation` | `pages/Reservation.jsx` (**placeholder**) | Heba Talaat |
+| `/checkout` | `pages/Checkout.jsx` (**implemented**: sends order items together; API service adapts to mock/real API; needs browser verification) | Shorouk |
+| `/orders` | `pages/Orders.jsx` (**placeholder**) | Shorouk |
+| `/orders/:id` | `pages/OrderTracking.jsx` (**implemented; needs browser verification**) | Shorouk |
+| `/profile` | `pages/Profile.jsx` (**placeholder**) | Heba Talaat |
 
 ## Admin pages (role = admin)
 | Route | File | Suggested owner |
 |---|---|---|
-| `/admin` | `pages/admin/Dashboard.jsx` | Heba Talaat |
-| `/admin/menu` | `pages/admin/ManageMenu.jsx` | Heba Talaat |
-| `/admin/orders` | `pages/admin/ManageOrders.jsx` | Heba Talaat |
-| `/admin/reservations` | `pages/admin/ManageReservations.jsx` | Heba Talaat |
+| `/admin` | `pages/admin/Dashboard.jsx` (**implemented; needs browser verification**) | Heba Talaat |
+| `/admin/menu` | `pages/admin/ManageMenu.jsx` (**implemented; needs browser verification**) | Heba Talaat |
+| `/admin/orders` | `pages/admin/ManageOrders.jsx` (**implemented; needs browser verification**) | Heba Talaat |
+| `/admin/reservations` | `pages/admin/ManageReservations.jsx` (**implemented; needs browser verification**) | Heba Talaat |
 
 ## Components (`components/`)
 | File | Used by | Suggested owner |
 |---|---|---|
 | `Layout.jsx`, `Navbar.jsx`, `Footer.jsx`, `Logo.jsx`, `BrandLink.jsx`, `AddressLink.jsx`, `Email.jsx` | every page (**built**: Velora look, links by role, cart count, mobile menu) | Shared (Ahmed Taher) |
 | `Img.jsx`, `Dropdown.jsx`, `HeroBackdrop.jsx`, `MenuShowcase.jsx`, `WaitingTable.jsx` | Velora building blocks (**built**) | Ahmed Taher |
-| `ProtectedRoute.jsx` | route guard (**`BYPASS_AUTH = true` in development only**; always enforced in a production build) | Heba Talaat |
+| `ProtectedRoute.jsx` | route guard (checks login and admin role in development and production) | Heba Talaat |
 | `DishCard.jsx` | Home, Menu (**built**) | Ahmed Taher |
 | `CategoryTabs.jsx`, `SearchBar.jsx`, `FilterBar.jsx` | Menu (placeholders: Velora's Menu page already does this inline) | Ahmed Taher |
 | `SizeSelector.jsx`, `ExtrasSelector.jsx` | DishDetails (placeholders: done inline in the Velora page) | Ahmed Taher |
@@ -60,7 +60,7 @@ All paths are inside `client/src/`.
 | File | What it is |
 |---|---|
 | `context/AuthContext.jsx` | `useAuth()` gives `{ user, login, logout }`; user state is saved in localStorage and the API service manages the JWT separately. Owner: Heba Talaat |
-| `context/CartContext.jsx` | **Working** (implemented during the merge): `useCart()` gives `{ items, itemCount, total, addItem, updateQuantity, removeItem, clearCart }`, saved in localStorage. Shorouk: review it and build Cart, Checkout, Orders on top. |
+| `context/CartContext.jsx` | **Working**: `useCart()` gives `{ items, itemCount, total, addItem, updateQuantity, removeItem, clearCart }`, saved in localStorage. Shorouk: review it and build Cart and Orders on top. |
 | `hooks/useMenu.js` | loads dishes + categories once (Home, Menu, showcase, DishDetails) |
 | `services/api.js` | All network calls; selects json-server or FastAPI with `VITE_API_MODE` and maps the API differences |
 | `utils/formatPrice.js` | `formatPrice()`, `calcUnitPrice()`, `SIZE_MULTIPLIERS` |
@@ -73,6 +73,6 @@ All paths are inside `client/src/`.
 | `config/brand.js`, `config/photos.js` | restaurant name, tagline, address, phone, hours (one place); site photo paths. Owner: Ahmed Taher |
 | `styles/theme.css`, `layout.css`, `home.css`, `components.css`, `menu.css`, `dish-details.css`, `pages.css`, `fonts.css`, `loader.css` | the Velora design system (rules: `docs/design/ui-guidelines.md`). Do not edit. Owner: Ahmed Taher |
 | `styles/app.css` | the only place for NEW css (new class names). |
-| `../public/images/*`, `../public/fonts/*`, `../public/logo.svg` | Velora site photos, fonts and logo. Dish photos are missing: add them using the names in `db.json` |
+| `../public/images/*`, `../public/fonts/*`, `../public/logo.svg` | Velora site photos, fonts and logo. Ten popular dishes now have local photos; the remaining missing files are listed in `docs/dish-photos-checklist.md`. |
 
 Every document the project needs is listed in `docs/DELIVERABLES.md`.
