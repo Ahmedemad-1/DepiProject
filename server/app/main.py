@@ -1,16 +1,37 @@
-"""
-FILE    : server/app/main.py
-OWNER   : Ahmed Emad
-STACK   : PROPOSED Python + FastAPI + SQLite. If you choose Node/Express instead,
-          delete the server/app folder and replace these files with the Express equivalents.
-PURPOSE : Creates the FastAPI app, enables CORS, and includes all routers.
+"""FastAPI application setup, CORS, database tables, and route registration."""
 
-TODO:
-  1. Create the FastAPI() app with a title.
-  2. Allow CORS for http://localhost:5173 and the deployed frontend URL (from config.py).
-  3. Include the routers from app/routers/.
-  4. Create the tables on startup (or via seed.py).
-  5. Add GET /health that returns {"status": "ok"}.
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
-Remove this PLACEHOLDER note when the file is real. Follow docs/api.md and CLAUDE.md section 12.
-"""
+from app.config import settings
+from app.database import Base, engine
+from app.routers import auth, categories, menu, orders, reservations, settings as settings_router
+
+
+app = FastAPI(title="VELORA Restaurant API", version="1.0.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allow_headers=["Authorization", "Content-Type"],
+)
+
+
+@app.on_event("startup")
+def create_database_tables():
+    Base.metadata.create_all(bind=engine)
+
+
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
+
+
+app.include_router(auth.router)
+app.include_router(categories.router)
+app.include_router(settings_router.router)
+app.include_router(menu.router)
+app.include_router(orders.router)
+app.include_router(reservations.router)

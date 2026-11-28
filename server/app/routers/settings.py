@@ -1,12 +1,26 @@
-"""
-FILE    : server/app/routers/settings.py
-OWNER   : Ahmed Emad
-STACK   : PROPOSED Python + FastAPI + SQLite. If you choose Node/Express instead,
-          delete the server/app folder and replace these files with the Express equivalents.
-PURPOSE : GET /settings (opening hours, size multipliers, statuses).
+"""Public settings endpoint backed by the project's mock data source."""
 
-TODO:
-  1. Return the same settings object as server/mock/db.json (small 0.7, medium 1, large 1.2).
+import json
+from pathlib import Path
 
-Remove this PLACEHOLDER note when the file is real. Follow docs/api.md and CLAUDE.md section 12.
-"""
+from fastapi import APIRouter, HTTPException
+
+from app.schemas import SettingsOut
+
+
+router = APIRouter(tags=["settings"])
+MOCK_DB_PATH = Path(__file__).resolve().parents[2] / "mock" / "db.json"
+
+
+def load_settings() -> dict:
+    try:
+        with MOCK_DB_PATH.open(encoding="utf-8") as mock_file:
+            data = json.load(mock_file)
+    except (OSError, json.JSONDecodeError):
+        raise HTTPException(status_code=500, detail="Settings data could not be loaded") from None
+    return data["settings"]
+
+
+@router.get("/settings", response_model=SettingsOut)
+def get_settings():
+    return load_settings()

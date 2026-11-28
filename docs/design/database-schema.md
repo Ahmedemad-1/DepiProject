@@ -20,6 +20,8 @@ The physical schema is `server/schema.sql` (SQLite). The diagram is `docs/design
 | id | integer, primary key | |
 | name | text | required, unique |
 | name_ar | text | Arabic name |
+| description | text | optional category description |
+| image | text | optional category image path or URL |
 
 ### menu_items
 | Column | Type | Notes |
@@ -28,8 +30,11 @@ The physical schema is `server/schema.sql` (SQLite). The diagram is `docs/design
 | category_id | integer, foreign key | to categories.id, required |
 | name, name_ar | text | |
 | description | text | |
+| description_ar | text | optional Arabic description |
 | base_price | real | 0 or more; this is the medium size price |
 | image | text | path such as `/images/margherita-pizza.jpg` |
+| image_square | text | optional square image path or URL |
+| available_sizes | text | JSON array of supported size names; defaults to all three sizes |
 | is_vegetarian | integer | 0 or 1 |
 | is_available | integer | 0 or 1; unavailable dishes cannot be ordered |
 
@@ -74,6 +79,8 @@ The physical schema is `server/schema.sql` (SQLite). The diagram is `docs/design
 | phone, note | text | |
 | status | text | `pending`, `confirmed`, `cancelled` |
 
+SQLite also has a partial unique index on `(user_id, date, time)` for rows whose status is `pending`, so a customer cannot create two pending reservations for the same slot.
+
 ## Price rule
 Unit price = `base_price x size multiplier + selected extras`, rounded to cents (US dollars), with multipliers small 0.7, medium 1, large 1.2 (from `settings`, which is a fixed object in the API and not a table). The server must recompute the price and ignore the total sent by the browser.
 
@@ -84,3 +91,4 @@ Unit price = `base_price x size multiplier + selected extras`, rounded to cents 
 - **Two deliberate copies.** `order_items.name` and `order_items.price` copy values from the menu, and `order_items.extras` is a JSON list of names. This breaks strict normalization on purpose: an order is a record of what was sold, so later menu edits must not change old orders.
 - **Settings are not a table.** Opening hours, size multipliers, and status lists change rarely and live in one fixed object returned by `GET /settings`.
 - **Naming.** The database uses snake_case (`base_price`); the API and the mock file use camelCase (`basePrice`). The backend converts between them.
+- Optional category descriptions/images and dish descriptions, square images, and available sizes are retained from the mock data.

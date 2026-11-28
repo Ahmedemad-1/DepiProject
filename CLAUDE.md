@@ -49,7 +49,7 @@ Shared files (Navbar, Footer, `App.jsx` routes, `services/api.js`, `utils/*`) ar
 
 - Login is **required** to checkout, reserve, and view orders. Visitors can browse and fill a cart.
 - **Pickup only.** No delivery, no address, no delivery fee.
-- **Every dish has 3 sizes**: small / medium / large. **Some dishes** also have optional extras.
+- Dishes offer one or more of the sizes small / medium / large; `availableSizes` is the source of truth for each dish. **Some dishes** also have optional extras.
 - Admin lives **inside the same site** under protected `/admin/*` routes.
 - Payment is **demo only** (cash on pickup, or a fake card form). Never process or store real card data.
 - Data comes from **json-server now**, and from the real backend later. Switching must only require changing `VITE_API_URL`.
@@ -64,7 +64,7 @@ Shared files (Navbar, Footer, `App.jsx` routes, `services/api.js`, `utils/*`) ar
 - Fonts: **Lora** (headings) and **Sora** (body), self-hosted woff2 files in `client/public/fonts` (declared in `src/styles/fonts.css`). Do not add Google Fonts links. Icons: `lucide-react`.
 - State: `useState`, `useEffect`, and React **Context** for cart and auth.
 - **json-server `0.17.4`** (pinned on purpose: newer versions behave differently) as the temporary API.
-- Backend (Ahmed Emad): Python + FastAPI + SQLite is the proposal; Node + Express is the alternative. **Not final** – ask Ahmed Emad before assuming.
+- Backend (Ahmed Emad): Python + FastAPI + SQLite + SQLAlchemy.
 - Lint: `npm run lint` (oxlint). Design: Figma. Hosting: Netlify or Vercel for the frontend.
 
 ## 6. Repository structure
@@ -98,7 +98,7 @@ restaurant-project/
 │       ├── config/          brand.js (identity), photos.js (site photo paths)
 │       ├── services/api.js  ALL network calls live here
 │       └── utils/           formatPrice, cart, links, validators, constants, storage, translations, splash
-├── server/                  ← backend + database (Ahmed Emad). PROPOSED stack: Python + FastAPI + SQLite
+├── server/                  ← backend + database (Ahmed Emad). Python + FastAPI + SQLite + SQLAlchemy
 │   ├── mock/db.json         mock database served by json-server
 │   ├── schema.sql           real database schema (SQLite)
 │   ├── seed.py, requirements.txt, .env.example, tests/test_api.py
@@ -108,14 +108,15 @@ restaurant-project/
                              user-manual.md, technical-documentation.md, deployment.md
 ```
 
-**Every file the team has to write already exists as a placeholder** (pages, components, contexts,
-backend files, and documents). Each one starts with a header comment that says what to do.
+Many files began as placeholders (pages, components, contexts, backend files, and documents).
+Some are now implemented. Read the current file before editing; unfinished files may have a
+header comment that describes the remaining work.
 `docs/pages.md` lists the website files; `docs/DELIVERABLES.md` lists every document and who owns it.
 
 How to work on a file:
 
-1. Open the file and read its header comment first. It is the spec for that file.
-2. Build exactly what it lists. In code files delete the lines between `PLACEHOLDER (delete from here)` and `PLACEHOLDER (to here)`; in documents delete the top comment block when the file is done.
+1. Open the file and read its header comment first, if it has one. It is the spec for an unfinished file.
+2. Build exactly what the current contract lists. In code files delete placeholder lines when that section is complete; in documents delete the top comment block when the file is done.
 3. Keep the file name and the default export unchanged (`App.jsx` already imports it).
 4. **Do not create new page files or new routes** unless the team agreed. Fill the existing ones.
 5. `Navbar`, `Footer`, `Layout`, `AuthContext` and `CartContext` already work. The pages Home, Menu, DishDetails, About, Contact and NotFound are built (Velora design wired to the API). Every other page is a Velora-styled placeholder.
@@ -138,8 +139,8 @@ Both terminals must stay open. `npm run mock` and `npm run dev` are start comman
 `server/mock/db.json` contains: `settings` (object: `restaurantName` is "VELORA"), `categories`, `menuItems`, `users`, `orders`, `orderItems`, `reservations`. Field names are **camelCase** and ids are numbers. Keep these names exactly.
 
 - **settings:** `restaurantName`, `currency` ("USD"), `openingHours {open:"08:00", close:"23:59"}`, `sizeMultipliers {small:0.7, medium:1, large:1.2}`, `reservation {minPartySize:1, maxPartySize:10}`, `orderStatuses`, `reservationStatuses`.
-- **categories (8):** 1 Appetizers, 2 Main Dishes, 3 Grills, 4 Pasta & Pizza, 5 Desserts, 6 Hot Drinks, 7 Cold Drinks, 8 Juices. Fields: `id, name, nameAr`.
-- **menuItems (32):** `id, name, nameAr, description, basePrice, image, categoryId, isVegetarian, isAvailable, extras[]` where each extra is `{name, nameAr, price}`. One dish (Lamb Chops) has `isAvailable: false` on purpose.
+- **categories (19):** ids 1–19, with gaps in dish ids. Fields: `id, name, nameAr`, plus optional `description` and `image`.
+- **menuItems (82):** `id, name, nameAr, description, descriptionAr, basePrice, image, imageSquare, categoryId, availableSizes, isVegetarian, isAvailable, extras[]` where `imageSquare` is optional and each extra is `{name, nameAr, price}`. One dish (Lamb Chops) has `isAvailable: false` on purpose.
 - **users:** `id, name, email, password, phone, role` (`"customer"` or `"admin"`). Demo accounts: `admin@restaurant.test / Admin@123`, `customer1@example.test / Test@123`.
 - **orders:** `id, userId, pickupTime, paymentMethod ("cash" | "card_demo"), subtotal, total, status, createdAt`.
 - **orderItems:** `id, orderId, menuItemId, name, quantity, size, extras (list of extra names), price` (`name` is the dish name copied at order time, so old orders stay readable if a dish is renamed or removed; `price` is the unit price after size and extras).
@@ -265,7 +266,7 @@ Dark and warm: near-black surfaces, cream text, editorial serif headings. Design
 | json-server behaves differently from docs                        | Only version `0.17.4` is supported here; do not upgrade it.                                                                                                                                             |
 | Login "works" for anyone                                         | Remember the mock login is demo-only. Compare email AND password in `api.js`, and never trust it as real security.                                                                                      |
 | Protected pages open without logging in                          | `BYPASS_AUTH` is `true` in `components/ProtectedRoute.jsx` on purpose until Login/Register work (it only applies to `npm run dev`; a production build always enforces the guard). Set it to `false` when they do.                                                                        |
-| Protected pages always redirect to /login                        | `BYPASS_AUTH` is `false` but Login is not built yet, or the user is not saved. Build Login first, or set `BYPASS_AUTH` back to `true` while testing other pages.                                        |
+| Protected pages always redirect to /login                        | `BYPASS_AUTH` is `false` but no valid user is saved, or the selected API is unavailable. Check the account and API mode.                                        |
 | `addItem not implemented yet` in the console                     | `CartContext` is still a stub. Shorouk fills in its functions.                                                                                                                                          |
 | `npm install` fails on Windows with a missing `rolldown` binding | `@rolldown/binding-win32-x64-msvc` is listed in `optionalDependencies` on purpose. If it still fails: delete `node_modules` and `package-lock.json`, then run `npm install` again, and tell Ahmed Emad. |
 | The page looks white or blue                                     | Something bypasses the theme: a custom color, `bg-white`, `btn-primary` overridden by inline style, or `data-bs-theme` removed from `index.html`. Use the tokens and the classes in section 11a.        |
