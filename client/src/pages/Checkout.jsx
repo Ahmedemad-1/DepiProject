@@ -9,11 +9,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { formatPrice } from "../utils/formatPrice.js";
-import {
-  getSettings,
-  createOrder,
-  createOrderItem,
-} from "../services/api.js";
+import { getSettings, createOrder, createOrderItem } from "../services/api.js";
 
 /* ---------- small helpers ---------- */
 const pad = (n) => String(n).padStart(2, "0");
@@ -237,9 +233,7 @@ export default function Checkout() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
               />
-              {errors.phone && (
-                <p className="checkout-error">{errors.phone}</p>
-              )}
+              {errors.phone && <p className="checkout-error">{errors.phone}</p>}
             </fieldset>
 
             {/* ---- Pickup ---- */}
@@ -324,7 +318,9 @@ export default function Checkout() {
                     placeholder="1234 5678 9012 3456"
                     value={cardNumber.replace(/(.{4})/g, "$1 ").trim()}
                     onChange={(e) =>
-                      setCardNumber(e.target.value.replace(/\D/g, "").slice(0, 16))
+                      setCardNumber(
+                        e.target.value.replace(/\D/g, "").slice(0, 16),
+                      )
                     }
                   />
                   {errors.cardNumber && (
