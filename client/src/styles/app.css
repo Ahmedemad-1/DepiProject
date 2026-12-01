@@ -1402,3 +1402,82 @@
     flex: 1 1 100%;
   }
 }
+
+/* ===== Orders page (paste at the end of src/styles/app.css) ===== */
+
+.orders-list {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.orders-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+}
+
+.orders-card-title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.orders-card-meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.orders-card-side {
+  display: grid;
+  justify-items: end;
+  gap: 0.5rem;
+}
+
+.orders-card-link {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+/* ---- status badge ---- */
+.orders-badge {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.orders-badge--received,
+.orders-badge--preparing {
+  opacity: 0.9;
+}
+
+.orders-badge--ready {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+.orders-badge--picked_up {
+  opacity: 0.6;
+}
+
+.orders-badge--cancelled {
+  color: #ff8a80;
+}
+
+.orders-empty {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  text-align: center;
+  padding: 3rem 1rem;
+}
