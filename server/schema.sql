@@ -13,9 +13,11 @@ CREATE TABLE users (
 );
 
 CREATE TABLE categories (
-  id      INTEGER PRIMARY KEY AUTOINCREMENT,
-  name    TEXT NOT NULL UNIQUE,
-  name_ar TEXT
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  name        TEXT NOT NULL UNIQUE,
+  name_ar     TEXT,
+  description TEXT,
+  image       TEXT
 );
 
 CREATE TABLE menu_items (
@@ -24,8 +26,11 @@ CREATE TABLE menu_items (
   name          TEXT    NOT NULL,
   name_ar       TEXT,
   description   TEXT,
+  description_ar TEXT,
   base_price    REAL    NOT NULL CHECK (base_price >= 0),
   image         TEXT,
+  image_square  TEXT,
+  available_sizes TEXT NOT NULL DEFAULT '["small","medium","large"]',
   is_vegetarian INTEGER NOT NULL DEFAULT 0,
   is_available  INTEGER NOT NULL DEFAULT 1
 );
@@ -78,3 +83,5 @@ CREATE INDEX idx_menu_items_category ON menu_items(category_id);
 CREATE INDEX idx_orders_user         ON orders(user_id);
 CREATE INDEX idx_order_items_order   ON order_items(order_id);
 CREATE INDEX idx_reservations_user   ON reservations(user_id);
+CREATE UNIQUE INDEX idx_reservations_pending_user_time
+  ON reservations(user_id, date, time) WHERE status = 'pending';

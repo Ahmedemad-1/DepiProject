@@ -1,12 +1,18 @@
-"""
-FILE    : server/app/routers/categories.py
-OWNER   : Ahmed Emad
-STACK   : PROPOSED Python + FastAPI + SQLite. If you choose Node/Express instead,
-          delete the server/app folder and replace these files with the Express equivalents.
-PURPOSE : GET /categories.
+"""Public category list endpoint."""
 
-TODO:
-  1. Return all categories (id, name, nameAr).
+from fastapi import APIRouter, Depends
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
-Remove this PLACEHOLDER note when the file is real. Follow docs/api.md and CLAUDE.md section 12.
-"""
+from app.database import get_db
+from app.models import Category
+from app.schemas import CategoryOut
+
+
+router = APIRouter(tags=["categories"])
+
+
+@router.get("/categories", response_model=list[CategoryOut])
+def list_categories(db: Session = Depends(get_db)):
+    categories = db.scalars(select(Category).order_by(Category.id)).all()
+    return [CategoryOut.model_validate(category) for category in categories]

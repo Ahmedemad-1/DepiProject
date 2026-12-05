@@ -168,26 +168,20 @@ export default function Checkout() {
       const order = await createOrder({
         userId: user.id,
         pickupTime: pickup,
-        paymentMethod: payment,
+        paymentMethod: payment === "card" ? "card_demo" : "cash",
         subtotal,
         total: subtotal,
         status: "received",
         createdAt: toLocalIso(now),
+        items: items.map((line) => ({
+          menuItemId: line.menuItemId,
+          name: line.name,
+          quantity: line.quantity,
+          size: line.size,
+          extras: (line.extras ?? []).map((extra) => extra.name),
+          price: line.unitPrice,
+        })),
       });
-
-      await Promise.all(
-        items.map((line) =>
-          createOrderItem({
-            orderId: order.id,
-            menuItemId: line.menuItemId,
-            name: line.name,
-            quantity: line.quantity,
-            size: line.size,
-            extras: (line.extras ?? []).map((x) => x.name),
-            price: line.unitPrice,
-          }),
-        ),
-      );
 
       orderPlaced.current = true;
       clearCart();

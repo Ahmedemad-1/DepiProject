@@ -1,13 +1,15 @@
-"""
-FILE    : server/app/config.py
-OWNER   : Ahmed Emad
-STACK   : PROPOSED Python + FastAPI + SQLite. If you choose Node/Express instead,
-          delete the server/app folder and replace these files with the Express equivalents.
-PURPOSE : Reads settings from environment variables (secret key, database URL, allowed origins).
+"""Application settings loaded from environment variables and server/.env."""
 
-TODO:
-  1. Load values from server/.env (see .env.example).
-  2. Expose SECRET_KEY, DATABASE_URL, CORS_ORIGINS, ACCESS_TOKEN_EXPIRE_MINUTES.
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
-Remove this PLACEHOLDER note when the file is real. Follow docs/api.md and CLAUDE.md section 12.
-"""
+
+class Settings(BaseSettings):
+    secret_key: str = "local-development-only-change-before-deploy"
+    database_url: str = "sqlite:///./restaurant.db"
+    cors_origins: list[str] = ["http://localhost:5173"]
+    access_token_expire_minutes: int = 120
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+
+settings = Settings()

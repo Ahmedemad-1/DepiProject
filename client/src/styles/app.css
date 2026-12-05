@@ -81,34 +81,16 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  text-align: left;
+  text-align: center;
   background:
-    radial-gradient(
-      ellipse at 82% 14%,
-      color-mix(in srgb, var(--cream) 20%, transparent),
-      transparent 30rem
-    ),
     linear-gradient(
-      120deg,
-      color-mix(in srgb, var(--ink) 60%, var(--black)),
-      var(--black)
-    );
-}
-
-.admin-head::after {
-  position: absolute;
-  z-index: -1;
-  top: -15rem;
-  right: -5rem;
-  width: 34rem;
-  aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--cream) 18%, transparent);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 2.5rem color-mix(in srgb, var(--cream) 4%, transparent),
-    0 0 0 5rem color-mix(in srgb, var(--cream) 3%, transparent);
-  content: "";
-  pointer-events: none;
+      180deg,
+      color-mix(in srgb, var(--black) 38%, transparent),
+      color-mix(in srgb, var(--black) 88%, transparent)
+    ),
+    /* Photo by Hazel J on Unsplash. */ url("/images/admin-kitchen.jpg") center
+      48% / cover,
+    var(--black);
 }
 
 .admin-head-content {
@@ -117,8 +99,8 @@
 }
 
 .admin-head .lead {
-  margin-right: 0;
-  margin-left: 0;
+  max-width: 42rem;
+  margin-inline: auto;
 }
 
 .admin-dashboard {
@@ -358,12 +340,91 @@
   text-transform: uppercase;
 }
 
-@media (max-width: 575.98px) {
-  .admin-head::after {
-    top: -10rem;
-    right: -17rem;
-  }
+/* Authentication pages */
+.auth-page-head .lead {
+  max-width: 34rem;
+}
 
+.auth-section {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.auth-card {
+  width: min(100%, 760px);
+  margin-inline: auto;
+  scroll-margin-top: 6rem;
+}
+
+.auth-card-kicker {
+  margin-bottom: 0.65rem;
+  color: var(--cream-lo);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.auth-card-title {
+  margin-bottom: 0.65rem;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.12;
+}
+
+.auth-card-copy {
+  margin-bottom: 1.75rem;
+  color: var(--mute);
+  font-size: 0.9rem;
+}
+
+.auth-form-foot {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.75rem;
+}
+
+.btn-solid.auth-submit {
+  width: 100%;
+  justify-content: space-between;
+  padding-inline: 1.2rem;
+}
+
+.auth-switch {
+  margin: 0;
+  color: var(--mute);
+  font-size: 0.83rem;
+  text-align: center;
+}
+
+.auth-switch a {
+  color: var(--cream);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--cream) 45%, transparent);
+  text-underline-offset: 0.25em;
+}
+
+.auth-switch a:hover {
+  color: var(--cream-hi);
+  text-decoration-color: currentColor;
+}
+
+.auth-card .form-error {
+  margin-top: 1.25rem;
+}
+
+.auth-register-fields {
+  margin-bottom: 0;
+}
+
+.auth-card-register {
+  width: min(100%, 920px);
+}
+
+@media (max-width: 420px) {
+  .auth-card-title {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 575.98px) {
   .admin-stat {
     min-height: 9rem;
   }
@@ -372,6 +433,7 @@
 .admin-head-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem;
   margin-top: 1.5rem;
 }
@@ -382,7 +444,7 @@
 }
 
 .admin-head.admin-management-head {
-  padding: 7.25rem 0 2.25rem;
+  padding: 9.5rem 0 4rem;
 }
 
 .admin-feedback,
@@ -785,6 +847,121 @@
   border: 1px dashed var(--line);
   border-radius: var(--radius);
   text-align: center;
+}
+.cart-layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ===== Checkout page (paste at the end of src/styles/app.css) ===== */
+
+.checkout-layout {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .checkout-layout {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+
+.checkout-fields {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.checkout-group {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+}
+
+.checkout-group legend {
+  padding: 0 0.5rem;
+  font-weight: 600;
+}
+
+.checkout-label {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.checkout-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+
+.checkout-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.checkout-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.checkout-error {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #ff8a80;
+}
+
+.checkout-demo {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.checkout-summary {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+}
+
+.checkout-summary h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.checkout-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.checkout-line,
+.checkout-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+}
+
+.checkout-total {
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .cart-layout {
@@ -1224,4 +1401,83 @@
   .admin-record-actions > button {
     flex: 1 1 100%;
   }
+}
+
+/* ===== Orders page (paste at the end of src/styles/app.css) ===== */
+
+.orders-list {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.orders-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+}
+
+.orders-card-title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.orders-card-meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.orders-card-side {
+  display: grid;
+  justify-items: end;
+  gap: 0.5rem;
+}
+
+.orders-card-link {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+/* ---- status badge ---- */
+.orders-badge {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.orders-badge--received,
+.orders-badge--preparing {
+  opacity: 0.9;
+}
+
+.orders-badge--ready {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+.orders-badge--picked_up {
+  opacity: 0.6;
+}
+
+.orders-badge--cancelled {
+  color: #ff8a80;
+}
+
+.orders-empty {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  text-align: center;
+  padding: 3rem 1rem;
 }

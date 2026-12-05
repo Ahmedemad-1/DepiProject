@@ -1,10 +1,10 @@
 # DEPI Graduation Project: Restaurant Website To-Do List
 
-**Updated against the repository on Nov 21, 2026.** Login and Register were implemented on `feature/login-register`; they have not been run or tested yet.
+**Updated against the repository on Nov 28, 2026.** Login/Register and the admin pages are implemented; the customer cart, order-list, reservation, and profile pages still contain placeholders.
 
 Team: Ahmed Emad, Ahmed Taher, Shorouk, Heba Talaat
 
-Stack in the repository: React 19 (Vite), Bootstrap, React Router, json-server 0.17.4. FastAPI + SQLite files exist as scaffolds, but the backend choice is still marked proposed in `CLAUDE.md` and the server README. Confirm the choice with Ahmed Emad before starting backend work.
+Stack in the repository: React 19 (Vite), Bootstrap, React Router, json-server 0.17.4, and a FastAPI + SQLite backend. Ahmed Emad has chosen to finish the FastAPI backend; its routers and data setup are implemented, but the automated tests have not run because Python is unavailable in the current environment.
 
 Decisions in the repository: pickup only, small/medium/large sizes, optional extras, protected admin routes, English first with Arabic optional. The design is **Velora**; Nocturne is archived. Brand/contact details and opening hours still need team confirmation.
 
@@ -16,7 +16,7 @@ Decisions in the repository: pickup only, small/medium/large sizes, optional ext
 
 ## Current snapshot
 
-The current branch is `feature/login-register`. Login/Register and the admin dashboard/management pages are implemented against the mock API; the development auth bypass is disabled. Cart/checkout, reservations, profile, and order history/tracking are still mostly placeholders. Admin route checks are client-side only because json-server does not enforce roles. The real backend is not implemented. Tests and deployment have not been verified. `.gitignore` had a pre-existing change and was left untouched. `To-Do.md` was already untracked and has been updated in place.
+The current branch is `feature/backend-contract`. Login/Register, Checkout, OrderTracking, and the admin dashboard/management pages have implementations. Cart, Orders, Reservation, and Profile still render placeholders. `ProtectedRoute` enforces customer/admin access in development and production; json-server itself does not enforce roles. FastAPI routers, SQLAlchemy models, and seed logic are present. API tests were added in `server/tests/test_api.py`, but `py -m pytest -q` could not run because no Python installation is available. Deployment and browser flows remain unverified. Dish image coverage has not been checked record by record.
 
 ## Phase 0: Decisions
 
@@ -25,7 +25,7 @@ The current branch is `feature/login-register`. Login/Register and the admin das
 - [x] Use the Velora visual direction; Nocturne is archived and no longer current.
 - [ ] Confirm the actual member assignments with the team. Repo ownership guidance is in `CLAUDE.md`; the original checklist's alternate split is stale.
 - [x] Git workflow is documented in `CONTRIBUTING.md` (feature branches and pull requests); team practice still needs to be followed.
-- [ ] Decide with Ahmed Emad whether to ship on json-server or finish the proposed FastAPI backend. Do not treat the original checklist's “decision made” as verified.
+- [x] Ahmed Emad chose to finish the FastAPI backend; frontend mock mode remains available for development.
 
 ## Phase 1: Project setup
 
@@ -41,7 +41,7 @@ The current branch is `feature/login-register`. Login/Register and the admin das
 - [x] Navbar, Footer, Layout, Loader, ErrorMessage, DishCard, and Logo exist.
 - [x] Routes exist, with placeholders for unfinished pages.
 - [x] FormInput is implemented and used by Login and Register.
-- [ ] QuantitySelector remains a placeholder; its behavior is still inline on the dish page.
+- [ ] QuantitySelector remains a placeholder; dish quantity controls are implemented inline on the dish page.
 - [x] StatusBadge and ConfirmModal are implemented for the admin pages.
 
 ## Phase 3: Paperwork and design
@@ -72,15 +72,14 @@ The current branch is `feature/login-register`. Login/Register and the admin das
 ## Phase 6: Cart and checkout
 
 - [x] `CartContext` supports add, quantity update, remove, clear, computed totals, and localStorage persistence; distinct size/extras make distinct cart lines.
-- [ ] Build `CartItem`, `OrderSummary`, Cart page, and Checkout page; components/pages are placeholders.
-- [ ] Implement checkout validation, pickup-time rules, cash/demo-card validation, decline behavior, and safe handling if saving an order fails partway.
-- [ ] On success, clear the cart and navigate to the new order with a confirmation.
+- [ ] Build the Cart page and review `CartItem` / `OrderSummary` components; Checkout has an implementation but needs browser verification.
+- [ ] Verify checkout validation, pickup-time rules, cash/demo-card validation, decline behavior, and safe handling if saving an order fails partway.
+- [ ] Verify success clears the cart and navigates to the new order with confirmation.
 
 ## Phase 7: Order history and tracking
 
-- [ ] Build `StatusBadge`, `OrderCard`, `StatusStepper`, Orders, and OrderTracking; they are placeholders.
-- [ ] Enforce owner-only order access in the UI and refresh tracking data every 30 seconds.
-- [ ] Add cancellation only while status is `received`.
+- [ ] Build the Orders page (currently a placeholder); OrderTracking has an implementation with owner checks, 30-second refresh, and cancellation while status is `received`.
+- [ ] Verify order history, ownership checks, tracking refresh, and cancellation in the browser.
 
 ## Phase 8: Table reservations
 
@@ -90,21 +89,18 @@ The current branch is `feature/login-register`. Login/Register and the admin das
 
 ## Phase 9: Admin pages
 
-- [ ] Build `DishForm` and `ConfirmModal`.
-- [ ] Build ManageMenu, including search, add/edit, availability toggle, and safe delete flow.
-- [ ] Build ManageOrders with filters, item details, valid next status, and cancellation rules.
-- [ ] Build ManageReservations with filters and status actions.
-- [x] Build Dashboard summary and links, ManageMenu, ManageOrders, and ManageReservations using existing admin routes and API helpers.
-- [x] Add/edit dish form, availability toggle, order status actions, reservation status actions, search/filtering, and confirmation dialogs.
-- [ ] Verify admin access and CRUD/status flows in the running app; no test run has been done for this work.
+- [x] Dashboard, ManageMenu, ManageOrders, and ManageReservations have implementations using the existing admin routes and API helpers.
+- [x] Add/edit dish form, availability toggle, order status actions, reservation status actions, search/filtering, and confirmation dialogs are implemented.
+- [ ] Verify admin access and CRUD/status flows in the running app.
 
 ## Phase 10: Real backend (conditional on team decision)
 
-The FastAPI/SQLite implementation is **not done**; files under `server/app/`, `server/seed.py`, and `server/tests/test_api.py` are scaffolds.
+The FastAPI/SQLite implementation is present. Its API tests are now written but remain unrun until a Python environment with the project requirements is available.
 
-- [ ] Confirm the backend choice with Ahmed Emad.
-- [ ] If FastAPI is chosen: implement configuration, database, models, seed, auth/security, routers, and tests in line with `docs/api.md` and `server/schema.sql`.
-- [ ] If json-server is chosen for the release: document that it is demo-only and has no real authentication/security; do not start the real-backend track.
+- [x] Ahmed Emad chose the FastAPI backend for completion.
+- [x] Configuration, database models, seed, auth/security, and API routers are implemented against `docs/api.md` and `server/schema.sql`.
+- [ ] Run and resolve the API test suite; the current environment has no Python installation.
+- [ ] Verify frontend flows against FastAPI by setting `VITE_API_MODE=real` and `VITE_API_URL`.
 - **Optional:** Automated tests are optional per repository guidance.
 
 ## Phase 11: Arabic version (optional)
@@ -117,7 +113,7 @@ The FastAPI/SQLite implementation is **not done**; files under `server/app/`, `s
 - [ ] Run and record test cases T1–T12 in `docs/testing/test-plan.md`; the table is currently blank.
 - [ ] Record and resolve discovered bugs in `docs/testing/bug-report.md`.
 - [ ] Verify visitor, customer, and admin flows plus a ~375px viewport; no test evidence was produced in this review.
-- [ ] Run lint, formatting check, and build before release; not run as part of this review.
+- [ ] Run lint, formatting check, and build before release; not verified in this update.
 - [ ] Remove placeholder pages/components only when no longer used. `PagePlaceholder.jsx` is still imported by unfinished pages/components, so it is currently needed.
 
 ## Phase 13: Deployment

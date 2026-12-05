@@ -20,10 +20,33 @@ function ScrollManager() {
   const lastPath = useRef(pathname);
   useEffect(() => {
     const el = hash && document.getElementById(hash.slice(1));
+    let frameId;
+
     if (el) el.scrollIntoView({ behavior: "smooth" });
-    else if (lastPath.current !== pathname)
-      window.scrollTo({ top: 0, behavior: "instant" });
+    else if (lastPath.current !== pathname) {
+      if (pathname.startsWith("/admin")) {
+        let attempts = 0;
+        const scrollToAdminContent = () => {
+          const content = document.querySelector(".admin-dashboard");
+          if (content) {
+            const top =
+              content.getBoundingClientRect().top + window.scrollY - 88;
+            window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+          } else if (attempts < 120) {
+            attempts += 1;
+            frameId = window.requestAnimationFrame(scrollToAdminContent);
+          } else {
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }
+        };
+        scrollToAdminContent();
+      } else {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    }
+
     lastPath.current = pathname;
+    return () => window.cancelAnimationFrame(frameId);
   }, [pathname, hash, key]);
   return null;
 }

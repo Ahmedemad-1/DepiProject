@@ -5,6 +5,7 @@
  */
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import FormInput from "../components/FormInput.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { login as loginRequest } from "../services/api.js";
@@ -86,79 +87,71 @@ export default function Login() {
   return (
     <main id="main">
       <section
-        className="page-head login-head"
-        style={{ "--photo": `url(${sitePhoto.hero[3]})` }}
+        className="page-head auth-page-head"
+        style={{ "--photo": `url(${sitePhoto.authHead})` }}
+        aria-labelledby="login-title"
       >
         <div className="container">
-          <p className="tag">A place at the table</p>
-          <h1>Welcome back</h1>
-          <p className="lead">Sign in to pick up where you left off.</p>
+          <p className="tag">Your place at the table</p>
+          <h1 id="login-title">Welcome back</h1>
+          <p className="lead">Sign in and pick up right where you left off.</p>
         </div>
       </section>
-      <section className="sec login-section">
+      <section className="sec auth-section" aria-labelledby="login-form-title">
         <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-lg-5 d-none d-lg-flex">
-              <aside className="login-aside">
-                <span className="login-aside-mark" aria-hidden="true">
-                  ✳
-                </span>
-                <p className="tag">Good food, good company</p>
-                <h2>Make room for something memorable.</h2>
-                <p className="muted">
-                  Sign in to manage your orders and plan your next visit.
-                </p>
-              </aside>
-            </div>
-            <div className="col-md-8 col-lg-5">
-              <div className="form-card login-card">
-                <p className="login-card-kicker">Your account</p>
-                <h2 className="sm mb-4">Sign in</h2>
-                <form onSubmit={submit} noValidate>
-                  <div className="d-grid gap-3">
-                    <FormInput
-                      id="login-email"
-                      label="Email"
-                      name="email"
-                      type="email"
-                      value={values.email}
-                      onChange={changeValue}
-                      error={errors.email}
-                      autoComplete="email"
-                      inputMode="email"
-                    />
-                    <FormInput
-                      id="login-password"
-                      label="Password"
-                      name="password"
-                      type="password"
-                      value={values.password}
-                      onChange={changeValue}
-                      error={errors.password}
-                      autoComplete="current-password"
-                      minLength={6}
-                    />
-                  </div>
-                  <div className="form-foot">
-                    <button
-                      type="submit"
-                      className="btn-solid"
-                      disabled={submitting}
-                    >
-                      {submitting ? "Signing in…" : "Sign In"}
-                    </button>
-                    <p className="mb-0">
-                      New here? <Link to="/register">Create an account</Link>
-                    </p>
-                  </div>
-                  {formError && (
-                    <p className="form-error" role="alert">
-                      {formError}
-                    </p>
-                  )}
-                </form>
+          <div className="form-card auth-card" id="auth-form">
+            <p className="auth-card-kicker">Sign in to your account</p>
+            <h2 className="auth-card-title" id="login-form-title">
+              Let’s get you seated.
+            </h2>
+            <p className="auth-card-copy">
+              Use the email and password connected to your account.
+            </p>
+            <form onSubmit={submit} noValidate>
+              <div className="d-grid gap-3">
+                <FormInput
+                  id="login-email"
+                  label="Email address"
+                  name="email"
+                  type="email"
+                  value={values.email}
+                  onChange={changeValue}
+                  error={errors.email}
+                  autoComplete="email"
+                  inputMode="email"
+                />
+                <FormInput
+                  id="login-password"
+                  label="Password"
+                  name="password"
+                  type="password"
+                  value={values.password}
+                  onChange={changeValue}
+                  error={errors.password}
+                  autoComplete="current-password"
+                  minLength={6}
+                />
               </div>
-            </div>
+              {formError && (
+                <p className="form-error" role="alert">
+                  {formError}
+                </p>
+              )}
+              <div className="auth-form-foot">
+                <button
+                  type="submit"
+                  className="btn-solid auth-submit"
+                  disabled={submitting}
+                >
+                  {submitting ? "Signing in…" : "Sign in"}
+                  {!submitting && <ArrowRight size={16} aria-hidden="true" />}
+                </button>
+                <p className="auth-switch">
+                  New to the table?{" "}
+                  <Link to="/register#auth-form">Create an account</Link>
+                </p>
+              </div>
+            </form>
           </div>
         </div>
       </section>

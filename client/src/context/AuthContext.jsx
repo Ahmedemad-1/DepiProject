@@ -26,6 +26,7 @@ export function AuthProvider({ children }) {
   function logout() {
     setUser(null);
     removeKey(STORAGE_KEY);
+    removeKey("auth_token");
   }
 
   return (

@@ -11,6 +11,8 @@ export const sitePhoto = {
     "/images/hero-oven.webp",
   ],
   about: "/images/about.jpg",
+  // Auth hero photo by Adrien Olichon on Unsplash.
+  authHead: "/images/auth-dining-room.jpg",
   aboutHead: "/images/hero-1.jpg",
   contactHead: "/images/hero-3.jpg",
   menuHead: "/images/menu-head.jpg",

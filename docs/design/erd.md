@@ -12,8 +12,8 @@ erDiagram
   MENU_ITEMS ||--o{ ORDER_ITEMS : "ordered as"
 
   USERS { int id PK string name string email string password_hash string phone string role }
-  CATEGORIES { int id PK string name string name_ar }
-  MENU_ITEMS { int id PK int category_id FK string name string name_ar string description float base_price string image bool is_vegetarian bool is_available }
+  CATEGORIES { int id PK string name string name_ar string description string image }
+  MENU_ITEMS { int id PK int category_id FK string name string name_ar string description string description_ar float base_price string image string image_square json available_sizes bool is_vegetarian bool is_available }
   MENU_ITEM_EXTRAS { int id PK int menu_item_id FK string name string name_ar float price }
   ORDERS { int id PK int user_id FK string pickup_time string payment_method float subtotal float total string status string created_at }
   ORDER_ITEMS { int id PK int order_id FK int menu_item_id FK string name int quantity string size string extras float price }
