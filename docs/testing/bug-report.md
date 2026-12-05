@@ -10,8 +10,10 @@ Delete this comment block when the file is done.
 
 # Bug report
 
+No verified application bugs have been recorded as of 5 Dec 2026. Add a row after a bug is
+reproduced during testing; test environment blockers belong in the test execution record.
+
 | ID | Description | Steps to reproduce | Found by | Status | Fix / commit |
 |---|---|---|---|---|---|
-| B1 | TODO | | | open | |
 
 Status values: open, in progress, fixed, won't fix.
