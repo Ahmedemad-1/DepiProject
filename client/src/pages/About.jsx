@@ -68,8 +68,8 @@ export default function About() {
                 grilled dishes, pizza, pasta, burgers, desserts, and drinks.
               </p>
               <p className="muted">
-                Order dishes for pickup or use the reservation form to request
-                a table. Each menu item lists its available sizes and extras.
+                Order dishes for pickup or use the reservation form to request a
+                table. Each menu item lists its available sizes and extras.
               </p>
               <Link to="/menu" className="btn-ghost mt-3">
                 View the menu{" "}

@@ -3,6 +3,7 @@
 import json
 from datetime import datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
@@ -16,6 +17,7 @@ from app.routers.settings import load_settings
 
 
 router = APIRouter(tags=["orders"])
+RESTAURANT_TIMEZONE = ZoneInfo("Africa/Cairo")
 
 
 def _money(value: Decimal) -> Decimal:
@@ -38,6 +40,21 @@ def create_order(
     user: User = Depends(get_current_user),
 ):
     settings_data = load_settings()
+    local_now = datetime.now(RESTAURANT_TIMEZONE)
+    pickup_time = payload.pickupTime
+    if pickup_time.tzinfo is None:
+        pickup_time = pickup_time.replace(tzinfo=RESTAURANT_TIMEZONE)
+    else:
+        pickup_time = pickup_time.astimezone(RESTAURANT_TIMEZONE)
+    if pickup_time < local_now.replace(second=0, microsecond=0):
+        raise HTTPException(status_code=400, detail="Pickup time cannot be in the past")
+
+    opening_hours = settings_data["openingHours"]
+    opening = datetime.strptime(opening_hours["open"], "%H:%M").time()
+    closing = datetime.strptime(opening_hours["close"], "%H:%M").time()
+    if not opening <= pickup_time.time().replace(tzinfo=None) <= closing:
+        raise HTTPException(status_code=400, detail="Choose a pickup time within opening hours")
+
     multipliers = settings_data["sizeMultipliers"]
     order_items = []
     subtotal = Decimal("0.00")
@@ -82,7 +99,7 @@ def create_order(
     subtotal = _money(subtotal)
     order = Order(
         user_id=user.id,
-        pickup_time=payload.pickupTime.isoformat(),
+        pickup_time=pickup_time.isoformat(),
         payment_method=payload.paymentMethod,
         subtotal=float(subtotal),
         total=float(subtotal),

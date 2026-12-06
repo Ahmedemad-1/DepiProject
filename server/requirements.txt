@@ -1,13 +1,14 @@
 # FILE  : server/requirements.txt
 # OWNER : Ahmed Emad
-# Python packages used by the FastAPI backend. Pin versions after verifying the full stack.
-fastapi
-uvicorn[standard]
-sqlalchemy
-pydantic[email]
-pydantic-settings
-bcrypt
-pyjwt
-python-dotenv
-pytest
-httpx
+# Direct Python packages used by the verified FastAPI backend stack.
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+sqlalchemy==2.1.9
+pydantic[email]==2.14.4
+pydantic-settings==2.16.3
+bcrypt==5.0.0
+pyjwt==2.15.1
+python-dotenv==1.2.4
+tzdata==2026.6
+pytest==9.2.0
+httpx==0.29.0

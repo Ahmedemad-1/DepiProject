@@ -1,6 +1,7 @@
 """Reservation creation, privacy, and status management."""
 
-from datetime import date, time
+from datetime import date, datetime, time
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
@@ -15,6 +16,7 @@ from app.schemas import ReservationCreate, ReservationOut, ReservationUpdate
 
 
 router = APIRouter(tags=["reservations"])
+RESTAURANT_TIMEZONE = ZoneInfo("Africa/Cairo")
 
 
 def _get_reservation(db: Session, reservation_id: int) -> Reservation:
@@ -32,7 +34,8 @@ def create_reservation(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
-    if payload.date < date.today():
+    restaurant_now = datetime.now(RESTAURANT_TIMEZONE)
+    if payload.date < restaurant_now.date():
         raise HTTPException(status_code=400, detail="Choose today or a future date")
 
     try:
@@ -45,6 +48,11 @@ def create_reservation(
 
     if not opening <= requested_time <= closing:
         raise HTTPException(status_code=400, detail="Choose a time within opening hours")
+    if (
+        payload.date == restaurant_now.date()
+        and requested_time < restaurant_now.time().replace(tzinfo=None)
+    ):
+        raise HTTPException(status_code=400, detail="Choose a future reservation time")
     normalized_time = requested_time.strftime("%H:%M")
 
     duplicate = db.scalar(

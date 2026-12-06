@@ -4,17 +4,54 @@
  * PURPOSE   : One line in the cart.
  * PROPS     : line (cart line object), onQuantityChange(n), onRemove()
  * NOTES     : Show image, name, size, extras, unit price, quantity controls, line total.
- *
- * STYLE     : Velora design (rules: docs/design/ui-guidelines.md). Reuse Velora's classes from
- *             src/styles; new CSS goes in src/styles/app.css with NEW class names.
- *
- * HOW TO FINISH: paste your code below and delete the PLACEHOLDER lines.
- * Keep the default export and the file name.
  */
-import { ComponentPlaceholder } from "./PagePlaceholder.jsx";
+import { Minus, Plus, Trash2 } from "lucide-react";
+import { formatPrice } from "../utils/formatPrice.js";
+import Img from "./Img.jsx";
 
-// ---- PLACEHOLDER (delete from here) -----------------------------------
-export default function CartItem(props) {
-  return <ComponentPlaceholder name="CartItem" props={props} />;
+export default function CartItem({ line, onQuantityChange, onRemove }) {
+  return (
+    <li className="cart-line">
+      <Img className="cart-line-image" src={line.image} alt={line.name} />
+
+      <div className="cart-line-content">
+        <h2>{line.name}</h2>
+        <p>Size: {line.size}</p>
+        {line.extras?.length > 0 && (
+          <p>Extras: {line.extras.map((extra) => extra.name).join(", ")}</p>
+        )}
+        <div className="cart-line-quantity">
+          <button
+            type="button"
+            className="btn-ghost sm"
+            aria-label={`Decrease quantity of ${line.name}`}
+            onClick={() => onQuantityChange(line.quantity - 1)}
+          >
+            <Minus size={16} aria-hidden="true" />
+          </button>
+          <span aria-live="polite">{line.quantity}</span>
+          <button
+            type="button"
+            className="btn-ghost sm"
+            aria-label={`Increase quantity of ${line.name}`}
+            onClick={() => onQuantityChange(line.quantity + 1)}
+          >
+            <Plus size={16} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <div className="cart-line-actions">
+        <strong>{formatPrice(line.unitPrice * line.quantity)}</strong>
+        <button
+          type="button"
+          className="btn-ghost sm"
+          aria-label={`Remove ${line.name}`}
+          onClick={onRemove}
+        >
+          <Trash2 size={16} aria-hidden="true" />
+        </button>
+      </div>
+    </li>
+  );
 }
-// ---- PLACEHOLDER (to here) ---------------------------------------------

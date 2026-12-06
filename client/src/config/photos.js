@@ -14,7 +14,12 @@ export const sitePhoto = {
   // Auth hero photo by Adrien Olichon on Unsplash.
   authHead: "/images/auth-dining-room.jpg",
   aboutHead: "/images/hero-1.jpg",
+  cartHead: "/images/hero-2.jpg",
+  checkoutHead: "/images/checkout-head.jpg",
+  ordersHead: "/images/orders-head.jpg",
   contactHead: "/images/hero-3.jpg",
   menuHead: "/images/menu-head.jpg",
+  reservationHead: "/images/book-table.webp",
+  profileHead: "/images/auth-dining-room.jpg",
   bookTable: "/images/book-table.webp",
 };

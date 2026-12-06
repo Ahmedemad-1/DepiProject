@@ -6,57 +6,27 @@
  */
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { sitePhoto } from "../config/photos.js";
 import { useAuth } from "../context/AuthContext.jsx";
-import { formatPrice } from "../utils/formatPrice.js";
 import { getMyOrders } from "../services/api.js";
+import OrderCard from "../components/OrderCard.jsx";
+import Loader from "../components/Loader.jsx";
+import ErrorMessage from "../components/ErrorMessage.jsx";
 
-const STATUS_LABELS = {
-  received: "Received",
-  preparing: "Preparing",
-  ready: "Ready",
-  picked_up: "Picked up",
-  cancelled: "Cancelled",
-};
-
-function formatDate(value) {
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return value;
-  return d.toLocaleString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
-
-/* ---------- StatusBadge ---------- */
-function StatusBadge({ status }) {
+function OrdersHeader() {
   return (
-    <span className={`orders-badge orders-badge--${status}`}>
-      {STATUS_LABELS[status] ?? status}
-    </span>
-  );
-}
-
-/* ---------- OrderCard ---------- */
-function OrderCard({ order }) {
-  return (
-    <li className="orders-card">
-      <div className="orders-card-main">
-        <h2 className="orders-card-title">Order #{order.id}</h2>
-        <p className="orders-card-meta">{formatDate(order.createdAt)}</p>
+    <section
+      className="page-head"
+      style={{ "--photo": `url(${sitePhoto.ordersHead})` }}
+    >
+      <div className="container">
+        <p className="tag">Order history</p>
+        <h1>My orders</h1>
+        <p className="lead">
+          Track active pickup orders and revisit past meals.
+        </p>
       </div>
-
-      <div className="orders-card-side">
-        <StatusBadge status={order.status} />
-        <strong>{formatPrice(order.total)}</strong>
-      </div>
-
-      <Link to={`/orders/${order.id}`} className="btn-ghost orders-card-link">
-        View details
-      </Link>
-    </li>
+    </section>
   );
 }
 
@@ -98,13 +68,16 @@ export default function Orders() {
   if (!user) {
     return (
       <main id="main">
+        <OrdersHeader />
         <section className="sec">
-          <div className="state">
-            <h1>Please log in</h1>
-            <p>Log in to see your orders.</p>
-            <Link to="/login" className="btn-solid">
-              Log in
-            </Link>
+          <div className="container">
+            <div className="state">
+              <h2>Please log in</h2>
+              <p>Log in to see your orders.</p>
+              <Link to="/login" className="btn-solid">
+                Log in
+              </Link>
+            </div>
           </div>
         </section>
       </main>
@@ -114,8 +87,11 @@ export default function Orders() {
   if (loading) {
     return (
       <main id="main">
+        <OrdersHeader />
         <section className="sec">
-          <div className="state">Loading your orders...</div>
+          <div className="container">
+            <Loader label="Loading your orders" />
+          </div>
         </section>
       </main>
     );
@@ -124,10 +100,10 @@ export default function Orders() {
   if (error) {
     return (
       <main id="main">
+        <OrdersHeader />
         <section className="sec">
-          <div className="state">
-            <h1>Something went wrong</h1>
-            <p>{error}</p>
+          <div className="container">
+            <ErrorMessage message={error} />
           </div>
         </section>
       </main>
@@ -138,13 +114,16 @@ export default function Orders() {
   if (orders.length === 0) {
     return (
       <main id="main">
+        <OrdersHeader />
         <section className="sec">
-          <div className="state orders-empty">
-            <h1>No orders yet</h1>
-            <p>When you place an order, it will show up here.</p>
-            <Link to="/menu" className="btn-solid">
-              Browse the menu
-            </Link>
+          <div className="container">
+            <div className="state orders-empty">
+              <h2>No orders yet</h2>
+              <p>When you place an order, it will show up here.</p>
+              <Link to="/menu" className="btn-solid">
+                Browse the menu
+              </Link>
+            </div>
           </div>
         </section>
       </main>
@@ -154,16 +133,23 @@ export default function Orders() {
   /* ---------- the page ---------- */
   return (
     <main id="main">
+      <OrdersHeader />
       <section className="sec">
-        <div className="page-head">
-          <h1>My orders</h1>
+        <div className="container">
+          <div className="orders-toolbar">
+            <p className="orders-count">
+              {orders.length} {orders.length === 1 ? "order" : "orders"}
+            </p>
+            <Link to="/menu" className="btn-ghost sm">
+              Order again
+            </Link>
+          </div>
+          <ul className="orders-list">
+            {orders.map((order) => (
+              <OrderCard key={order.id} order={order} />
+            ))}
+          </ul>
         </div>
-
-        <ul className="orders-list">
-          {orders.map((order) => (
-            <OrderCard key={order.id} order={order} />
-          ))}
-        </ul>
       </section>
     </main>
   );

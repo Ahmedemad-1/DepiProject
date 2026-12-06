@@ -6,6 +6,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
+import { sitePhoto } from "../config/photos.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { formatPrice } from "../utils/formatPrice.js";
@@ -152,9 +153,13 @@ export default function Checkout() {
     setSubmitting(true);
     try {
       const now = new Date();
+      const asapTarget =
+        now.getSeconds() >= 50 && hours && nowMinutes() < toMinutes(hours.close)
+          ? new Date(now.getTime() + 60_000)
+          : now;
       const pickup =
         pickupMode === "asap"
-          ? toLocalIso(now)
+          ? toLocalIso(asapTarget)
           : (() => {
               const [h, m] = pickupTime.split(":").map(Number);
               const d = new Date();
@@ -186,8 +191,10 @@ export default function Checkout() {
       orderPlaced.current = true;
       clearCart();
       navigate(`/orders/${order.id}`, { state: { justPlaced: true } });
-    } catch {
-      setErrors({ form: "Something went wrong. Please try again." });
+    } catch (error) {
+      setErrors({
+        form: error?.message || "Something went wrong. Please try again.",
+      });
       setSubmitting(false);
     }
   }
@@ -195,209 +202,222 @@ export default function Checkout() {
   /* ---------- UI ---------- */
   return (
     <main id="main">
-      <section className="sec">
-        <div className="page-head">
+      <section
+        className="page-head"
+        style={{ "--photo": `url(${sitePhoto.checkoutHead})` }}
+      >
+        <div className="container">
+          <p className="tag">Pickup order</p>
           <h1>Checkout</h1>
+          <p className="lead">
+            Confirm your details, pickup time, and payment method.
+          </p>
         </div>
+      </section>
 
-        <form className="checkout-layout" onSubmit={handleSubmit} noValidate>
-          <div className="checkout-fields">
-            {/* ---- Customer ---- */}
-            <fieldset className="checkout-group">
-              <legend>Your details</legend>
+      <section className="sec">
+        <div className="container">
+          <form className="checkout-layout" onSubmit={handleSubmit} noValidate>
+            <div className="checkout-fields">
+              {/* ---- Customer ---- */}
+              <fieldset className="checkout-group">
+                <legend>Your details</legend>
 
-              <label className="checkout-label" htmlFor="co-name">
-                Name
-              </label>
-              <input
-                id="co-name"
-                className="form-control"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-              {errors.name && <p className="checkout-error">{errors.name}</p>}
-
-              <label className="checkout-label" htmlFor="co-phone">
-                Phone
-              </label>
-              <input
-                id="co-phone"
-                className="form-control"
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-              />
-              {errors.phone && <p className="checkout-error">{errors.phone}</p>}
-            </fieldset>
-
-            {/* ---- Pickup ---- */}
-            <fieldset className="checkout-group">
-              <legend>Pickup time</legend>
-
-              <label className="checkout-choice">
+                <label className="checkout-label" htmlFor="co-name">
+                  Name
+                </label>
                 <input
-                  type="radio"
-                  name="pickup"
-                  checked={pickupMode === "asap"}
-                  onChange={() => setPickupMode("asap")}
-                />
-                As soon as possible
-              </label>
-
-              <label className="checkout-choice">
-                <input
-                  type="radio"
-                  name="pickup"
-                  checked={pickupMode === "scheduled"}
-                  onChange={() => setPickupMode("scheduled")}
-                />
-                Choose a time
-              </label>
-
-              {pickupMode === "scheduled" && (
-                <input
+                  id="co-name"
                   className="form-control"
-                  type="time"
-                  aria-label="Pickup time"
-                  min={hours?.open}
-                  max={hours?.close}
-                  value={pickupTime}
-                  onChange={(e) => setPickupTime(e.target.value)}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                 />
-              )}
-              {hours && (
-                <p className="checkout-hint">
-                  Opening hours: {hours.open} - {hours.close}
+                {errors.name && <p className="checkout-error">{errors.name}</p>}
+
+                <label className="checkout-label" htmlFor="co-phone">
+                  Phone
+                </label>
+                <input
+                  id="co-phone"
+                  className="form-control"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
+                {errors.phone && (
+                  <p className="checkout-error">{errors.phone}</p>
+                )}
+              </fieldset>
+
+              {/* ---- Pickup ---- */}
+              <fieldset className="checkout-group">
+                <legend>Pickup time</legend>
+
+                <label className="checkout-choice">
+                  <input
+                    type="radio"
+                    name="pickup"
+                    checked={pickupMode === "asap"}
+                    onChange={() => setPickupMode("asap")}
+                  />
+                  As soon as possible
+                </label>
+
+                <label className="checkout-choice">
+                  <input
+                    type="radio"
+                    name="pickup"
+                    checked={pickupMode === "scheduled"}
+                    onChange={() => setPickupMode("scheduled")}
+                  />
+                  Choose a time
+                </label>
+
+                {pickupMode === "scheduled" && (
+                  <input
+                    className="form-control"
+                    type="time"
+                    aria-label="Pickup time"
+                    min={hours?.open}
+                    max={hours?.close}
+                    value={pickupTime}
+                    onChange={(e) => setPickupTime(e.target.value)}
+                  />
+                )}
+                {hours && (
+                  <p className="checkout-hint">
+                    Opening hours: {hours.open} - {hours.close}
+                  </p>
+                )}
+                {errors.pickup && (
+                  <p className="checkout-error">{errors.pickup}</p>
+                )}
+              </fieldset>
+
+              {/* ---- Payment ---- */}
+              <fieldset className="checkout-group">
+                <legend>Payment</legend>
+
+                <label className="checkout-choice">
+                  <input
+                    type="radio"
+                    name="payment"
+                    checked={payment === "cash"}
+                    onChange={() => setPayment("cash")}
+                  />
+                  Cash on pickup
+                </label>
+
+                <label className="checkout-choice">
+                  <input
+                    type="radio"
+                    name="payment"
+                    checked={payment === "card"}
+                    onChange={() => setPayment("card")}
+                  />
+                  Card (demo)
+                </label>
+
+                {payment === "card" && (
+                  <>
+                    <label className="checkout-label" htmlFor="co-card">
+                      Card number
+                    </label>
+                    <input
+                      id="co-card"
+                      className="form-control"
+                      inputMode="numeric"
+                      autoComplete="off"
+                      placeholder="1234 5678 9012 3456"
+                      value={cardNumber.replace(/(.{4})/g, "$1 ").trim()}
+                      onChange={(e) =>
+                        setCardNumber(
+                          e.target.value.replace(/\D/g, "").slice(0, 16),
+                        )
+                      }
+                    />
+                    {errors.cardNumber && (
+                      <p className="checkout-error">{errors.cardNumber}</p>
+                    )}
+
+                    <div className="checkout-row">
+                      <div>
+                        <label className="checkout-label" htmlFor="co-exp">
+                          Expiry
+                        </label>
+                        <input
+                          id="co-exp"
+                          className="form-control"
+                          autoComplete="off"
+                          placeholder="MM/YY"
+                          maxLength={5}
+                          value={expiry}
+                          onChange={(e) => setExpiry(e.target.value)}
+                        />
+                        {errors.expiry && (
+                          <p className="checkout-error">{errors.expiry}</p>
+                        )}
+                      </div>
+                      <div>
+                        <label className="checkout-label" htmlFor="co-cvv">
+                          CVV
+                        </label>
+                        <input
+                          id="co-cvv"
+                          className="form-control"
+                          inputMode="numeric"
+                          autoComplete="off"
+                          maxLength={4}
+                          value={cvv}
+                          onChange={(e) =>
+                            setCvv(e.target.value.replace(/\D/g, ""))
+                          }
+                        />
+                        {errors.cvv && (
+                          <p className="checkout-error">{errors.cvv}</p>
+                        )}
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                <p className="checkout-demo">
+                  Demo mode - no real payment is processed
+                </p>
+              </fieldset>
+            </div>
+
+            {/* ---- Order summary ---- */}
+            <aside className="checkout-summary">
+              <h2>Order summary</h2>
+              <ul className="checkout-lines">
+                {items.map((line) => (
+                  <li key={line.lineId} className="checkout-line">
+                    <span>
+                      {line.quantity} x {line.name}
+                      {line.size ? ` (${line.size})` : ""}
+                    </span>
+                    <span>{formatPrice(line.unitPrice * line.quantity)}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="checkout-total">
+                <span>Total</span>
+                <strong>{formatPrice(total)}</strong>
+              </p>
+
+              {errors.form && (
+                <p className="checkout-error" role="alert">
+                  {errors.form}
                 </p>
               )}
-              {errors.pickup && (
-                <p className="checkout-error">{errors.pickup}</p>
-              )}
-            </fieldset>
 
-            {/* ---- Payment ---- */}
-            <fieldset className="checkout-group">
-              <legend>Payment</legend>
-
-              <label className="checkout-choice">
-                <input
-                  type="radio"
-                  name="payment"
-                  checked={payment === "cash"}
-                  onChange={() => setPayment("cash")}
-                />
-                Cash on pickup
-              </label>
-
-              <label className="checkout-choice">
-                <input
-                  type="radio"
-                  name="payment"
-                  checked={payment === "card"}
-                  onChange={() => setPayment("card")}
-                />
-                Card (demo)
-              </label>
-
-              {payment === "card" && (
-                <>
-                  <label className="checkout-label" htmlFor="co-card">
-                    Card number
-                  </label>
-                  <input
-                    id="co-card"
-                    className="form-control"
-                    inputMode="numeric"
-                    autoComplete="off"
-                    placeholder="1234 5678 9012 3456"
-                    value={cardNumber.replace(/(.{4})/g, "$1 ").trim()}
-                    onChange={(e) =>
-                      setCardNumber(
-                        e.target.value.replace(/\D/g, "").slice(0, 16),
-                      )
-                    }
-                  />
-                  {errors.cardNumber && (
-                    <p className="checkout-error">{errors.cardNumber}</p>
-                  )}
-
-                  <div className="checkout-row">
-                    <div>
-                      <label className="checkout-label" htmlFor="co-exp">
-                        Expiry
-                      </label>
-                      <input
-                        id="co-exp"
-                        className="form-control"
-                        autoComplete="off"
-                        placeholder="MM/YY"
-                        maxLength={5}
-                        value={expiry}
-                        onChange={(e) => setExpiry(e.target.value)}
-                      />
-                      {errors.expiry && (
-                        <p className="checkout-error">{errors.expiry}</p>
-                      )}
-                    </div>
-                    <div>
-                      <label className="checkout-label" htmlFor="co-cvv">
-                        CVV
-                      </label>
-                      <input
-                        id="co-cvv"
-                        className="form-control"
-                        inputMode="numeric"
-                        autoComplete="off"
-                        maxLength={4}
-                        value={cvv}
-                        onChange={(e) =>
-                          setCvv(e.target.value.replace(/\D/g, ""))
-                        }
-                      />
-                      {errors.cvv && (
-                        <p className="checkout-error">{errors.cvv}</p>
-                      )}
-                    </div>
-                  </div>
-                </>
-              )}
-
-              <p className="checkout-demo">
-                Demo mode - no real payment is processed
-              </p>
-            </fieldset>
-          </div>
-
-          {/* ---- Order summary ---- */}
-          <aside className="checkout-summary">
-            <h2>Order summary</h2>
-            <ul className="checkout-lines">
-              {items.map((line) => (
-                <li key={line.lineId} className="checkout-line">
-                  <span>
-                    {line.quantity} x {line.name}
-                    {line.size ? ` (${line.size})` : ""}
-                  </span>
-                  <span>{formatPrice(line.unitPrice * line.quantity)}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="checkout-total">
-              <span>Total</span>
-              <strong>{formatPrice(total)}</strong>
-            </p>
-
-            {errors.form && (
-              <p className="checkout-error" role="alert">
-                {errors.form}
-              </p>
-            )}
-
-            <button type="submit" className="btn-solid" disabled={submitting}>
-              {submitting ? "Placing order..." : "Place order"}
-            </button>
-          </aside>
-        </form>
+              <button type="submit" className="btn-solid" disabled={submitting}>
+                {submitting ? "Placing order..." : "Place order"}
+              </button>
+            </aside>
+          </form>
+        </div>
       </section>
     </main>
   );

@@ -21,7 +21,8 @@ export const BRAND = {
   descriptor: "Restaurant", // small text under the name in the logo
   fullName: "VELORA RESTAURANT", // tab title, aria-labels, footer copyright
   tagline: "Good Food Great Mood",
-  blurb: "Egyptian favorites, grilled dishes, pizza, pasta, burgers, desserts, and drinks.",
+  blurb:
+    "Egyptian favorites, grilled dishes, pizza, pasta, burgers, desserts, and drinks.",
   address: "El Nasr Street, Maadi, Cairo, Egypt",
   phone: "+20 1556145996",
   email: "VeloraRestaurant.info@gmail.com",

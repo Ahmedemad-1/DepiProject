@@ -39,13 +39,15 @@ Real backend base URL: `http://localhost:8000` (FastAPI). Set `VITE_API_MODE=rea
 | POST | `/menu` | Admin; creates a dish; 201 |
 | PUT / PATCH | `/menu/{id}` | Admin; replace or partially update a dish |
 | DELETE | `/menu/{id}` | Admin; 204; old order lines keep their copied name and price |
-| POST | `/orders` | Customer; nested items; server computes every price and total; 201 |
+| POST | `/orders` | Customer; nested items; server checks pickup time against opening hours and computes every price and total; 201 |
 | GET | `/orders` | Customer: own orders. Admin: all orders |
 | GET | `/orders/{id}` | Owner or admin; includes nested `items`; 403 for another customer |
 | PATCH | `/orders/{id}/status` | Admin advances status or cancels while `received`; owner may cancel their own order while `received` |
-| POST | `/reservations` | Customer; starts as `pending`; 201 |
+| POST | `/reservations` | Customer; `time` must be local `HH:MM`; starts as `pending`; rejects past dates, past times today, and times outside opening hours; 201 |
 | GET | `/reservations` | Customer: own. Admin: all |
 | PATCH | `/reservations/{id}` | Admin confirms/cancels; owner may cancel their own pending reservation |
+
+Menu create/update trims required dish and extra names and rejects names that become blank. Extra names must be unique within one dish, ignoring letter case, so the order API can resolve each selected extra to exactly one price.
 
 All protected routes require `Authorization: Bearer <token>`. Missing or invalid tokens return 401; customer access to admin-only actions returns 403. The real API nests `items` in an order and uses JWT authentication; the mock keeps order items in a separate `orderItems` collection. The frontend adapter handles these differences.
 
@@ -54,7 +56,7 @@ Registration and login return `{ "accessToken": "...", "tokenType": "bearer", "u
 ### Real order request
 ```json
 {
-  "pickupTime": "2026-11-30T18:30:00",
+  "pickupTime": "2030-01-01T18:30:00",
   "paymentMethod": "cash",
   "items": [
     { "menuItemId": 117, "quantity": 2, "size": "medium", "extras": [] }
@@ -62,7 +64,7 @@ Registration and login return `{ "accessToken": "...", "tokenType": "bearer", "u
 }
 ```
 
-The API ignores client-supplied user IDs, prices, and totals. It checks availability, supported sizes and extras, then returns the computed order with nested `items`. Card numbers, expiry dates, and CVVs are not accepted by this API. `card_demo` is only a payment-method label.
+The API ignores client-supplied user IDs, prices, and totals. It rejects pickup times in the past or outside `settings.openingHours`, checks availability, supported sizes and extras, then returns the computed order with nested `items`. Naive `pickupTime` values and reservation date checks use the restaurant timezone `Africa/Cairo`, regardless of the backend host timezone. Card numbers, expiry dates, and CVVs are not accepted by this API. `card_demo` is only a payment-method label.
 
 Validation errors use FastAPI's JSON `detail`; business-rule errors use a clear string detail. Common statuses are 400 (invalid business input), 401 (not signed in), 403 (not allowed), 404 (missing record), 409 (conflict or invalid state transition), and 422 (request validation).
 
@@ -85,9 +87,9 @@ Validation errors use FastAPI's JSON `detail`; business-rule errors use a clear 
 - Size multipliers: small = 0.7, medium = 1, large = 1.2 (`settings.sizeMultipliers`)
 - Unit price = `basePrice × size multiplier + selected extras`
 - Order statuses: `received → preparing → ready → picked_up` (cancel only before `preparing`)
-- Reservation: party size 1–10, no past dates, within opening hours
+- Reservation: party size 1–10, no past dates or same-day past times, within opening hours
 - Order JSON example:
 ```json
-{ "userId": 2, "pickupTime": "2026-11-12T20:15", "paymentMethod": "cash",
-  "subtotal": 207, "total": 207, "status": "received", "createdAt": "2026-11-12T19:40:00" }
+{ "userId": 2, "pickupTime": "2030-01-01T20:15", "paymentMethod": "cash",
+  "subtotal": 207, "total": 207, "status": "received", "createdAt": "2030-01-01T19:40:00" }
 ```
