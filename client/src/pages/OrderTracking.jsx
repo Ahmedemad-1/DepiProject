@@ -6,22 +6,34 @@
  */
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { Check } from "lucide-react";
+import { sitePhoto } from "../config/photos.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { formatPrice } from "../utils/formatPrice.js";
 import { getOrder, getOrderItems, updateOrder } from "../services/api.js";
-
-const STEPS = [
-  { key: "received", label: "Received" },
-  { key: "preparing", label: "Preparing" },
-  { key: "ready", label: "Ready" },
-  { key: "picked_up", label: "Picked up" },
-];
+import StatusStepper from "../components/StatusStepper.jsx";
+import Loader from "../components/Loader.jsx";
+import ErrorMessage from "../components/ErrorMessage.jsx";
 
 const PAYMENT_LABELS = {
   cash: "Cash on pickup",
   card: "Card (demo)",
+  card_demo: "Card (demo)",
 };
+
+function OrderTrackingHeader({ title = "Order status" }) {
+  return (
+    <section
+      className="page-head"
+      style={{ "--photo": `url(${sitePhoto.ordersHead})` }}
+    >
+      <div className="container">
+        <p className="tag">Live order status</p>
+        <h1>{title}</h1>
+        <p className="lead">Follow your kitchen progress in real time.</p>
+      </div>
+    </section>
+  );
+}
 
 const REFRESH_MS = 30000; // auto-refresh every 30 seconds
 
@@ -34,36 +46,6 @@ function formatPickup(value) {
     hour: "2-digit",
     minute: "2-digit",
   });
-}
-
-/* ---------- StatusStepper ---------- */
-function StatusStepper({ status }) {
-  if (status === "cancelled") {
-    return <p className="track-cancelled">This order was cancelled.</p>;
-  }
-
-  const current = STEPS.findIndex((s) => s.key === status);
-
-  return (
-    <ol className="track-steps" aria-label="Order progress">
-      {STEPS.map((step, index) => {
-        const state =
-          index < current ? "done" : index === current ? "current" : "todo";
-        return (
-          <li
-            key={step.key}
-            className={`track-step track-step--${state}`}
-            aria-current={state === "current" ? "step" : undefined}
-          >
-            <span className="track-step-dot">
-              {state === "done" ? <Check size={16} /> : index + 1}
-            </span>
-            <span className="track-step-label">{step.label}</span>
-          </li>
-        );
-      })}
-    </ol>
-  );
 }
 
 export default function OrderTracking() {
@@ -134,8 +116,11 @@ export default function OrderTracking() {
   if (loading) {
     return (
       <main id="main">
+        <OrderTrackingHeader />
         <section className="sec">
-          <div className="state">Loading your order...</div>
+          <div className="container">
+            <Loader label="Loading your order" />
+          </div>
         </section>
       </main>
     );
@@ -144,13 +129,15 @@ export default function OrderTracking() {
   if (error || !order) {
     return (
       <main id="main">
+        <OrderTrackingHeader />
         <section className="sec">
-          <div className="state">
-            <h1>Order not found</h1>
-            <p>{error || "We could not find this order."}</p>
-            <Link to="/orders" className="btn-solid">
-              Back to my orders
-            </Link>
+          <div className="container">
+            <div className="state">
+              <ErrorMessage message={error || "We could not find this order."} />
+              <Link to="/orders" className="btn-solid">
+                Back to my orders
+              </Link>
+            </div>
           </div>
         </section>
       </main>
@@ -162,13 +149,16 @@ export default function OrderTracking() {
   if (!allowed) {
     return (
       <main id="main">
+        <OrderTrackingHeader />
         <section className="sec">
-          <div className="state">
-            <h1>No access</h1>
-            <p>You can only view your own orders.</p>
-            <Link to="/" className="btn-solid">
-              Back to home
-            </Link>
+          <div className="container">
+            <div className="state">
+              <h2>No access</h2>
+              <p>You can only view your own orders.</p>
+              <Link to="/" className="btn-solid">
+                Back to home
+              </Link>
+            </div>
           </div>
         </section>
       </main>
@@ -178,12 +168,10 @@ export default function OrderTracking() {
   /* ---------- the page ---------- */
   return (
     <main id="main">
+      <OrderTrackingHeader title={`Order #${order.id}`} />
       <section className="sec">
-        <div className="page-head">
-          <h1>Order #{order.id}</h1>
-        </div>
-
-        <div className="track-layout">
+        <div className="container">
+          <div className="track-layout">
           {justPlaced && (
             <p className="track-banner" role="status">
               Thank you! Your order has been placed.
@@ -245,21 +233,24 @@ export default function OrderTracking() {
             </p>
           )}
 
-          {/* Cancel button: visible only while the status is 'received' */}
-          {order.status === "received" && (
-            <button
-              type="button"
-              className="btn-ghost"
-              onClick={handleCancel}
-              disabled={cancelling}
-            >
-              {cancelling ? "Cancelling..." : "Cancel order"}
-            </button>
-          )}
+          <div className="track-actions">
+            {/* Cancel button: visible only while the status is 'received' */}
+            {order.status === "received" && (
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={handleCancel}
+                disabled={cancelling}
+              >
+                {cancelling ? "Cancelling..." : "Cancel order"}
+              </button>
+            )}
 
-          <Link to="/orders" className="btn-ghost">
-            Back to my orders
-          </Link>
+            <Link to="/orders" className="btn-ghost">
+              Back to my orders
+            </Link>
+          </div>
+        </div>
         </div>
       </section>
     </main>

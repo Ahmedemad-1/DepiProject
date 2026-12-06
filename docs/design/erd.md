@@ -9,7 +9,7 @@ erDiagram
   CATEGORIES ||--o{ MENU_ITEMS : contains
   MENU_ITEMS ||--o{ MENU_ITEM_EXTRAS : offers
   ORDERS ||--|{ ORDER_ITEMS : includes
-  MENU_ITEMS ||--o{ ORDER_ITEMS : "ordered as"
+  MENU_ITEMS o|--o{ ORDER_ITEMS : "ordered as"
 
   USERS { int id PK string name string email string password_hash string phone string role }
   CATEGORIES { int id PK string name string name_ar string description string image }
@@ -23,5 +23,5 @@ erDiagram
 ## Reading the diagram
 - One user places many orders and makes many reservations.
 - One category contains many dishes; one dish offers many extras.
-- One order includes one or more order items. Each item points to a dish, but also keeps its own copy of the dish name and unit price.
-- `ORDER_ITEMS.menu_item_id` can become empty if a dish is deleted; the copied `name` keeps the order readable.
+- One order includes one or more order items. An item points to zero or one current dish, and keeps its own copy of the dish name and unit price.
+- `ORDER_ITEMS.menu_item_id` becomes empty if a dish is deleted; the copied `name` keeps the order readable.

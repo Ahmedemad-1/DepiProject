@@ -1,20 +1,13 @@
-<!--
-FILE      : docs/design/problem-statement.md
-DEPI ITEM : System Analysis & Design - Problem Statement & Objectives
-OWNER     : Heba Talaat (suggested - change if the team reassigns)
-DUE       : 6 Nov 2026
-WHAT TO DO:
-  1. Write the problem the restaurant system solves (3-5 sentences) and the objectives.
-SHORTCUT  : The content already exists in docs/planning/PROJECT_PLAN.docx (section 1): copy it here and improve it.
-Delete this comment block when the file is done.
--->
-
 # Problem Statement and Objectives
 
 ## Problem
-TODO
+
+Customers need a convenient way to review a restaurant's menu, choose dish sizes and extras, and arrange pickup without visiting the restaurant first. They also need to request a table and check the progress of an order after it is placed. Restaurant staff need a single place to maintain menu availability, update order statuses, and respond to reservation requests. This project brings those tasks together in a responsive website with visitor, customer, and admin access; ordering is for pickup only and payment is a demonstration flow.
 
 ## Objectives
-1. TODO
-2. TODO
-3. TODO
+
+1. Let visitors browse, search, and filter the menu, view dish details, and build a cart whose prices reflect selected sizes and extras.
+2. Let signed-in customers place pickup orders using cash or the demo card flow, then view order history and track order status without storing card details.
+3. Let signed-in customers request tables and view or cancel pending reservations, subject to the project's date, time, and party-size rules.
+4. Let admins maintain menu items and availability, advance valid order statuses, and confirm or cancel pending reservations.
+5. Provide a responsive English-first interface and validate access, input, pricing, and business rules in both the frontend and the FastAPI backend.

@@ -1,5 +1,7 @@
 """FastAPI application setup, CORS, database tables, and route registration."""
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -8,7 +10,13 @@ from app.database import Base, engine
 from app.routers import auth, categories, menu, orders, reservations, settings as settings_router
 
 
-app = FastAPI(title="VELORA Restaurant API", version="1.0.0")
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    Base.metadata.create_all(bind=engine)
+    yield
+
+
+app = FastAPI(title="VELORA Restaurant API", version="1.0.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -17,11 +25,6 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type"],
 )
-
-
-@app.on_event("startup")
-def create_database_tables():
-    Base.metadata.create_all(bind=engine)
 
 
 @app.get("/health")

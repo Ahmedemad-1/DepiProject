@@ -10,10 +10,16 @@ Delete this comment block when the file is done.
 
 # Bug report
 
-No verified application bugs have been recorded as of 5 Dec 2026. Add a row after a bug is
-reproduced during testing; test environment blockers belong in the test execution record.
+An intermittent local-run loading issue was recorded on 5 Dec 2026. Earlier checks of the Vite
+instance at port 5173 showed Loading on `/menu`, while Chrome could load mock API categories at
+port 3001 and an isolated instance at port 5174 loaded the menu. In the latest Chrome observation,
+`/menu` rendered 82 dishes at a 469px responsive width. The original instance's effective API mode
+and URL remain unverified, and the loading cause is unknown. The shared API helper now aborts
+requests after 15 seconds so stalled requests reach the existing error state; that error state
+has not been verified in the affected browser runtime, so BUG-001 remains open.
 
 | ID | Description | Steps to reproduce | Found by | Status | Fix / commit |
 |---|---|---|---|---|---|
+| BUG-001 | The Vite instance at port 5173 has intermittently remained in Loading during API-backed flows; a later Chrome check rendered the menu. | Earlier checks of `http://localhost:5173/menu` remained on Loading while the mock API returned 19 categories. A later check rendered 82 dishes at 469px responsive width. The running Vite process's effective API mode and URL are still unknown. | Ahmed Emad | open | Added a 15-second timeout in `client/src/services/api.js` so stalled requests reach the existing error state. Need repeatable startup/network evidence and verify the timeout error state in the affected browser runtime. |
 
 Status values: open, in progress, fixed, won't fix.

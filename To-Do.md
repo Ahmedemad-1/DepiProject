@@ -1,10 +1,10 @@
 # DEPI Graduation Project: Restaurant Website To-Do List
 
-**Updated against the repository on Nov 28, 2026.** Login/Register and the admin pages are implemented; the customer cart, order-list, reservation, and profile pages still contain placeholders.
+**Updated against the repository on Dec 6, 2026.** Customer cart, order-list, reservation, and profile pages now have implementations. Frontend build passes; backend suite passes 45 tests with one Starlette/httpx deprecation warning. Browser checks T1–T5, T9–T11, and T13 passed; API case T12 passed in FastAPI TestClient. Browser checks T6–T8 remain outstanding.
 
 Team: Ahmed Emad, Ahmed Taher, Shorouk, Heba Talaat
 
-Stack in the repository: React 19 (Vite), Bootstrap, React Router, json-server 0.17.4, and a FastAPI + SQLite backend. Ahmed Emad has chosen to finish the FastAPI backend; its routers and data setup are implemented, but the automated tests have not run because Python is unavailable in the current environment.
+Stack in the repository: React 19 (Vite), Bootstrap, React Router, json-server 0.17.4, and a FastAPI + SQLite backend. Ahmed Emad has chosen to finish the FastAPI backend; its routers and data setup are implemented. The 45-test automated API suite passes in `server/.venv` with one Starlette/httpx deprecation warning.
 
 Decisions in the repository: pickup only, small/medium/large sizes, optional extras, protected admin routes, English first with Arabic optional. The design is **Velora**; Nocturne is archived. Brand/contact details and opening hours still need team confirmation.
 
@@ -16,7 +16,7 @@ Decisions in the repository: pickup only, small/medium/large sizes, optional ext
 
 ## Current snapshot
 
-The current branch is `feature/backend-contract`. Login/Register, Checkout, OrderTracking, and the admin dashboard/management pages have implementations. Cart, Orders, Reservation, and Profile still render placeholders. `ProtectedRoute` enforces customer/admin access in development and production; json-server itself does not enforce roles. FastAPI routers, SQLAlchemy models, and seed logic are present. API tests were added in `server/tests/test_api.py`, but `py -m pytest -q` could not run because no Python installation is available. Deployment and browser flows remain unverified. Dish image coverage has not been checked record by record.
+The current branch is `feature/finish-project`. Login/Register, Cart, Checkout, Orders, OrderTracking, Reservation, Profile, and the admin dashboard/management pages have implementations. `ProtectedRoute` enforces customer/admin access in development and production; json-server itself does not enforce roles. FastAPI routers, SQLAlchemy models, seed logic, and 45 API tests are present. All 45 API tests pass in `server/.venv` with one Starlette/httpx deprecation warning. The frontend production build passes and lint exits successfully with 14 warnings; formatting check fails on six files. Browser checks T1–T5, T9–T11, and T13 passed; API case T12 passed in TestClient. T6–T8, authenticated live write paths, deployment, and dish image coverage remain unverified; the local FastAPI menu/category read integration passed.
 
 ## Phase 0: Decisions
 
@@ -39,7 +39,7 @@ The current branch is `feature/backend-contract`. Login/Register, Checkout, Orde
 
 - [x] Velora theme, fonts, and styles are present.
 - [x] Navbar, Footer, Layout, Loader, ErrorMessage, DishCard, and Logo exist.
-- [x] Routes exist, with placeholders for unfinished pages.
+- [x] Routes exist; all registered pages have implementations, but browser acceptance is outstanding.
 - [x] FormInput is implemented and used by Login and Register.
 - [ ] QuantitySelector remains a placeholder; dish quantity controls are implemented inline on the dish page.
 - [x] StatusBadge and ConfirmModal are implemented for the admin pages.
@@ -47,9 +47,10 @@ The current branch is `feature/backend-contract`. Login/Register, Checkout, Orde
 ## Phase 3: Paperwork and design
 
 - [x] `orderItems`/`order_items` preserve the dish name at order time in the data contract and schema.
-- [x] ERD and database-schema documents exist and describe the schema.
+- [x] ERD and database-schema documents match the SQLAlchemy model/schema and preserve order item history; model/schema parity is covered in the backend suite.
 - [ ] Wireframes are not present in `docs/design/wireframes/`; the README table is unticked. Confirm with the instructor whether all are required or whether screenshots of implemented pages are acceptable.
-- [ ] Minimum design documents are incomplete: problem statement is TODO, use case descriptions are TODO, and software architecture is TODO.
+- [x] Problem statement, use-case descriptions, software architecture, ERD, and database schema documents are complete; the use-case draft should be reviewed by Heba Talaat.
+- [ ] Wireframes and the order sequence diagram are still missing or incomplete; confirm with the instructor whether screenshots can replace the wireframes.
 - [ ] Confirm whether overdue planning/design deliverables can still be submitted; repo cannot verify an instructor response.
 
 ## Phase 4: Menu and dish pages
@@ -66,26 +67,28 @@ The current branch is `feature/backend-contract`. Login/Register, Checkout, Orde
 - [x] Build Login and Register forms and connect them to the existing mock API and AuthContext.
 - [x] Add field validation, login errors, return redirect, duplicate-email check, and customer-only registration.
 - [x] Disable `BYPASS_AUTH` so protected routes are guarded in development too.
-- [ ] Run and verify login, registration, return redirect, and protected routes while logged out and as customer/admin.
-- [ ] Build Profile page (currently a placeholder).
+- [x] Verify logged-out checkout and signed-in customer admin-route guards in the browser (T5 and T9); login, registration, return redirect, and admin-account access still need verification.
+- [x] Profile page lists the signed-in customer's reservations and supports cancellation while pending; verify in browser.
 
 ## Phase 6: Cart and checkout
 
 - [x] `CartContext` supports add, quantity update, remove, clear, computed totals, and localStorage persistence; distinct size/extras make distinct cart lines.
-- [ ] Build the Cart page and review `CartItem` / `OrderSummary` components; Checkout has an implementation but needs browser verification.
+- [x] FastAPI order creation rejects past pickup times and times outside the configured opening hours; automated coverage is in `server/tests/test_api.py`.
+- [x] Cart page, `CartItem`, and `OrderSummary` are implemented; Checkout also has an implementation. Verify the full flow in browser.
 - [ ] Verify checkout validation, pickup-time rules, cash/demo-card validation, decline behavior, and safe handling if saving an order fails partway.
 - [ ] Verify success clears the cart and navigates to the new order with confirmation.
 
 ## Phase 7: Order history and tracking
 
-- [ ] Build the Orders page (currently a placeholder); OrderTracking has an implementation with owner checks, 30-second refresh, and cancellation while status is `received`.
+- [x] Orders page uses a shared order card; OrderTracking has owner checks, 30-second refresh, and cancellation while status is `received`.
 - [ ] Verify order history, ownership checks, tracking refresh, and cancellation in the browser.
 
 ## Phase 8: Table reservations
 
-- [ ] Build Reservation page (currently a placeholder).
-- [ ] Validate past date, opening hours, party size, phone format, and duplicate pending reservation.
-- [ ] Create pending reservations and show confirmation; add reservation listing/cancellation to Profile.
+- [x] Reservation page validates date, opening hours, party size, phone format, and duplicate pending reservation; creates pending reservations and shows confirmation.
+- [x] Reservation API rejects times earlier than the current local time when the reservation date is today; the form also prevents selecting a past time today.
+- [x] Profile lists reservations and supports cancellation while pending.
+- [ ] Verify reservation creation and cancellation in browser and real-backend mode.
 
 ## Phase 9: Admin pages
 
@@ -95,11 +98,13 @@ The current branch is `feature/backend-contract`. Login/Register, Checkout, Orde
 
 ## Phase 10: Real backend (conditional on team decision)
 
-The FastAPI/SQLite implementation is present. Its API tests are now written but remain unrun until a Python environment with the project requirements is available.
+The FastAPI/SQLite implementation is present. The API suite passes in the existing `server/.venv`; local read integration passed for FastAPI menu/categories, while authenticated live write flows and deployment remain open.
 
 - [x] Ahmed Emad chose the FastAPI backend for completion.
 - [x] Configuration, database models, seed, auth/security, and API routers are implemented against `docs/api.md` and `server/schema.sql`.
-- [ ] Run and resolve the API test suite; the current environment has no Python installation.
+- [x] Pin the verified direct Python dependencies in `server/requirements.txt`; `pip check` reports no broken requirements in the existing backend environment.
+- [x] Run the 45-test API suite; all tests pass with one Starlette/httpx deprecation warning in `server/.venv`.
+- [x] Verify `server/schema.sql` table/column, foreign-key, check-constraint, and named-index parity against SQLAlchemy metadata in an in-memory SQLite test.
 - [ ] Verify frontend flows against FastAPI by setting `VITE_API_MODE=real` and `VITE_API_URL`.
 - **Optional:** Automated tests are optional per repository guidance.
 
@@ -110,23 +115,26 @@ The FastAPI/SQLite implementation is present. Its API tests are now written but 
 
 ## Phase 12: Testing and polish
 
-- [ ] Run and record test cases T1–T12 in `docs/testing/test-plan.md`; the table is currently blank.
+- [ ] Investigate BUG-001: the 15-second frontend API timeout is implemented, but its error/retry state has not been verified in the affected runtime and the earlier port-5173 Loading cause remains undetermined. Complete T6–T8 with test customer/admin sessions; T1–T5, T9–T11 passed in browser checks. T10 measured no horizontal overflow at 470 CSS px. T12 passed in FastAPI TestClient with an in-memory database, and T13 passed against local FastAPI menu/category endpoints.
+- [x] Run T12 and the automated API suite in the existing isolated environment; T12 passed and all 45 API tests passed with one Starlette/httpx deprecation warning.
 - [ ] Record and resolve discovered bugs in `docs/testing/bug-report.md`.
-- [ ] Verify visitor, customer, and admin flows plus a ~375px viewport; no test evidence was produced in this review.
-- [ ] Run lint, formatting check, and build before release; not verified in this update.
-- [ ] Remove placeholder pages/components only when no longer used. `PagePlaceholder.jsx` is still imported by unfinished pages/components, so it is currently needed.
+- [ ] Verify remaining visitor, customer, and admin flows plus a ~375px viewport; T1–T5, T9, and T11 are recorded as browser passes.
+- [x] Run lint, formatting check, and build: build passed; lint exited 0 with 14 warnings; formatting check failed on six files (`brand.js`, `About.jsx`, `Checkout.jsx`, `app.css`, `layout.css`, `pages.css`).
+- [ ] Optional selector components still contain placeholders and import `PagePlaceholder.jsx`; the required menu and dish flows are implemented inline. Keep the helper until the team decides whether to finish or retire those optional components.
 
 ## Phase 13: Deployment
 
 - [ ] Choose and deploy the API (json-server also needs a persistent host if used live).
 - [ ] Deploy the frontend to Netlify or Vercel.
 - [ ] Set production `VITE_API_URL` and verify the live flows.
-- [ ] Fill in `docs/deployment.md` and the live link in `README.md`.
+- [x] Prepare the deployment runbook in `docs/deployment.md`; provider-specific commands and URLs remain pending host selection.
+- [ ] Add the verified live link to the root `README.md` after deployment.
 
 ## Phase 14: Final documents and presentation
 
-- [ ] Finish `docs/user-manual.md` with instructions and screenshots from the live site.
-- [ ] Finish `docs/technical-documentation.md` and complete/update `docs/api.md` to match the shipped implementation.
+- [ ] Capture screenshots from the live site for the written instructions in `docs/user-manual.md` after deployment.
+- [x] Document the implemented architecture, database startup/seed behavior, auth, order and reservation rules in `docs/technical-documentation.md`.
+- [ ] Verify authenticated write flows in `docs/api.md` against the running frontend/backend; the local menu/category read integration passed, while live writes remain open. Add host and production settings to `docs/technical-documentation.md` after deployment.
 - [ ] Update roles with contribution evidence and fill KPI results.
 - [ ] Review each deliverable with the instructor and update `docs/DELIVERABLES.md` statuses.
 - [ ] Complete presentation sections and rehearse each member's part.

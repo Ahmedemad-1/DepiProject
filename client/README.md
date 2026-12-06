@@ -14,9 +14,11 @@ The mock is the default (`VITE_API_MODE=mock`). To use FastAPI, keep the fronten
 open, run the backend using `../server/README.md`, set `VITE_API_MODE=real` and
 `VITE_API_URL=http://localhost:8000` in `.env`, then restart Vite. Sign in again after
 switching modes so the browser has a token from the selected API.
+Vite reads these settings when it starts; if API-backed pages stay in Loading after a mode or
+URL change, stop the old Vite process and start it again so the new settings take effect.
 
 ## Folders
-- `src/pages` – one file per page (admin pages in `src/pages/admin`). Home, Menu, Dish Details, About, Contact, and Not Found are built; other pages are still placeholders. Read the current file and its header before editing. Full list: `../docs/pages.md`
+- `src/pages` – one file per page (admin pages in `src/pages/admin`). All registered routes have page implementations; several optional selector components remain placeholders. Read the current file and its header before editing. Full list: `../docs/pages.md`
 - `src/components` – reusable pieces (Navbar, Footer, DishCard, Loader, ...)
 - `src/hooks` – `useMenu` (loads dishes and categories once)
 - `src/context` – AuthContext, CartContext (cart saved in localStorage)

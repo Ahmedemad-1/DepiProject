@@ -6,5 +6,7 @@ import {
 export default function StatusBadge({ status }) {
   const label =
     ORDER_STATUS_LABELS[status] || RESERVATION_STATUS_LABELS[status] || status;
-  return <span className="status-badge">{label}</span>;
+  return (
+    <span className={`status-badge status-badge--${status}`}>{label}</span>
+  );
 }

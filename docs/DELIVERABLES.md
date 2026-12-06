@@ -29,21 +29,21 @@ See the full table in `docs/design/README.md` (minimum: wireframes, ERD, use cas
 ## 30 Nov 2026 - Implementation
 | Item | File / folder | Owner | Current status |
 |---|---|---|---|
-| Frontend source code | `client/` (every page and component: see `docs/pages.md`) | Ahmed Taher, Shorouk, Heba Talaat | Partial: Cart, Reservation, Orders, and Profile are placeholders; implemented pages still need browser verification. |
-| Backend + database | `server/` | Ahmed Emad | Implemented, but automated API tests could not run in the audit environment because FastAPI is not installed. See `server/README.md`. |
+| Frontend source code | `client/` (every page and component: see `docs/pages.md`) | Ahmed Taher, Shorouk, Heba Talaat | Pages implemented. T1–T5, T9–T11, and T13 passed in browser checks; T6–T8 remain open. T10 passed at a 470 CSS px viewport. Local real-mode frontend integration returned HTTP 200 for FastAPI `/menu` and `/categories`; authenticated write paths remain unverified. The intermittent loading issue is recorded as BUG-001. |
+| Backend + database | `server/` | Ahmed Emad | Implemented; API requires a non-placeholder signing key. Automated API suite passed 45 tests with one Starlette/httpx deprecation warning in `server/.venv`; schema/model table/column, foreign-key, check-constraint, and index parity is tested. |
 | Dish photos (replace the placeholders), logo, brand and design system | `client/public/images/`, `client/public/logo.svg`, `client/src/config/brand.js`, `client/src/styles/` | Ahmed Taher | Incomplete: `docs/dish-photos-checklist.md` lists 69 missing dish images; confirm final brand/contact details. |
 | README (install, requirements, configuration, run, API docs link, deployed link) | `README.md` | Ahmed Emad | Partial: local setup is documented; live demo link is missing. |
 | Git workflow | `CONTRIBUTING.md`, pull requests, commit history | everyone | Confirm team branches, reviews, commits, and external GitHub uploads. |
-| Deployment | `docs/deployment.md` | Ahmed Emad | Incomplete: hosts, production settings, and live URLs are not recorded. |
+| Deployment | `docs/deployment.md` | Ahmed Emad | Readiness runbook is written; deployment remains incomplete because hosts, production settings, and live URLs are not selected or recorded. |
 
 ## 4 Dec 2026 - Final
 | Item | File | Owner | Current status |
 |---|---|---|---|
-| Test cases and test plan | `docs/testing/test-plan.md` | Shorouk | Cases are listed; browser acceptance cases remain unrun and are recorded as such. |
-| Automated tests (optional) | `server/tests/test_api.py` | Ahmed Emad | 13 tests are present; collection is blocked in this environment by missing FastAPI. |
-| Bug reports | `docs/testing/bug-report.md` | Shorouk | No app test results have been recorded; replace the starter row only if a verified issue is found. |
-| User manual | `docs/user-manual.md` | Shorouk | Incomplete; requires verified user flows and screenshots from the deployed site. |
-| Technical documentation | `docs/technical-documentation.md` | Ahmed Emad | Draft exists; add final host, production configuration, and persistence details after deployment. |
-| API documentation | `docs/api.md` | Ahmed Emad | Contract is documented; verify it against the running backend and frontend integration. |
+| Test cases and test plan | `docs/testing/test-plan.md` | Shorouk | 13 cases are listed; T1–T5, T9–T11, and T13 passed, and API case T12 passed. Remaining browser cases and environment blockers are recorded. |
+| Automated tests (optional) | `server/tests/test_api.py` | Ahmed Emad | 45 tests passed with one Starlette/httpx deprecation warning in `server/.venv`; run command and result are recorded in the test plan. |
+| Bug reports | `docs/testing/bug-report.md` | Shorouk | No verified application bug is recorded; blocked tests are documented in the test plan. |
+| User manual | `docs/user-manual.md` | Shorouk | Written customer/admin steps; deployed-site screenshots and end-to-end verification remain pending. |
+| Technical documentation | `docs/technical-documentation.md` | Ahmed Emad | Local architecture, database startup/seed behavior, auth, orders, and reservations are documented; add host, production configuration, and persistence details after deployment. |
+| API documentation | `docs/api.md` | Ahmed Emad | Contract has been checked against the routes and schemas; verify it against a running backend and frontend integration. |
 | Presentation (PPT/PDF) + optional demo video | `docs/presentation/README.md` | all | Incomplete: no presentation file or final testing/outcomes recorded. |
 | Infographic (one slide) | `docs/presentation/infographic.md` | all | Incomplete: track name requires instructor input and the infographic asset is absent. |

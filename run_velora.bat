@@ -39,8 +39,12 @@ echo Installing backend dependencies...
 "%VENV_PYTHON%" -m pip install -r "%SERVER%\requirements.txt"
 if errorlevel 1 goto setup_failed
 
-if not exist "%SERVER%\.env" copy "%SERVER%\.env.example" "%SERVER%\.env" >nul
-if errorlevel 1 goto setup_failed
+if not exist "%SERVER%\.env" (
+    copy "%SERVER%\.env.example" "%SERVER%\.env" >nul
+    if errorlevel 1 goto setup_failed
+    "%VENV_PYTHON%" -c "import pathlib, secrets, sys; p = pathlib.Path(sys.argv[1]); text = p.read_text(encoding='utf-8'); p.write_text(text.replace('SECRET_KEY=change-me-to-a-long-random-string', f'SECRET_KEY={secrets.token_urlsafe(48)}', 1), encoding='utf-8')" "%SERVER%\.env"
+    if errorlevel 1 goto setup_failed
+)
 if not exist "%CLIENT%\.env" copy "%CLIENT%\.env.example" "%CLIENT%\.env" >nul
 if errorlevel 1 goto setup_failed
 

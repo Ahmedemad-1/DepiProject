@@ -2,6 +2,7 @@
 // VITE_API_MODE selects json-server or the real FastAPI backend.
 const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3001";
 const REAL_API = import.meta.env.VITE_API_MODE === "real";
+const REQUEST_TIMEOUT_MS = 15000;
 const TOKEN_KEY = "auth_token";
 const USER_KEY = "auth_user";
 
@@ -35,20 +36,37 @@ async function request(path, options = {}) {
   const token = getAccessToken();
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const res = await fetch(`${BASE_URL}${path}`, {
-    ...options,
-    headers,
-  });
-  const data = await res.json().catch(() => null);
-  if (!res.ok) {
-    const detail = Array.isArray(data?.detail)
-      ? data.detail.map((item) => item.msg).join("; ")
-      : data?.detail;
-    const error = new Error(detail || `Request failed: ${res.status}`);
-    error.status = res.status;
+  const controller = new AbortController();
+  let timedOut = false;
+  const timeout = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, REQUEST_TIMEOUT_MS);
+
+  try {
+    const res = await fetch(`${BASE_URL}${path}`, {
+      ...options,
+      headers,
+      signal: controller.signal,
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      const detail = Array.isArray(data?.detail)
+        ? data.detail.map((item) => item.msg).join("; ")
+        : data?.detail;
+      const error = new Error(detail || `Request failed: ${res.status}`);
+      error.status = res.status;
+      throw error;
+    }
+    return data;
+  } catch (error) {
+    if (timedOut) {
+      throw new Error("The request timed out. Please try again.");
+    }
     throw error;
+  } finally {
+    clearTimeout(timeout);
   }
-  return data;
 }
 
 export const getCategories = () => request("/categories");

@@ -11,10 +11,43 @@
  * HOW TO FINISH: paste your code below and delete the PLACEHOLDER lines.
  * Keep the default export and the file name.
  */
-import { ComponentPlaceholder } from "./PagePlaceholder.jsx";
+import { Check } from "lucide-react";
 
-// ---- PLACEHOLDER (delete from here) -----------------------------------
-export default function StatusStepper(props) {
-  return <ComponentPlaceholder name="StatusStepper" props={props} />;
+const STEPS = [
+  { key: "received", label: "Received" },
+  { key: "preparing", label: "Preparing" },
+  { key: "ready", label: "Ready" },
+  { key: "picked_up", label: "Picked up" },
+];
+
+export default function StatusStepper({ status }) {
+  if (status === "cancelled") {
+    return <p className="track-cancelled">This order was cancelled.</p>;
+  }
+
+  const current = STEPS.findIndex((step) => step.key === status);
+  return (
+    <ol className="track-steps" aria-label="Order progress">
+      {STEPS.map((step, index) => {
+        const state =
+          index < current ? "done" : index === current ? "current" : "todo";
+        return (
+          <li
+            key={step.key}
+            className={`track-step track-step--${state}`}
+            aria-current={state === "current" ? "step" : undefined}
+          >
+            <span className="track-step-dot">
+              {state === "done" ? (
+                <Check size={16} aria-hidden="true" />
+              ) : (
+                index + 1
+              )}
+            </span>
+            <span className="track-step-label">{step.label}</span>
+          </li>
+        );
+      })}
+    </ol>
+  );
 }
-// ---- PLACEHOLDER (to here) ---------------------------------------------

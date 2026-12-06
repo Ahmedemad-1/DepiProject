@@ -21,6 +21,7 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 Copy-Item .env.example .env
+# Edit .env and replace SECRET_KEY with a private random value of at least 32 characters.
 python seed.py
 uvicorn app.main:app --reload
 ```
@@ -33,6 +34,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 cp .env.example .env
+# Edit .env and replace SECRET_KEY with a private random value of at least 32 characters.
 python seed.py
 uvicorn app.main:app --reload
 ```
@@ -69,21 +71,22 @@ server/
 - SQLite models and idempotent seed data import with hashed passwords.
 - JWT registration/login and role checks for admin routes.
 - Public category, settings, and menu reads; admin menu management.
-- Server-priced pickup orders with ownership checks and status transitions.
+- Server-priced pickup orders with past-time/opening-hours validation, ownership checks, and status transitions.
 - Reservations with date, hours, party-size, duplicate, and access checks.
 - FastAPI interactive docs at `/docs`.
 
 ## Backend release checklist (reviewed 5 Dec 2026)
-- [ ] Replace the known development fallback in `app/config.py` with a required, high-entropy `SECRET_KEY` before deployment. Keep the real value in an uncommitted environment file or the host's secret settings.
+- [ ] Set a private, high-entropy `SECRET_KEY` in the uncommitted `.env` or host secret settings. `app/config.py` now rejects a missing key, a key shorter than 32 characters, and the sample placeholder.
 - [ ] Set `CORS_ORIGINS` to the deployed frontend origin; the current default only allows `http://localhost:5173`.
 - [ ] Deploy SQLite on persistent storage and verify that data survives a restart/redeploy; document a backup and restore procedure.
-- [ ] Install the listed requirements in an isolated Python environment, pin versions after verification, and run `python -m pytest -q` from `server/`.
-- [ ] Add API coverage for admin order-status transitions, admin menu update/delete and role rejection, reservation ownership/admin status changes, and seed reruns.
-- [ ] Keep `schema.sql` aligned with the SQLAlchemy models whenever either changes.
+- [x] Pin the verified direct backend dependencies in `requirements.txt`; `pip check` reports no broken requirements in the existing environment.
+- [x] Run `python -m pytest -q` in the existing isolated `server/.venv`: 44 tests passed with one Starlette/httpx deprecation warning.
+- [x] Run API coverage for application table creation, schema/model parity, required-name, phone, duplicate-extra, nested card-data validation, pickup-time boundaries, strict reservation `HH:MM` validation, reservation date/time boundaries, reservation party-size boundaries, order-status transitions, menu permissions, reservation ownership/admin status changes, and seed reruns; all 44 tests passed.
+- [x] Verify `schema.sql` table/column, foreign-key, check-constraint, and named-index parity against SQLAlchemy models; keep the files synchronized whenever either changes.
 
-The automated API suite currently contains 13 tests. In the audit environment,
-`python -m pytest -q` could not collect them because FastAPI is not installed; no backend
-test result is claimed until the suite runs successfully.
+The automated API suite currently contains 44 passing tests. Run it from `server/` with
+`python -m pytest -q` in the configured virtual environment. One deprecation warning remains
+for Starlette's test client integration with httpx.
 
 ## Demo-data warning
 Passwords in `mock/db.json` are plain text on purpose (mock API only). The real backend must store hashes.

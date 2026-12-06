@@ -7,6 +7,24 @@ from typing import Literal
 from pydantic import AliasChoices, BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
 
 
+def _trim_name(value: str | None) -> str | None:
+    if value is None:
+        return None
+    value = value.strip()
+    if not value:
+        raise ValueError("Name cannot be empty")
+    return value
+
+
+def _validate_unique_extra_names(extras):
+    if extras is None:
+        return None
+    names = [extra.name.casefold() for extra in extras]
+    if len(names) != len(set(names)):
+        raise ValueError("Extra names must be unique")
+    return extras
+
+
 class ApiModel(BaseModel):
     model_config = ConfigDict(from_attributes=True, populate_by_name=True)
 
@@ -24,6 +42,11 @@ class RegisterRequest(BaseModel):
     email: EmailStr
     password: str = Field(min_length=6)
     phone: str | None = Field(default=None, pattern=r"^01[0-9]{9}$")
+
+    @field_validator("name", mode="before")
+    @classmethod
+    def trim_name(cls, value):
+        return _trim_name(value)
 
     @field_validator("password")
     @classmethod
@@ -48,6 +71,11 @@ class ExtraInput(BaseModel):
     name: str = Field(min_length=1)
     nameAr: str | None = None
     price: float = Field(ge=0)
+
+    @field_validator("name", mode="before")
+    @classmethod
+    def trim_name(cls, value):
+        return _trim_name(value)
 
 
 class ExtraOut(ApiModel):
@@ -80,6 +108,16 @@ class MenuItemInput(BaseModel):
     isAvailable: bool = True
     extras: list[ExtraInput] = Field(default_factory=list)
 
+    @field_validator("name", mode="before")
+    @classmethod
+    def trim_name(cls, value):
+        return _trim_name(value)
+
+    @field_validator("extras")
+    @classmethod
+    def validate_unique_extras(cls, value):
+        return _validate_unique_extra_names(value)
+
 
 class MenuItemPatch(BaseModel):
     name: str | None = Field(default=None, min_length=1)
@@ -97,6 +135,15 @@ class MenuItemPatch(BaseModel):
     isAvailable: bool | None = None
     extras: list[ExtraInput] | None = None
 
+    @field_validator("name", mode="before")
+    @classmethod
+    def trim_name(cls, value):
+        return _trim_name(value)
+
+    @field_validator("extras")
+    @classmethod
+    def validate_unique_extras(cls, value):
+        return _validate_unique_extra_names(value)
 
 class MenuItemOut(ApiModel):
     id: int
@@ -136,13 +183,15 @@ class OrderCreate(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def reject_payment_card_data(cls, value):
-        markers = ("cardnumber", "expiry", "expiration", "cvv", "cvc")
+        markers = ("card", "expiry", "expiration", "cvv", "cvc", "securitycode")
 
         def contains_card_field(data):
             if isinstance(data, dict):
                 for key, nested in data.items():
                     normalized = str(key).replace("_", "").replace("-", "").lower()
-                    if any(marker in normalized for marker in markers):
+                    if normalized == "number" or any(
+                        marker in normalized for marker in markers
+                    ):
                         return True
                     if contains_card_field(nested):
                         return True
@@ -191,7 +240,7 @@ class OrderStatusUpdate(BaseModel):
 
 class ReservationCreate(BaseModel):
     date: date
-    time: str
+    time: str = Field(pattern=r"^(?:[01]\d|2[0-3]):[0-5]\d$")
     partySize: int = Field(ge=1, le=10)
     phone: str | None = Field(default=None, pattern=r"^01[0-9]{9}$")
     note: str | None = None

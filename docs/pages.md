@@ -14,7 +14,7 @@ All paths are inside `client/src/`.
 | `/` | `pages/Home.jsx` (**built**: Velora hero, dish showcase, categories, about, booking band; data from the API) | Ahmed Taher |
 | `/menu` | `pages/Menu.jsx` (**built**: tabs, search, price band in USD, vegetarian switch) | Ahmed Taher |
 | `/menu/:id` | `pages/DishDetails.jsx` (**built**: size, extras, quantity, Add to Cart) | Ahmed Taher |
-| `/cart` | `pages/Cart.jsx` (**placeholder**) | Shorouk |
+| `/cart` | `pages/Cart.jsx` (**built**: persisted cart lines, quantity controls, remove/clear, computed summary) | Shorouk |
 | `/about` | `pages/About.jsx` (**built**, Velora page) | Ahmed Taher |
 | `/contact` | `pages/Contact.jsx` (**built**, Velora page; EXTRA route that Nocturne did not have) | Ahmed Taher / Heba Talaat |
 | `/login` | `pages/Login.jsx` (**built**: mock login or JWT login through the API service) | Heba Talaat |
@@ -24,11 +24,11 @@ All paths are inside `client/src/`.
 ## Customer pages (login required)
 | Route | File | Suggested owner |
 |---|---|---|
-| `/reservation` | `pages/Reservation.jsx` (**placeholder**) | Heba Talaat |
+| `/reservation` | `pages/Reservation.jsx` (**built**: opening-hours, date, party-size, phone, duplicate-slot validation; needs browser verification) | Heba Talaat |
 | `/checkout` | `pages/Checkout.jsx` (**implemented**: sends order items together; API service adapts to mock/real API; needs browser verification) | Shorouk |
-| `/orders` | `pages/Orders.jsx` (**placeholder**) | Shorouk |
-| `/orders/:id` | `pages/OrderTracking.jsx` (**implemented; needs browser verification**) | Shorouk |
-| `/profile` | `pages/Profile.jsx` (**placeholder**) | Heba Talaat |
+| `/orders` | `pages/Orders.jsx` (**built**: customer-only order list with shared `OrderCard`; needs browser verification) | Shorouk |
+| `/orders/:id` | `pages/OrderTracking.jsx` (**built**: status progress, refresh, owner check, cancellation; needs browser verification) | Shorouk |
+| `/profile` | `pages/Profile.jsx` (**built**: customer details, reservations, pending cancellation, logout; needs browser verification) | Heba Talaat |
 
 ## Admin pages (role = admin)
 | Route | File | Suggested owner |
@@ -48,19 +48,19 @@ All paths are inside `client/src/`.
 | `CategoryTabs.jsx`, `SearchBar.jsx`, `FilterBar.jsx` | Menu (placeholders: Velora's Menu page already does this inline) | Ahmed Taher |
 | `SizeSelector.jsx`, `ExtrasSelector.jsx` | DishDetails (placeholders: done inline in the Velora page) | Ahmed Taher |
 | `QuantitySelector.jsx` | DishDetails, CartItem | Shared |
-| `CartItem.jsx`, `OrderSummary.jsx` | Cart, Checkout | Shorouk |
-| `OrderCard.jsx`, `StatusStepper.jsx` | Orders, OrderTracking | Shorouk |
+| `CartItem.jsx`, `OrderSummary.jsx` | Cart | Shorouk (**built**) |
+| `OrderCard.jsx`, `StatusStepper.jsx` | Orders, OrderTracking | Shorouk (**built**) |
 | `StatusBadge.jsx` | Orders, Profile, admin pages | Shared |
 | `FormInput.jsx` | Login, Register, Reservation, Checkout | Heba Talaat |
 | `DishForm.jsx`, `ConfirmModal.jsx` | ManageMenu, Profile | Heba Talaat |
 | `Loader.jsx`, `ErrorMessage.jsx` | any page that loads data (**built**, Velora style) | Shared |
-| `PagePlaceholder.jsx` | temporary Velora-styled content used by unfinished pages | – |
+| `PagePlaceholder.jsx` | helper used by optional selector components that remain placeholders; required page flows are implemented inline | – |
 
 ## Context, services, utils
 | File | What it is |
 |---|---|
 | `context/AuthContext.jsx` | `useAuth()` gives `{ user, login, logout }`; user state is saved in localStorage and the API service manages the JWT separately. Owner: Heba Talaat |
-| `context/CartContext.jsx` | **Working**: `useCart()` gives `{ items, itemCount, total, addItem, updateQuantity, removeItem, clearCart }`, saved in localStorage. Shorouk: review it and build Cart and Orders on top. |
+| `context/CartContext.jsx` | **Working**: `useCart()` gives `{ items, itemCount, total, addItem, updateQuantity, removeItem, clearCart }`, saved in localStorage. Cart and Orders pages use this context. |
 | `hooks/useMenu.js` | loads dishes + categories once (Home, Menu, showcase, DishDetails) |
 | `services/api.js` | All network calls; selects json-server or FastAPI with `VITE_API_MODE` and maps the API differences |
 | `utils/formatPrice.js` | `formatPrice()`, `calcUnitPrice()`, `SIZE_MULTIPLIERS` |
