@@ -32,4 +32,7 @@ Delete this comment block when the file is done.
 
 Look and feel: follow `docs/design/ui-guidelines.md`. The team's design is the Velora site (run the project and use real screenshots of Home, Menu, Dish details, About and Contact as the mockups for those pages). The retired Nocturne concept is in `docs/design/reference/nocturne-concept.html`.
 
-Figma link: TODO
+No wireframe image files are currently present in this folder. The table remains unchecked until
+the page images are added. The Figma URL was not included in the repository materials.
+
+Figma link: Not provided

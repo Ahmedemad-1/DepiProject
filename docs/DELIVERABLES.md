@@ -5,7 +5,7 @@ and fill it in. Owners are suggestions. Status: todo / starter (has a draft insi
 
 All documents must be uploaded to GitHub.
 
-Status below reflects files in this repository as of **5 Dec 2026**. It does not confirm
+Status below reflects files in this repository as of **7 Dec 2026**. It does not confirm
 external uploads or instructor acceptance. The listed deadlines have passed; confirm any
 late-submission requirements with the instructor.
 
@@ -32,7 +32,7 @@ See the full table in `docs/design/README.md` (minimum: wireframes, ERD, use cas
 | Frontend source code | `client/` (every page and component: see `docs/pages.md`) | Ahmed Taher, Shorouk, Heba Talaat | Pages implemented. T1–T5, T9–T11, and T13 passed in browser checks; T6–T8 remain open. T10 passed at a 470 CSS px viewport. Local real-mode frontend integration returned HTTP 200 for FastAPI `/menu` and `/categories`; authenticated write paths remain unverified. The intermittent loading issue is recorded as BUG-001. |
 | Backend + database | `server/` | Ahmed Emad | Implemented; API requires a non-placeholder signing key. Automated API suite passed 45 tests with one Starlette/httpx deprecation warning in `server/.venv`; schema/model table/column, foreign-key, check-constraint, and index parity is tested. |
 | Dish photos (replace the placeholders), logo, brand and design system | `client/public/images/`, `client/public/logo.svg`, `client/src/config/brand.js`, `client/src/styles/` | Ahmed Taher | Incomplete: `docs/dish-photos-checklist.md` lists 69 missing dish images; confirm final brand/contact details. |
-| README (install, requirements, configuration, run, API docs link, deployed link) | `README.md` | Ahmed Emad | Partial: local setup is documented; live demo link is missing. |
+| README (install, requirements, configuration, run, API docs link, deployed link) | `README.md` | Ahmed Emad | Updated with declared client dependencies and API mode instructions; no deployment URL exists yet. |
 | Git workflow | `CONTRIBUTING.md`, pull requests, commit history | everyone | Confirm team branches, reviews, commits, and external GitHub uploads. |
 | Deployment | `docs/deployment.md` | Ahmed Emad | Readiness runbook is written; deployment remains incomplete because hosts, production settings, and live URLs are not selected or recorded. |
 
@@ -45,5 +45,6 @@ See the full table in `docs/design/README.md` (minimum: wireframes, ERD, use cas
 | User manual | `docs/user-manual.md` | Shorouk | Written customer/admin steps; deployed-site screenshots and end-to-end verification remain pending. |
 | Technical documentation | `docs/technical-documentation.md` | Ahmed Emad | Local architecture, database startup/seed behavior, auth, orders, and reservations are documented; add host, production configuration, and persistence details after deployment. |
 | API documentation | `docs/api.md` | Ahmed Emad | Contract has been checked against the routes and schemas; verify it against a running backend and frontend integration. |
-| Presentation (PPT/PDF) + optional demo video | `docs/presentation/README.md` | all | Incomplete: no presentation file or final testing/outcomes recorded. |
+| Project documentation PDF | `docs/project-documentation.pdf` | all | Created from the repository's project description, objectives, features, and current status. |
+| Presentation (PPT/PDF) + optional demo video | `docs/presentation/presentation.pptx` | all | Draft deck created with project idea, features, stack, API, business rules, implementation status, and team roles. Confirm speaker order and final testing outcomes with the team. |
 | Infographic (one slide) | `docs/presentation/infographic.md` | all | Incomplete: track name requires instructor input and the infographic asset is absent. |
