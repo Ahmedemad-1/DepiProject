@@ -1,17 +1,10 @@
-<!--
-FILE      : docs/presentation/infographic.md
-DEPI ITEM : Final Presentation & Reports - Project Infographic (one slide)
-OWNER     : All members (suggested - change if the team reassigns)
-DUE       : 4 Dec 2026
-WHAT TO DO:
-  1. Use the DEPI infographic prompt (see the 'Project Documentation Guidelines' PDF from DEPI, last pages).
-  2. That prompt asks for your DEPI Track Name: do NOT guess it, ask the instructor.
-  3. Give the AI the finished project documents and save the final image here as infographic.png.
-Delete this comment block when the file is done.
--->
-
 # Project Infographic
 
-Track name: TODO (ask the instructor)
+Track: React Frontend Track
 
-File: `infographic.png` (16:9, 2560 x 1440 preferred)
+Files:
+
+- `infographic.png` (2560 x 1440)
+- `infographic.pptx` (one editable 16:9 slide)
+
+The slide uses a clean DEPI wordmark because an official DEPI logo was not available in the project files. It summarizes the project documentation and marks the project as not deployed, as stated in that document. The roadmap covers the customer problem, proposed site, key experiences, API modes, architecture, technology stack, customer order flow, business rules, deliverables, and the missing Figma and wireframe files.
