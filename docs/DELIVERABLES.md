@@ -47,4 +47,4 @@ See the full table in `docs/design/README.md` (minimum: wireframes, ERD, use cas
 | API documentation | `docs/api.md` | Ahmed Emad | Contract has been checked against the routes and schemas; verify it against a running backend and frontend integration. |
 | Project documentation PDF | `docs/project-documentation.pdf` | all | Created from the repository's project description, objectives, features, and current status. |
 | Presentation (PPT/PDF) + optional demo video | `docs/presentation/presentation.pptx` | all | Draft deck created with project idea, features, stack, API, business rules, implementation status, and team roles. Confirm speaker order and final testing outcomes with the team. |
-| Infographic (one slide) | `docs/presentation/infographic.md` | all | Incomplete: track name requires instructor input and the infographic asset is absent. |
+| Infographic (one slide) | `docs/presentation/infographic.png`, `docs/presentation/infographic.pptx` | all | Created as one 16:9 slide at 2560 x 1440; DEPI track name supplied as React Frontend Track. |
