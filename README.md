@@ -15,7 +15,7 @@ Restaurant name: **VELORA** (one-line change in `client/src/config/brand.js`). L
 | Member | Responsibility (proposed – edit as agreed) |
 |---|---|
 | Ahmed Emad | Backend and database, GitHub and deployment, README and API docs |
-| Ahmed Taher | Home, Menu, Dish details |
+| Ahmed Taher | Home, Menu, Dish details, Contact |
 | Shorouk | Cart, Checkout, Order tracking |
 | Heba Talaat | Login/Register, Reservation, Admin dashboard (UI) |
 
