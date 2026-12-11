@@ -32,136 +32,126 @@
     {
       "id": 1,
       "name": "Breakfast",
-      "nameAr": "الفطار",
-      "description": ""
+      "description": "Fresh Egyptian breakfast favorites.",
+      "image": "/images/taameya.jpg"
     },
     {
       "id": 2,
-      "name": "Appetizers & Salads",
-      "nameAr": "مقبلات وسلطات",
-      "description": ""
+      "name": "Appetizers",
+      "description": "Delicious soups, dips and starters.",
+      "image": "/images/baba-ghanoush.jpg"
     },
     {
       "id": 3,
       "name": "Egyptian Classics",
-      "nameAr": "أطباق مصرية",
-      "description": ""
+      "description": "Traditional Egyptian homemade dishes.",
+      "image": "/images/mahshi.jpg"
     },
     {
       "id": 4,
       "name": "Grills",
-      "nameAr": "مشويات",
-      "description": ""
+      "description": "Freshly grilled meats and favorites.",
+      "image": "/images/Grills.jpg"
     },
     {
       "id": 5,
       "name": "Seafood",
-      "nameAr": "مأكولات بحرية",
-      "description": ""
+      "description": "Fresh and flavorful seafood dishes.",
+      "image": "/images/fried-shrimp.jpg"
     },
     {
       "id": 6,
-      "name": "Fiteer & Street Food",
-      "nameAr": "فطير وأكلات شعبية",
-      "description": ""
+      "name": "Egyptian Food",
+      "description": "Authentic Egyptian food favorites.",
+      "image": "/images/feteer-honey.jpg"
     },
     {
       "id": 7,
-      "name": "Sides",
-      "nameAr": "أطباق جانبية",
-      "description": ""
+      "name": "Side Dishes",
+      "description": "Perfect sides to complete your meal.",
+      "image": "/images/sambousek.jpg"
     },
     {
       "id": 8,
       "name": "Family Meals",
-      "nameAr": "وجبات عائلية",
-      "description": ""
+      "description": "Generous meals made for sharing.",
+      "image": "/images/family-mixed-grill.jpg"
     },
     {
       "id": 9,
       "name": "Desserts",
-      "nameAr": "حلويات",
-      "description": "A slow, sweet finish.",
-      "image": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800"
+      "description": "Sweet treats for every craving.",
+      "image": "/images/Cake.avif"
     },
     {
       "id": 10,
       "name": "Hot Drinks",
-      "nameAr": "مشروبات ساخنة",
-      "description": ""
+      "description": "Warm coffee, tea and more.",
+      "image": "/images/black-tea.jpg"
     },
     {
       "id": 11,
       "name": "Cold Drinks",
-      "nameAr": "مشروبات باردة",
-      "description": ""
+      "description": "Refreshing drinks served chilled.",
+      "image": "/images/mango-juice.jpg"
     },
     {
       "id": 12,
-      "name": "Juices",
-      "nameAr": "عصائر",
-      "description": ""
+      "name": "Fresh Juices",
+      "description": "Freshly squeezed fruit juices.",
+      "image": "/images/orange-juice.jpg"
     },
     {
       "id": 13,
       "name": "Starters",
-      "nameAr": "",
-      "description": "Small plates to begin the evening.",
-      "image": "https://images.unsplash.com/photo-1581073759002-70a0a2044072?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800"
+      "description": "Tasty bites to start your meal.",
+      "image": "/images/Seared Seafood.avif"
     },
     {
       "id": 14,
       "name": "Salads",
-      "nameAr": "",
-      "description": "Crisp, seasonal and dressed to order.",
-      "image": "https://images.unsplash.com/photo-1602492105679-74634e0c8496?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800"
+      "description": "Fresh salads with vibrant flavors.",
+      "image": "/images/baladi-salad.jpg"
     },
     {
       "id": 15,
       "name": "Pizza",
-      "nameAr": "",
-      "description": "Wood-fired with a blistered crust.",
-      "image": "https://images.unsplash.com/photo-1772494047915-79042d21eb09?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800"
+      "description": "Delicious pizzas with fresh toppings.",
+      "image": "/images/Margherita-Classica.jpg"
     },
     {
       "id": 16,
       "name": "Pasta",
-      "nameAr": "",
-      "description": "Cooked to order, finished in the pan.",
-      "image": "https://images.unsplash.com/photo-1673442635965-34f1b36d8944?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800"
+      "description": "Flavorful pasta with rich sauces.",
+      "image": "/images/Spaghetti al Ragù.jpg"
     },
     {
       "id": 17,
       "name": "Burgers",
-      "nameAr": "",
-      "description": "Aged beef and brioche, built tall.",
-      "image": "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800"
+      "description": "Juicy burgers with signature flavors.",
+      "image": "/images/Velora Burger.avif"
     },
     {
       "id": 18,
       "name": "Main Courses",
-      "nameAr": "",
-      "description": "The chef’s signature plates.",
-      "image": "https://images.unsplash.com/photo-1766589152485-9aafd9812a19?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800"
+      "description": "Hearty dishes for every appetite.",
+      "image": "/images/lamb-chops.jpg"
     },
     {
       "id": 19,
       "name": "Drinks",
-      "nameAr": "",
-      "description": "Coffee, coolers and house specials.",
-      "image": "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800"
+      "description": "Refreshing drinks for every taste.",
+      "image": "/images/Velora Honey Latte.avif"
     }
   ],
   "menuItems": [
     {
       "id": 117,
       "name": "Seared Seafood",
-      "nameAr": "",
       "description": "Today’s seafood seared golden, with a seasonal garnish and a squeeze of citrus.",
-      "descriptionAr": "",
       "basePrice": 14,
-      "image": "https://images.unsplash.com/photo-1581073759002-70a0a2044072?auto=format&fit=crop&crop=entropy&q=72&w=800&h=600",
-      "imageSquare": "https://images.unsplash.com/photo-1581073759002-70a0a2044072?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800",
+      "image": "/images/Seared Seafood.avif",
+      "imageSquare": "/images/Seared Seafood.avif",
       "categoryId": 13,
       "isVegetarian": false,
       "isAvailable": true,
@@ -173,12 +163,10 @@
       "extras": [
         {
           "name": "Extra Sauce",
-          "nameAr": "",
           "price": 1
         },
         {
           "name": "Extra Toppings",
-          "nameAr": "",
           "price": 2
         }
       ]
@@ -186,12 +174,10 @@
     {
       "id": 118,
       "name": "Garden Salad",
-      "nameAr": "",
       "description": "Peppery rocket and ripe tomatoes with a bright lemon dressing.",
-      "descriptionAr": "",
       "basePrice": 11,
-      "image": "https://images.unsplash.com/photo-1602492105679-74634e0c8496?auto=format&fit=crop&crop=entropy&q=72&w=800&h=600",
-      "imageSquare": "https://images.unsplash.com/photo-1602492105679-74634e0c8496?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800",
+      "image": "/images/Garden-Salad.jpg",
+      "imageSquare": "/images/Garden-Salad.jpg",
       "categoryId": 14,
       "isVegetarian": true,
       "isAvailable": true,
@@ -203,17 +189,14 @@
       "extras": [
         {
           "name": "Extra Cheese",
-          "nameAr": "",
           "price": 1.5
         },
         {
           "name": "Extra Toppings",
-          "nameAr": "",
           "price": 2
         },
         {
           "name": "Extra Sauce",
-          "nameAr": "",
           "price": 1
         }
       ]
@@ -221,12 +204,10 @@
     {
       "id": 119,
       "name": "Margherita Classica",
-      "nameAr": "",
       "description": "San Marzano tomato, fior di latte and fresh basil on a wood-fired base.",
-      "descriptionAr": "",
       "basePrice": 13,
-      "image": "https://images.unsplash.com/photo-1772494047915-79042d21eb09?auto=format&fit=crop&crop=entropy&q=72&w=800&h=600",
-      "imageSquare": "https://images.unsplash.com/photo-1772494047915-79042d21eb09?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800",
+      "image": "/images/Margherita-Classica.jpg",
+      "imageSquare": "/images/Margherita-Classica.jpg",
       "categoryId": 15,
       "isVegetarian": true,
       "isAvailable": true,
@@ -238,22 +219,18 @@
       "extras": [
         {
           "name": "Extra Cheese",
-          "nameAr": "",
           "price": 1.5
         },
         {
           "name": "Extra Mushrooms",
-          "nameAr": "",
           "price": 1.5
         },
         {
           "name": "Extra Toppings",
-          "nameAr": "",
           "price": 2
         },
         {
           "name": "Extra Sauce",
-          "nameAr": "",
           "price": 1
         }
       ]
@@ -261,12 +238,10 @@
     {
       "id": 120,
       "name": "Tomato & Rosemary Pizza",
-      "nameAr": "",
       "description": "Mozzarella, blistered cherry tomatoes and rosemary on a slow-proved crust.",
-      "descriptionAr": "",
       "basePrice": 16,
-      "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&crop=entropy&q=72&w=800&h=600",
-      "imageSquare": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800",
+      "image": "/images/Tomato & Rosemary Pizza.jpg",
+      "imageSquare": "/images/Tomato & Rosemary Pizza.jpg",
       "categoryId": 15,
       "isVegetarian": true,
       "isAvailable": true,
@@ -278,22 +253,18 @@
       "extras": [
         {
           "name": "Extra Cheese",
-          "nameAr": "",
           "price": 1.5
         },
         {
           "name": "Extra Mushrooms",
-          "nameAr": "",
           "price": 1.5
         },
         {
           "name": "Extra Toppings",
-          "nameAr": "",
           "price": 2
         },
         {
           "name": "Extra Sauce",
-          "nameAr": "",
           "price": 1
         }
       ]
@@ -301,12 +272,10 @@
     {
       "id": 121,
       "name": "Spaghetti al Ragù",
-      "nameAr": "",
       "description": "Slow-cooked meat and tomato ragù folded through fresh spaghetti.",
-      "descriptionAr": "",
       "basePrice": 17,
-      "image": "https://images.unsplash.com/photo-1673442635965-34f1b36d8944?auto=format&fit=crop&crop=entropy&q=72&w=800&h=600",
-      "imageSquare": "https://images.unsplash.com/photo-1673442635965-34f1b36d8944?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800",
+      "image": "/images/Spaghetti al Ragù.jpg",
+      "imageSquare": "/images/Spaghetti al Ragù.jpg",
       "categoryId": 16,
       "isVegetarian": false,
       "isAvailable": true,
@@ -318,17 +287,14 @@
       "extras": [
         {
           "name": "Extra Cheese",
-          "nameAr": "",
           "price": 1.5
         },
         {
           "name": "Extra Mushrooms",
-          "nameAr": "",
           "price": 1.5
         },
         {
           "name": "Extra Sauce",
-          "nameAr": "",
           "price": 1
         }
       ]
@@ -336,12 +302,10 @@
     {
       "id": 122,
       "name": "Spaghetti al Limone",
-      "nameAr": "",
       "description": "Spaghetti in a bright tomato sauce, finished with lemon.",
-      "descriptionAr": "",
       "basePrice": 15,
-      "image": "https://images.unsplash.com/photo-1751022910692-d0a1c3198d52?auto=format&fit=crop&crop=entropy&q=72&w=800&h=600",
-      "imageSquare": "https://images.unsplash.com/photo-1751022910692-d0a1c3198d52?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800",
+      "image": "/images/Spaghetti al Limone.jpg",
+      "imageSquare": "/images/Spaghetti al Limone.jpg",
       "categoryId": 16,
       "isVegetarian": true,
       "isAvailable": true,
@@ -353,17 +317,14 @@
       "extras": [
         {
           "name": "Extra Cheese",
-          "nameAr": "",
           "price": 1.5
         },
         {
           "name": "Extra Mushrooms",
-          "nameAr": "",
           "price": 1.5
         },
         {
           "name": "Extra Sauce",
-          "nameAr": "",
           "price": 1
         }
       ]
@@ -371,12 +332,10 @@
     {
       "id": 123,
       "name": "Velora Burger",
-      "nameAr": "",
       "description": "Double aged-beef patty, cheddar, pickles and house sauce on brioche.",
-      "descriptionAr": "",
       "basePrice": 17,
-      "image": "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&crop=entropy&q=72&w=800&h=600",
-      "imageSquare": "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800",
+      "image": "/images/Velora Burger.avif",
+      "imageSquare": "/images/Velora Burger.avif",
       "categoryId": 17,
       "isVegetarian": false,
       "isAvailable": true,
@@ -388,22 +347,18 @@
       "extras": [
         {
           "name": "Extra Cheese",
-          "nameAr": "",
           "price": 1.5
         },
         {
           "name": "Extra Mushrooms",
-          "nameAr": "",
           "price": 1.5
         },
         {
           "name": "Extra Toppings",
-          "nameAr": "",
           "price": 2
         },
         {
           "name": "Extra Sauce",
-          "nameAr": "",
           "price": 1
         }
       ]
@@ -411,12 +366,10 @@
     {
       "id": 124,
       "name": "Classic Burger",
-      "nameAr": "",
       "description": "Grass-fed beef, crisp lettuce, vine tomato and pickles in a sesame bun.",
-      "descriptionAr": "",
       "basePrice": 14,
-      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&crop=entropy&q=72&w=800&h=600",
-      "imageSquare": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800",
+      "image": "/images/Classic Burger.avif",
+      "imageSquare": "/images/Classic Burger.avif",
       "categoryId": 17,
       "isVegetarian": false,
       "isAvailable": true,
@@ -428,22 +381,18 @@
       "extras": [
         {
           "name": "Extra Cheese",
-          "nameAr": "",
           "price": 1.5
         },
         {
           "name": "Extra Mushrooms",
-          "nameAr": "",
           "price": 1.5
         },
         {
           "name": "Extra Toppings",
-          "nameAr": "",
           "price": 2
         },
         {
           "name": "Extra Sauce",
-          "nameAr": "",
           "price": 1
         }
       ]
@@ -451,12 +400,10 @@
     {
       "id": 125,
       "name": "Grilled Lamb Chops",
-      "nameAr": "",
       "description": "Chargrilled lamb chops, rested and finished with fresh herbs.",
-      "descriptionAr": "",
       "basePrice": 32,
-      "image": "https://images.unsplash.com/photo-1766589152485-9aafd9812a19?auto=format&fit=crop&crop=entropy&q=72&w=800&h=600",
-      "imageSquare": "https://images.unsplash.com/photo-1766589152485-9aafd9812a19?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800",
+      "image": "/images/lamb-chops.jpg",
+      "imageSquare": "/images/lamb-chops.jpg",
       "categoryId": 18,
       "isVegetarian": false,
       "isAvailable": true,
@@ -468,12 +415,10 @@
       "extras": [
         {
           "name": "Extra Mushrooms",
-          "nameAr": "",
           "price": 1.5
         },
         {
           "name": "Extra Sauce",
-          "nameAr": "",
           "price": 1
         }
       ]
@@ -481,12 +426,10 @@
     {
       "id": 126,
       "name": "Seared Ribeye",
-      "nameAr": "",
       "description": "Seared ribeye with a rosy centre, served on fresh green leaves.",
-      "descriptionAr": "",
       "basePrice": 34,
-      "image": "https://images.unsplash.com/photo-1588168333986-5078d3ae3976?auto=format&fit=crop&crop=entropy&q=72&w=800&h=600",
-      "imageSquare": "https://images.unsplash.com/photo-1588168333986-5078d3ae3976?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800",
+      "image": "/images/Seared Ribeye.jpg",
+      "imageSquare": "/images/Seared Ribeye.jpg",
       "categoryId": 18,
       "isVegetarian": false,
       "isAvailable": true,
@@ -498,12 +441,10 @@
       "extras": [
         {
           "name": "Extra Mushrooms",
-          "nameAr": "",
           "price": 1.5
         },
         {
           "name": "Extra Sauce",
-          "nameAr": "",
           "price": 1
         }
       ]
@@ -511,12 +452,10 @@
     {
       "id": 127,
       "name": "Catch of the Day",
-      "nameAr": "",
       "description": "Today’s market fish with roasted vegetables and a light sauce.",
-      "descriptionAr": "",
       "basePrice": 28,
-      "image": "https://images.unsplash.com/photo-1676471926534-d5c9771909fa?auto=format&fit=crop&crop=entropy&q=72&w=800&h=600",
-      "imageSquare": "https://images.unsplash.com/photo-1676471926534-d5c9771909fa?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800",
+      "image": "/images/Catch of the Day.jpg",
+      "imageSquare": "/images/Catch of the Day.jpg",
       "categoryId": 18,
       "isVegetarian": false,
       "isAvailable": true,
@@ -528,12 +467,10 @@
       "extras": [
         {
           "name": "Extra Mushrooms",
-          "nameAr": "",
           "price": 1.5
         },
         {
           "name": "Extra Sauce",
-          "nameAr": "",
           "price": 1
         }
       ]
@@ -541,12 +478,10 @@
     {
       "id": 128,
       "name": "Chocolate & Cherry Gâteau",
-      "nameAr": "",
       "description": "Layers of dark chocolate sponge, cream and morello cherries.",
-      "descriptionAr": "",
       "basePrice": 11,
-      "image": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&crop=entropy&q=72&w=800&h=600",
-      "imageSquare": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800",
+      "image": "/images/Cake.avif",
+      "imageSquare": "/images/Cake.avif",
       "categoryId": 9,
       "isVegetarian": true,
       "isAvailable": true,
@@ -558,12 +493,10 @@
       "extras": [
         {
           "name": "Whipped Cream",
-          "nameAr": "",
           "price": 1
         },
         {
           "name": "Extra Toppings",
-          "nameAr": "",
           "price": 2
         }
       ]
@@ -571,12 +504,10 @@
     {
       "id": 129,
       "name": "Velora Honey Latte",
-      "nameAr": "",
       "description": "Double espresso, steamed milk and local honey with cinnamon.",
-      "descriptionAr": "",
       "basePrice": 6,
-      "image": "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&crop=entropy&q=72&w=800&h=600",
-      "imageSquare": "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&crop=entropy&q=72&w=800&h=800",
+      "image": "/images/Velora Honey Latte.avif",
+      "imageSquare": "/images/Velora Honey Latte.avif",
       "categoryId": 19,
       "isVegetarian": true,
       "isAvailable": true,
@@ -588,7 +519,6 @@
       "extras": [
         {
           "name": "Whipped Cream",
-          "nameAr": "",
           "price": 1
         }
       ]
@@ -596,9 +526,7 @@
     {
       "id": 1,
       "name": "Ful Medames",
-      "nameAr": "فول مدمس",
       "description": "Slow-cooked fava beans with olive oil, cumin and lemon.",
-      "descriptionAr": "",
       "basePrice": 0.5,
       "image": "/images/ful-medames.jpg",
       "categoryId": 1,
@@ -612,22 +540,18 @@
       "extras": [
         {
           "name": "Extra Egg",
-          "nameAr": "بيض زيادة",
           "price": 0.16
         },
         {
           "name": "Extra Baladi Bread",
-          "nameAr": "عيش بلدي زيادة",
           "price": 0.1
         }
       ]
     },
     {
       "id": 3,
-      "name": "Ta'ameya Platter",
-      "nameAr": "طعمية",
+      "name": "Egyptian Ta'ameya Platter",
       "description": "Crispy Egyptian fava-bean falafel with tahini and salad.",
-      "descriptionAr": "",
       "basePrice": 0.6,
       "image": "/images/taameya.jpg",
       "categoryId": 1,
@@ -641,12 +565,10 @@
       "extras": [
         {
           "name": "Extra Baladi Bread",
-          "nameAr": "عيش بلدي زيادة",
           "price": 0.1
         },
         {
           "name": "Extra Tahini",
-          "nameAr": "طحينة زيادة",
           "price": 0.2
         }
       ]
@@ -654,9 +576,7 @@
     {
       "id": 5,
       "name": "Eggs with Pastrami",
-      "nameAr": "بيض بالبسطرمة",
       "description": "Eggs fried with Egyptian pastrami, served with bread.",
-      "descriptionAr": "",
       "basePrice": 1.1,
       "image": "/images/eggs-pastrami.jpg",
       "categoryId": 1,
@@ -670,7 +590,6 @@
       "extras": [
         {
           "name": "Extra Baladi Bread",
-          "nameAr": "عيش بلدي زيادة",
           "price": 0.1
         }
       ]
@@ -678,9 +597,7 @@
     {
       "id": 6,
       "name": "Eggs with Tomato",
-      "nameAr": "بيض بالطماطم",
       "description": "Eggs cooked in a spiced tomato sauce, served with bread.",
-      "descriptionAr": "",
       "basePrice": 0.9,
       "image": "/images/eggs-tomato.jpg",
       "categoryId": 1,
@@ -694,22 +611,18 @@
       "extras": [
         {
           "name": "Extra Baladi Bread",
-          "nameAr": "عيش بلدي زيادة",
           "price": 0.1
         },
         {
           "name": "Extra Cheese",
-          "nameAr": "جبنة زيادة",
           "price": 0.3
         }
       ]
     },
     {
       "id": 7,
-      "name": "Fried Cheese",
-      "nameAr": "جبنة مقلية",
+      "name": "Golden Fried Cheese",
       "description": "Golden fried white cheese with tomato slices.",
-      "descriptionAr": "",
       "basePrice": 0.8,
       "image": "/images/fried-cheese.jpg",
       "categoryId": 1,
@@ -723,7 +636,6 @@
       "extras": [
         {
           "name": "Extra Baladi Bread",
-          "nameAr": "عيش بلدي زيادة",
           "price": 0.1
         }
       ]
@@ -731,9 +643,7 @@
     {
       "id": 8,
       "name": "Lentil Soup",
-      "nameAr": "شوربة عدس",
       "description": "Hearty Egyptian red lentil soup with cumin and lemon.",
-      "descriptionAr": "",
       "basePrice": 0.7,
       "image": "/images/lentil-soup.jpg",
       "categoryId": 2,
@@ -747,12 +657,10 @@
       "extras": [
         {
           "name": "Extra Baladi Bread",
-          "nameAr": "عيش بلدي زيادة",
           "price": 0.1
         },
         {
           "name": "Extra Croutons",
-          "nameAr": "توست مقرمش زيادة",
           "price": 0.1
         }
       ]
@@ -760,9 +668,7 @@
     {
       "id": 9,
       "name": "Chicken Vermicelli Soup",
-      "nameAr": "شوربة فراخ بالشعرية",
       "description": "Light chicken broth with vermicelli and vegetables.",
-      "descriptionAr": "",
       "basePrice": 0.7,
       "image": "/images/chicken-soup.jpg",
       "categoryId": 2,
@@ -776,7 +682,6 @@
       "extras": [
         {
           "name": "Extra Baladi Bread",
-          "nameAr": "عيش بلدي زيادة",
           "price": 0.1
         }
       ]
@@ -784,9 +689,7 @@
     {
       "id": 10,
       "name": "Baladi Salad",
-      "nameAr": "سلطة بلدي",
       "description": "Diced tomato, cucumber, onion and parsley with lemon and olive oil.",
-      "descriptionAr": "",
       "basePrice": 0.6,
       "image": "/images/baladi-salad.jpg",
       "categoryId": 2,
@@ -802,9 +705,7 @@
     {
       "id": 14,
       "name": "Hummus with Baladi Bread",
-      "nameAr": "حمص مع عيش بلدي",
       "description": "Creamy chickpea dip with tahini and olive oil, served with warm baladi bread.",
-      "descriptionAr": "",
       "basePrice": 0.9,
       "image": "/images/hummus-baladi.jpg",
       "categoryId": 2,
@@ -818,7 +719,6 @@
       "extras": [
         {
           "name": "Extra Baladi Bread",
-          "nameAr": "عيش بلدي زيادة",
           "price": 0.1
         }
       ]
@@ -826,9 +726,7 @@
     {
       "id": 15,
       "name": "Baba Ghanoush",
-      "nameAr": "بابا غنوج",
       "description": "Smoky grilled eggplant mashed with tahini, garlic and lemon.",
-      "descriptionAr": "",
       "basePrice": 0.8,
       "image": "/images/baba-ghanoush.jpg",
       "categoryId": 2,
@@ -842,7 +740,6 @@
       "extras": [
         {
           "name": "Extra Baladi Bread",
-          "nameAr": "عيش بلدي زيادة",
           "price": 0.1
         }
       ]
@@ -850,9 +747,7 @@
     {
       "id": 17,
       "name": "Warak Enab",
-      "nameAr": "ورق عنب",
       "description": "Vine leaves stuffed with herbed rice, slow-cooked in lemon and olive oil.",
-      "descriptionAr": "",
       "basePrice": 1.4,
       "image": "/images/warak-enab.jpg",
       "categoryId": 2,
@@ -868,9 +763,7 @@
     {
       "id": 18,
       "name": "Cheese Sambousek",
-      "nameAr": "سمبوسك بالجبنة",
       "description": "Crispy golden pastries filled with white cheese.",
-      "descriptionAr": "",
       "basePrice": 1,
       "image": "/images/sambousek.jpg",
       "categoryId": 2,
@@ -884,7 +777,6 @@
       "extras": [
         {
           "name": "Extra Piece",
-          "nameAr": "قطعة زيادة",
           "price": 0.2
         }
       ]
@@ -892,9 +784,7 @@
     {
       "id": 21,
       "name": "Koshary",
-      "nameAr": "كشري",
       "description": "Rice, macaroni, lentils and chickpeas with spiced tomato sauce, garlic vinegar and crispy fried onions.",
-      "descriptionAr": "",
       "basePrice": 1.2,
       "image": "/images/koshary.jpg",
       "categoryId": 3,
@@ -908,17 +798,14 @@
       "extras": [
         {
           "name": "Extra Fried Onions",
-          "nameAr": "بصل مقلي زيادة",
           "price": 0.1
         },
         {
           "name": "Extra Dakka",
-          "nameAr": "دقة زيادة",
           "price": 0.1
         },
         {
           "name": "Extra Shatta",
-          "nameAr": "شطة زيادة",
           "price": 0.06
         }
       ]
@@ -926,11 +813,9 @@
     {
       "id": 22,
       "name": "Molokhia with Chicken",
-      "nameAr": "ملوخية بالفراخ",
       "description": "Garlicky jute-leaf stew served with rice and roasted chicken.",
-      "descriptionAr": "",
       "basePrice": 2.2,
-      "image": "/images/molokhia-chicken.jpg",
+      "image": "/images/molokhia-chicken.webp",
       "categoryId": 3,
       "isVegetarian": false,
       "isAvailable": true,
@@ -942,22 +827,18 @@
       "extras": [
         {
           "name": "Extra Rice",
-          "nameAr": "أرز زيادة",
           "price": 0.3
         },
         {
           "name": "Extra Chicken Piece",
-          "nameAr": "قطعة فراخ زيادة",
           "price": 0.7
         }
       ]
     },
     {
       "id": 23,
-      "name": "Mixed Mahshi",
-      "nameAr": "محشي مشكل",
+      "name": "Mahshi",
       "description": "Zucchini, peppers, eggplant and cabbage stuffed with herbed rice.",
-      "descriptionAr": "",
       "basePrice": 2,
       "image": "/images/mahshi.jpg",
       "categoryId": 3,
@@ -973,9 +854,7 @@
     {
       "id": 24,
       "name": "Okra with Beef",
-      "nameAr": "بامية باللحمة",
       "description": "Okra simmered in tomato sauce with beef chunks, served with rice.",
-      "descriptionAr": "",
       "basePrice": 2.8,
       "image": "/images/bamia.jpg",
       "categoryId": 3,
@@ -989,17 +868,14 @@
       "extras": [
         {
           "name": "Extra Rice",
-          "nameAr": "أرز زيادة",
           "price": 0.3
         }
       ]
     },
     {
       "id": 25,
-      "name": "Macarona Bechamel",
-      "nameAr": "مكرونة بالبشاميل",
+      "name": "Macaroni Béchamel",
       "description": "Baked pasta layered with spiced minced beef and creamy béchamel.",
-      "descriptionAr": "",
       "basePrice": 1.9,
       "image": "/images/macarona-bechamel.jpg",
       "categoryId": 3,
@@ -1013,19 +889,16 @@
       "extras": [
         {
           "name": "Extra Cheese",
-          "nameAr": "جبنة زيادة",
           "price": 0.3
         }
       ]
     },
     {
       "id": 26,
-      "name": "Breaded Chicken (Pane)",
-      "nameAr": "بانيه فراخ",
+      "name": "Chicken Pane",
       "description": "Crispy breaded chicken breast served with fries and salad.",
-      "descriptionAr": "",
       "basePrice": 1.8,
-      "image": "/images/chicken-pane.jpg",
+      "image": "/images/chicken-pane.webp",
       "categoryId": 3,
       "isVegetarian": false,
       "isAvailable": true,
@@ -1037,12 +910,10 @@
       "extras": [
         {
           "name": "Extra Cheese",
-          "nameAr": "جبنة زيادة",
           "price": 0.3
         },
         {
           "name": "Extra Garlic Sauce",
-          "nameAr": "صوص ثوم زيادة",
           "price": 0.16
         }
       ]
@@ -1050,9 +921,7 @@
     {
       "id": 27,
       "name": "Chicken Fattah",
-      "nameAr": "فتة بالفراخ",
       "description": "Rice and crispy bread soaked in garlic-vinegar sauce, topped with roasted chicken.",
-      "descriptionAr": "",
       "basePrice": 2.6,
       "image": "/images/chicken-fattah.jpg",
       "categoryId": 3,
@@ -1066,17 +935,14 @@
       "extras": [
         {
           "name": "Extra Chicken Piece",
-          "nameAr": "قطعة فراخ زيادة",
           "price": 0.7
         }
       ]
     },
     {
       "id": 28,
-      "name": "Roz Mu'ammar",
-      "nameAr": "رز معمر",
+      "name": "Egyptian Baked Rice (Roz Moammar)",
       "description": "Creamy baked rice with milk and butter, a classic Egyptian side or main.",
-      "descriptionAr": "",
       "basePrice": 1.4,
       "image": "/images/roz-muammar.jpg",
       "categoryId": 3,
@@ -1090,7 +956,6 @@
       "extras": [
         {
           "name": "Extra Chicken Piece",
-          "nameAr": "قطعة فراخ زيادة",
           "price": 0.7
         }
       ]
@@ -1098,9 +963,7 @@
     {
       "id": 30,
       "name": "Potato Tagine with Beef",
-      "nameAr": "طاجن بطاطس باللحمة",
       "description": "Beef and potatoes baked in tomato sauce in a clay pot.",
-      "descriptionAr": "",
       "basePrice": 3,
       "image": "/images/potato-tagine.jpg",
       "categoryId": 3,
@@ -1114,12 +977,10 @@
       "extras": [
         {
           "name": "Extra Rice",
-          "nameAr": "أرز زيادة",
           "price": 0.3
         },
         {
           "name": "Extra Cheese",
-          "nameAr": "جبنة زيادة",
           "price": 0.3
         }
       ]
@@ -1127,9 +988,7 @@
     {
       "id": 32,
       "name": "Roast Beef (Rosto)",
-      "nameAr": "روستو",
       "description": "Slow-roasted beef in gravy with potatoes and rice.",
-      "descriptionAr": "",
       "basePrice": 3.4,
       "image": "/images/rosto.jpg",
       "categoryId": 3,
@@ -1143,7 +1002,6 @@
       "extras": [
         {
           "name": "Extra Rice",
-          "nameAr": "أرز زيادة",
           "price": 0.3
         }
       ]
@@ -1151,9 +1009,7 @@
     {
       "id": 35,
       "name": "Lamb Shank Tagine",
-      "nameAr": "طاجن موزة ضاني",
       "description": "Slow-cooked lamb shank baked in a clay pot with onions and herbs.",
-      "descriptionAr": "",
       "basePrice": 5.6,
       "image": "/images/lamb-shank-tagine.jpg",
       "categoryId": 3,
@@ -1165,17 +1021,14 @@
       "extras": [
         {
           "name": "Extra Rice",
-          "nameAr": "أرز زيادة",
           "price": 0.3
         }
       ]
     },
     {
       "id": 37,
-      "name": "Half Grilled Chicken",
-      "nameAr": "نصف فرخة مشوية",
+      "name": "Half Charcoal-Grilled Chicken",
       "description": "Charcoal-grilled half chicken with garlic sauce and bread.",
-      "descriptionAr": "",
       "basePrice": 2.8,
       "image": "/images/half-chicken.jpg",
       "categoryId": 4,
@@ -1187,12 +1040,10 @@
       "extras": [
         {
           "name": "Extra Garlic Sauce",
-          "nameAr": "صوص ثوم زيادة",
           "price": 0.16
         },
         {
           "name": "Extra Rice",
-          "nameAr": "أرز زيادة",
           "price": 0.3
         }
       ]
@@ -1200,9 +1051,7 @@
     {
       "id": 38,
       "name": "Shish Tawook",
-      "nameAr": "طاووق دجاج",
       "description": "Marinated chicken cubes grilled with garlic sauce.",
-      "descriptionAr": "",
       "basePrice": 2.7,
       "image": "/images/shish-tawook.jpg",
       "categoryId": 4,
@@ -1216,12 +1065,10 @@
       "extras": [
         {
           "name": "Extra Garlic Sauce",
-          "nameAr": "صوص ثوم زيادة",
           "price": 0.16
         },
         {
           "name": "Extra Rice",
-          "nameAr": "أرز زيادة",
           "price": 0.3
         }
       ]
@@ -1229,9 +1076,7 @@
     {
       "id": 40,
       "name": "Kofta Skewers",
-      "nameAr": "أسياخ كفتة",
       "description": "Grilled minced beef skewers with tahini and baladi bread.",
-      "descriptionAr": "",
       "basePrice": 3,
       "image": "/images/kofta-skewers.jpg",
       "categoryId": 4,
@@ -1245,12 +1090,10 @@
       "extras": [
         {
           "name": "Extra Tahini",
-          "nameAr": "طحينة زيادة",
           "price": 0.2
         },
         {
           "name": "Extra Baladi Bread",
-          "nameAr": "عيش بلدي زيادة",
           "price": 0.1
         }
       ]
@@ -1258,9 +1101,7 @@
     {
       "id": 43,
       "name": "Lamb Kebab",
-      "nameAr": "كباب ضاني",
       "description": "Charcoal-grilled lamb kebab with grilled tomato and onions.",
-      "descriptionAr": "",
       "basePrice": 4.6,
       "image": "/images/lamb-kebab.jpg",
       "categoryId": 4,
@@ -1272,12 +1113,10 @@
       "extras": [
         {
           "name": "Extra Tahini",
-          "nameAr": "طحينة زيادة",
           "price": 0.2
         },
         {
           "name": "Extra Baladi Bread",
-          "nameAr": "عيش بلدي زيادة",
           "price": 0.1
         }
       ]
@@ -1285,9 +1124,7 @@
     {
       "id": 44,
       "name": "Mixed Grill",
-      "nameAr": "مشويات مشكلة",
       "description": "Kofta, kebab and chicken tawook with rice and salad.",
-      "descriptionAr": "",
       "basePrice": 5.2,
       "image": "/images/mixed-grill.jpg",
       "categoryId": 4,
@@ -1303,9 +1140,7 @@
     {
       "id": 45,
       "name": "Lamb Chops",
-      "nameAr": "ريش ضاني",
       "description": "Charcoal-grilled lamb chops with herbs.",
-      "descriptionAr": "",
       "basePrice": 6.4,
       "image": "/images/lamb-chops.jpg",
       "categoryId": 4,
@@ -1319,11 +1154,9 @@
     {
       "id": 47,
       "name": "Fried Calamari",
-      "nameAr": "كاليماري مقلي",
       "description": "Crispy fried calamari rings with tartar sauce.",
-      "descriptionAr": "",
       "basePrice": 3.8,
-      "image": "/images/fried-calamari.jpg",
+      "image": "/images/fried-calamari.webp",
       "categoryId": 5,
       "isVegetarian": false,
       "isAvailable": true,
@@ -1335,7 +1168,6 @@
       "extras": [
         {
           "name": "Extra Tartar Sauce",
-          "nameAr": "صوص تارتار زيادة",
           "price": 0.16
         }
       ]
@@ -1343,11 +1175,9 @@
     {
       "id": 49,
       "name": "Grilled Sea Bass",
-      "nameAr": "دنيس مشوي",
       "description": "Whole grilled sea bass with lemon, served with rice and salad.",
-      "descriptionAr": "",
       "basePrice": 4.2,
-      "image": "/images/sea-bass.jpg",
+      "image": "/images/sea-bass.webp",
       "categoryId": 5,
       "isVegetarian": false,
       "isAvailable": true,
@@ -1357,12 +1187,10 @@
       "extras": [
         {
           "name": "Extra Rice",
-          "nameAr": "أرز زيادة",
           "price": 0.3
         },
         {
           "name": "Extra Tahini",
-          "nameAr": "طحينة زيادة",
           "price": 0.2
         }
       ]
@@ -1370,9 +1198,7 @@
     {
       "id": 50,
       "name": "Fried Shrimp",
-      "nameAr": "جمبري مقلي",
       "description": "Crispy fried shrimp with lemon and tartar sauce.",
-      "descriptionAr": "",
       "basePrice": 4.8,
       "image": "/images/fried-shrimp.jpg",
       "categoryId": 5,
@@ -1384,7 +1210,6 @@
       "extras": [
         {
           "name": "Extra Tartar Sauce",
-          "nameAr": "صوص تارتار زيادة",
           "price": 0.16
         }
       ]
@@ -1392,9 +1217,7 @@
     {
       "id": 52,
       "name": "Mixed Seafood Platter",
-      "nameAr": "طبق مأكولات بحرية مشكلة",
       "description": "Grilled fish, shrimp and calamari with rice, salad and tahini (serves 2).",
-      "descriptionAr": "",
       "basePrice": 7.6,
       "image": "/images/seafood-platter.jpg",
       "categoryId": 5,
@@ -1406,7 +1229,6 @@
       "extras": [
         {
           "name": "Extra Rice",
-          "nameAr": "أرز زيادة",
           "price": 0.3
         }
       ]
@@ -1414,9 +1236,7 @@
     {
       "id": 53,
       "name": "Hawawshi",
-      "nameAr": "حواوشي",
       "description": "Baladi bread stuffed with spiced minced beef and baked until crisp.",
-      "descriptionAr": "",
       "basePrice": 1.5,
       "image": "/images/hawawshi.jpg",
       "categoryId": 6,
@@ -1430,7 +1250,6 @@
       "extras": [
         {
           "name": "Extra Cheese",
-          "nameAr": "جبنة زيادة",
           "price": 0.3
         }
       ]
@@ -1438,9 +1257,7 @@
     {
       "id": 54,
       "name": "Mombar",
-      "nameAr": "ممبار",
       "description": "Intestine casing stuffed with seasoned rice, fried or grilled.",
-      "descriptionAr": "",
       "basePrice": 1.4,
       "image": "/images/mombar.jpg",
       "categoryId": 6,
@@ -1454,7 +1271,6 @@
       "extras": [
         {
           "name": "Extra Baladi Bread",
-          "nameAr": "عيش بلدي زيادة",
           "price": 0.1
         }
       ]
@@ -1462,9 +1278,7 @@
     {
       "id": 55,
       "name": "Alexandrian Liver",
-      "nameAr": "كبدة إسكندراني",
       "description": "Spicy sautéed beef liver with peppers, garlic and cumin.",
-      "descriptionAr": "",
       "basePrice": 1.4,
       "image": "/images/kebda-eskandarani.jpg",
       "categoryId": 6,
@@ -1478,7 +1292,6 @@
       "extras": [
         {
           "name": "Extra Baladi Bread",
-          "nameAr": "عيش بلدي زيادة",
           "price": 0.1
         }
       ]
@@ -1486,9 +1299,7 @@
     {
       "id": 56,
       "name": "Sausage Sandwich",
-      "nameAr": "ساندوتش سجق",
       "description": "Spiced Egyptian sausage with peppers and tomato in baladi bread.",
-      "descriptionAr": "",
       "basePrice": 1.1,
       "image": "/images/sausage-sandwich.jpg",
       "categoryId": 6,
@@ -1502,7 +1313,6 @@
       "extras": [
         {
           "name": "Extra Cheese",
-          "nameAr": "جبنة زيادة",
           "price": 0.3
         }
       ]
@@ -1510,9 +1320,7 @@
     {
       "id": 60,
       "name": "Chicken Shawarma Sandwich",
-      "nameAr": "ساندوتش شاورما دجاج",
       "description": "Sliced marinated chicken with garlic sauce and pickles.",
-      "descriptionAr": "",
       "basePrice": 1.4,
       "image": "/images/chicken-shawarma.jpg",
       "categoryId": 6,
@@ -1526,12 +1334,10 @@
       "extras": [
         {
           "name": "Extra Garlic Sauce",
-          "nameAr": "صوص ثوم زيادة",
           "price": 0.16
         },
         {
           "name": "Extra Cheese",
-          "nameAr": "جبنة زيادة",
           "price": 0.3
         }
       ]
@@ -1539,9 +1345,7 @@
     {
       "id": 61,
       "name": "Feteer Meshaltet with Honey",
-      "nameAr": "فطير مشلتت بالعسل",
       "description": "Flaky layered pastry served with golden honey.",
-      "descriptionAr": "",
       "basePrice": 1.1,
       "image": "/images/feteer-honey.jpg",
       "categoryId": 6,
@@ -1557,9 +1361,7 @@
     {
       "id": 62,
       "name": "Feteer Meshaltet with Cheese",
-      "nameAr": "فطير مشلتت بالجبنة",
       "description": "Flaky layered pastry filled with white cheese.",
-      "descriptionAr": "",
       "basePrice": 1.3,
       "image": "/images/feteer-cheese.jpg",
       "categoryId": 6,
@@ -1574,10 +1376,8 @@
     },
     {
       "id": 65,
-      "name": "Mixed Feteer",
-      "nameAr": "فطير مشكل",
+      "name": "Savory Mixed Feteer",
       "description": "Savory feteer with cheese, beef, sausage, olives and peppers.",
-      "descriptionAr": "",
       "basePrice": 2.2,
       "image": "/images/mixed-feteer.jpg",
       "categoryId": 6,
@@ -1591,7 +1391,6 @@
       "extras": [
         {
           "name": "Extra Cheese",
-          "nameAr": "جبنة زيادة",
           "price": 0.3
         }
       ]
@@ -1599,9 +1398,7 @@
     {
       "id": 66,
       "name": "Plain White Rice",
-      "nameAr": "رز أبيض",
       "description": "Steamed white rice.",
-      "descriptionAr": "",
       "basePrice": 0.5,
       "image": "/images/white-rice.jpg",
       "categoryId": 7,
@@ -1617,9 +1414,7 @@
     {
       "id": 67,
       "name": "Vermicelli Rice",
-      "nameAr": "رز بالشعرية",
       "description": "Fluffy Egyptian rice cooked with toasted vermicelli.",
-      "descriptionAr": "",
       "basePrice": 0.7,
       "image": "/images/vermicelli-rice.jpg",
       "categoryId": 7,
@@ -1635,9 +1430,7 @@
     {
       "id": 68,
       "name": "French Fries",
-      "nameAr": "بطاطس محمرة",
       "description": "Crispy golden fries.",
-      "descriptionAr": "",
       "basePrice": 0.7,
       "image": "/images/french-fries.jpg",
       "categoryId": 7,
@@ -1651,7 +1444,6 @@
       "extras": [
         {
           "name": "Extra Cheese",
-          "nameAr": "جبنة زيادة",
           "price": 0.3
         }
       ]
@@ -1659,11 +1451,9 @@
     {
       "id": 70,
       "name": "Baladi Bread",
-      "nameAr": "عيش بلدي",
       "description": "Fresh baked baladi bread.",
-      "descriptionAr": "",
       "basePrice": 0.2,
-      "image": "/images/baladi-bread.jpg",
+      "image": "/images/baladi-bread.webp",
       "categoryId": 7,
       "isVegetarian": true,
       "isAvailable": true,
@@ -1675,9 +1465,7 @@
     {
       "id": 72,
       "name": "Kids Meal",
-      "nameAr": "وجبة أطفال",
       "description": "Breaded chicken pieces, fries and a small juice.",
-      "descriptionAr": "",
       "basePrice": 1.8,
       "image": "/images/kids-meal.jpg",
       "categoryId": 8,
@@ -1691,9 +1479,7 @@
     {
       "id": 73,
       "name": "Egyptian Feast for Two",
-      "nameAr": "وجبة مصرية لشخصين",
       "description": "Molokhia with chicken, rice, mixed mahshi, ta'ameya, salad and bread.",
-      "descriptionAr": "",
       "basePrice": 7.6,
       "image": "/images/feast-for-two.jpg",
       "categoryId": 8,
@@ -1705,7 +1491,6 @@
       "extras": [
         {
           "name": "Extra Rice",
-          "nameAr": "أرز زيادة",
           "price": 0.3
         }
       ]
@@ -1713,9 +1498,7 @@
     {
       "id": 74,
       "name": "Family Mixed Grill (4 People)",
-      "nameAr": "مشويات عائلية (4 أشخاص)",
       "description": "Kofta, kebab, tawook, lamb chops and chicken with rice, salads and bread.",
-      "descriptionAr": "",
       "basePrice": 19,
       "image": "/images/family-mixed-grill.jpg",
       "categoryId": 8,
@@ -1727,22 +1510,18 @@
       "extras": [
         {
           "name": "Extra Rice",
-          "nameAr": "أرز زيادة",
           "price": 0.3
         },
         {
           "name": "Extra Tahini",
-          "nameAr": "طحينة زيادة",
           "price": 0.2
         }
       ]
     },
     {
       "id": 75,
-      "name": "Om Ali",
-      "nameAr": "أم علي",
+      "name": "Umm Ali",
       "description": "Warm puff pastry baked with milk, nuts and raisins.",
-      "descriptionAr": "",
       "basePrice": 1.1,
       "image": "/images/om-ali.jpg",
       "categoryId": 9,
@@ -1757,12 +1536,10 @@
     },
     {
       "id": 76,
-      "name": "Konafa with Cream",
-      "nameAr": "كنافة بالقشطة",
+      "name": "Kunafa with Cream",
       "description": "Crispy shredded pastry filled with cream and drenched in syrup.",
-      "descriptionAr": "",
       "basePrice": 1.3,
-      "image": "/images/konafa.jpg",
+      "image": "/images/konafa.webp",
       "categoryId": 9,
       "isVegetarian": true,
       "isAvailable": true,
@@ -1774,7 +1551,6 @@
       "extras": [
         {
           "name": "Extra Nuts",
-          "nameAr": "مكسرات زيادة",
           "price": 0.2
         }
       ]
@@ -1782,9 +1558,7 @@
     {
       "id": 77,
       "name": "Basbousa",
-      "nameAr": "بسبوسة",
       "description": "Semolina cake soaked in sweet syrup.",
-      "descriptionAr": "",
       "basePrice": 0.8,
       "image": "/images/basbousa.jpg",
       "categoryId": 9,
@@ -1798,7 +1572,6 @@
       "extras": [
         {
           "name": "Extra Cream (Eshta)",
-          "nameAr": "قشطة زيادة",
           "price": 0.2
         }
       ]
@@ -1806,11 +1579,9 @@
     {
       "id": 83,
       "name": "Rice Pudding",
-      "nameAr": "رز بلبن",
       "description": "Creamy Egyptian rice pudding with a touch of vanilla.",
-      "descriptionAr": "",
       "basePrice": 0.7,
-      "image": "/images/rice-pudding.jpg",
+      "image": "/images/rice-pudding.webp",
       "categoryId": 9,
       "isVegetarian": true,
       "isAvailable": true,
@@ -1822,7 +1593,6 @@
       "extras": [
         {
           "name": "Extra Nuts",
-          "nameAr": "مكسرات زيادة",
           "price": 0.2
         }
       ]
@@ -1830,11 +1600,9 @@
     {
       "id": 86,
       "name": "Turkish Coffee",
-      "nameAr": "قهوة تركي",
       "description": "Traditional coffee brewed in a cezve.",
-      "descriptionAr": "",
       "basePrice": 0.8,
-      "image": "/images/turkish-coffee.jpg",
+      "image": "/images/turkish-coffee.webp",
       "categoryId": 10,
       "isVegetarian": true,
       "isAvailable": true,
@@ -1846,9 +1614,7 @@
     {
       "id": 87,
       "name": "Black Tea",
-      "nameAr": "شاي",
       "description": "Classic Egyptian black tea.",
-      "descriptionAr": "",
       "basePrice": 0.4,
       "image": "/images/black-tea.jpg",
       "categoryId": 10,
@@ -1862,9 +1628,7 @@
     {
       "id": 88,
       "name": "Mint Tea",
-      "nameAr": "شاي بالنعناع",
       "description": "Egyptian black tea with fresh mint.",
-      "descriptionAr": "",
       "basePrice": 0.5,
       "image": "/images/mint-tea.jpg",
       "categoryId": 10,
@@ -1878,9 +1642,7 @@
     {
       "id": 90,
       "name": "Sahlab",
-      "nameAr": "سحلب",
       "description": "Hot creamy sahlab topped with nuts, coconut and cinnamon.",
-      "descriptionAr": "",
       "basePrice": 0.9,
       "image": "/images/sahlab.jpg",
       "categoryId": 10,
@@ -1892,7 +1654,6 @@
       "extras": [
         {
           "name": "Extra Nuts",
-          "nameAr": "مكسرات زيادة",
           "price": 0.2
         }
       ]
@@ -1900,9 +1661,7 @@
     {
       "id": 94,
       "name": "Hot Chocolate",
-      "nameAr": "هوت شوكليت",
       "description": "Rich hot chocolate.",
-      "descriptionAr": "",
       "basePrice": 0.9,
       "image": "/images/hot-chocolate.jpg",
       "categoryId": 10,
@@ -1915,10 +1674,8 @@
     },
     {
       "id": 95,
-      "name": "Karkadeh",
-      "nameAr": "كركديه",
+      "name": "Hibiscus (Karkadeh)",
       "description": "Chilled hibiscus drink.",
-      "descriptionAr": "",
       "basePrice": 0.6,
       "image": "/images/karkadeh.jpg",
       "categoryId": 11,
@@ -1933,12 +1690,10 @@
     },
     {
       "id": 96,
-      "name": "Tamarind (Tamr Hindi)",
-      "nameAr": "تمر هندي",
+      "name": "Tamarind Juice (Tamr Hindi)",
       "description": "Sweet-sour chilled tamarind drink.",
-      "descriptionAr": "",
       "basePrice": 0.6,
-      "image": "/images/tamr-hindi.jpg",
+      "image": "/images/tamr-hindi.avif",
       "categoryId": 11,
       "isVegetarian": true,
       "isAvailable": true,
@@ -1952,9 +1707,7 @@
     {
       "id": 100,
       "name": "Iced Tea",
-      "nameAr": "آيس تي",
       "description": "Chilled lemon iced tea.",
-      "descriptionAr": "",
       "basePrice": 0.7,
       "image": "/images/iced-tea.jpg",
       "categoryId": 11,
@@ -1970,11 +1723,9 @@
     {
       "id": 101,
       "name": "Cola",
-      "nameAr": "كولا",
       "description": "Chilled cola.",
-      "descriptionAr": "",
       "basePrice": 0.5,
-      "image": "/images/cola.jpg",
+      "image": "/images/cola.avif",
       "categoryId": 11,
       "isVegetarian": true,
       "isAvailable": true,
@@ -1986,11 +1737,9 @@
     {
       "id": 104,
       "name": "Mineral Water",
-      "nameAr": "مياه معدنية",
       "description": "Bottled mineral water.",
-      "descriptionAr": "",
       "basePrice": 0.3,
-      "image": "/images/mineral-water.jpg",
+      "image": "/images/mineral-water.webp",
       "categoryId": 11,
       "isVegetarian": true,
       "isAvailable": true,
@@ -2002,11 +1751,9 @@
     {
       "id": 105,
       "name": "Sugarcane Juice",
-      "nameAr": "عصير قصب",
       "description": "Freshly pressed Egyptian sugarcane juice.",
-      "descriptionAr": "",
       "basePrice": 0.7,
-      "image": "/images/sugarcane.jpg",
+      "image": "/images/sugarcane.webp",
       "categoryId": 12,
       "isVegetarian": true,
       "isAvailable": true,
@@ -2020,9 +1767,7 @@
     {
       "id": 106,
       "name": "Mango Juice",
-      "nameAr": "عصير مانجو",
       "description": "Thick Egyptian mango juice.",
-      "descriptionAr": "",
       "basePrice": 1,
       "image": "/images/mango-juice.jpg",
       "categoryId": 12,
@@ -2038,9 +1783,7 @@
     {
       "id": 108,
       "name": "Fresh Orange Juice",
-      "nameAr": "عصير برتقال",
       "description": "Freshly squeezed orange juice.",
-      "descriptionAr": "",
       "basePrice": 0.9,
       "image": "/images/orange-juice.jpg",
       "categoryId": 12,
@@ -2056,9 +1799,7 @@
     {
       "id": 109,
       "name": "Strawberry Juice",
-      "nameAr": "عصير فراولة",
       "description": "Fresh strawberry juice.",
-      "descriptionAr": "",
       "basePrice": 1,
       "image": "/images/strawberry-juice.jpg",
       "categoryId": 12,
@@ -2074,9 +1815,7 @@
     {
       "id": 113,
       "name": "Pomegranate Juice",
-      "nameAr": "عصير رمان",
       "description": "Fresh pomegranate juice.",
-      "descriptionAr": "",
       "basePrice": 1.2,
       "image": "/images/pomegranate-juice.jpg",
       "categoryId": 12,
@@ -2092,9 +1831,7 @@
     {
       "id": 114,
       "name": "Watermelon Juice",
-      "nameAr": "عصير بطيخ",
       "description": "Fresh watermelon juice.",
-      "descriptionAr": "",
       "basePrice": 0.8,
       "image": "/images/watermelon-juice.jpg",
       "categoryId": 12,
@@ -2109,10 +1846,8 @@
     },
     {
       "id": 115,
-      "name": "Lemon Mint",
-      "nameAr": "ليمون بالنعناع",
+      "name": "Fresh Lemon & Mint",
       "description": "Fresh lemon juice blended with mint.",
-      "descriptionAr": "",
       "basePrice": 0.8,
       "image": "/images/lemon-mint.jpg",
       "categoryId": 12,

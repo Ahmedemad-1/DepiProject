@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """Menu Editor - a Windows desktop editor for the menu of a json-server restaurant site.
 
 The app edits ONLY the "categories" and "menuItems" arrays of db.json.  Every other
