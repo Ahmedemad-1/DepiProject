@@ -1,5 +1,4 @@
--- Relational schema for the restaurant project (SQLite-compatible).
--- Matches docs/design/erd.md and the shape of server/mock/db.json.
+
 
 PRAGMA foreign_keys = ON;
 

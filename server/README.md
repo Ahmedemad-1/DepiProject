@@ -21,7 +21,6 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 Copy-Item .env.example .env
-# Edit .env and replace SECRET_KEY with a private random value of at least 32 characters.
 python seed.py
 uvicorn app.main:app --reload
 ```
@@ -34,7 +33,6 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 cp .env.example .env
-# Edit .env and replace SECRET_KEY with a private random value of at least 32 characters.
 python seed.py
 uvicorn app.main:app --reload
 ```

@@ -15,7 +15,6 @@ from sqlalchemy import CheckConstraint, create_engine, func, inspect, select
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-# Keep the test signing key isolated from any real development or deployment key.
 os.environ["SECRET_KEY"] = "test-only-signing-key-for-api-test-suite-2026"
 
 from app.database import Base, get_db

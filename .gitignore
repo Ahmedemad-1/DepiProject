@@ -1,6 +1,6 @@
 # dependencies
 node_modules/
-# build output
+
 dist/
 build/
 # environment files (never commit secrets)

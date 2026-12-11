@@ -1,12 +1,12 @@
 # Client (React)
 
-React + Vite + Bootstrap + React Router. Design: Velora (by [FRIEND'S NAME]).
+React + Vite + Bootstrap + React Router -> Design: Velora
 
 ```bash
 npm install
-cp .env.example .env     # Windows: copy .env.example .env
-npm run mock             # terminal 1: fake API on http://localhost:3001
-npm run dev              # terminal 2: the website on http://localhost:5173
+cp .env.example .env
+npm run mock
+npm run dev
 ```
 
 Open http://localhost:5173/menu to check that the menu loads from the mock API.
