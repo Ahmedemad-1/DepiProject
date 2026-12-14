@@ -12,6 +12,7 @@ __pycache__/
 venv/
 .venv/
 *.db
+!server/restaurant.db
 *.sqlite3
 # editors / OS
 .vscode/
