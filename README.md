@@ -4,7 +4,11 @@
 
 VELORA brings a restaurant menu, pickup ordering, order tracking, table reservations, and staff administration together in one web application. The React client can use either a local json-server mock API or the project's FastAPI backend with a SQLite database.
 
-> **Project status:** The application and project documents are available in this repository. A public deployment has not been completed, so the run instructions below use local URLs. The checkout is a demonstration flow; do not enter real payment-card details.
+> **Project status:** The frontend is deployed at [depi-project-chi.vercel.app](https://depi-project-chi.vercel.app/). The checkout is a demonstration flow; do not enter real payment-card details.
+
+## Live deployment
+
+[Open the VELORA website](https://depi-project-chi.vercel.app/)
 
 ## Project overview
 
@@ -153,7 +157,7 @@ Other submission materials:
 - [Deployment readiness notes](docs/deployment.md)
 - [Deliverables checklist](docs/DELIVERABLES.md)
 
-The project has design documents and wireframes; a Figma URL has not been provided. The application has not been deployed, so there is no public demo URL yet.
+The project has design documents and wireframes; a Figma URL has not been provided. The frontend is publicly available at [depi-project-chi.vercel.app](https://depi-project-chi.vercel.app/).
 
 ## User manual
 
@@ -236,7 +240,7 @@ The API accepts pickup orders only. It rejects pickup times in the past or outsi
 
 See [`docs/api.md`](docs/api.md) for endpoint paths, fields, permissions, and error responses. FastAPI provides interactive documentation at `/docs` while the backend is running. Restaurant settings are stored in the configured database and can be changed by an admin through `PUT /settings`.
 
-No service has been deployed. Before release, select hosting providers, set the production signing key and CORS origin, configure persistent database storage, define a backup and restore process, and verify the frontend against the live API. Record provider details and URLs in [`docs/deployment.md`](docs/deployment.md) when chosen.
+The frontend is deployed. Complete production checks for the API, CORS, database persistence, and backups before using it with real customer data. Record provider details and verification results in [`docs/deployment.md`](docs/deployment.md).
 
 ## Repository layout
 
@@ -257,4 +261,4 @@ The current responsibility map is documented in [`docs/planning/roles.md`](docs/
 
 ## License and deployment
 
-No license file or public deployment URL is currently recorded in this repository. Add the approved license and public URL if/when the team provides them.
+No license file is currently recorded in this repository. The public frontend URL is [depi-project-chi.vercel.app](https://depi-project-chi.vercel.app/).
