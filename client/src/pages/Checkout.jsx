@@ -10,7 +10,7 @@ import { sitePhoto } from "../config/photos.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { formatPrice } from "../utils/formatPrice.js";
-import { getSettings, createOrder, createOrderItem } from "../services/api.js";
+import { getSettings, createOrder } from "../services/api.js";
 
 /* ---------- small helpers ---------- */
 const pad = (n) => String(n).padStart(2, "0");

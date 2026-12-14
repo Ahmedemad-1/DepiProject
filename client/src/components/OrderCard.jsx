@@ -7,9 +7,6 @@
  *
  * STYLE     : Velora design (rules: docs/design/ui-guidelines.md). Reuse Velora's classes from
  *             src/styles; new CSS goes in src/styles/app.css with NEW class names.
- *
- * HOW TO FINISH: paste your code below and delete the PLACEHOLDER lines.
- * Keep the default export and the file name.
  */
 import { Link } from "react-router-dom";
 import { ArrowRight, Clock, CreditCard } from "lucide-react";

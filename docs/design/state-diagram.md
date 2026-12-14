@@ -1,32 +1,26 @@
-<!--
-FILE      : docs/design/state-diagram.md
-DEPI ITEM : System Analysis & Design - State Diagram
-OWNER     : Shorouk (suggested - change if the team reassigns)
-DUE       : 6 Nov 2026
-WHAT TO DO:
-  1. Required only if the instructor asks (DEPI lists it). Review the starter diagrams.
-Delete this comment block when the file is done.
--->
-
 # State Diagrams
 
-## Order
+## Order Lifecycle
+
 ```mermaid
 stateDiagram-v2
-  [*] --> received
-  received --> preparing
-  received --> cancelled
-  preparing --> ready
-  ready --> picked_up
+  [*] --> received: Order placed
+  received --> preparing: Admin advances
+  received --> cancelled: Customer or Admin cancels
+  preparing --> ready: Admin advances
+  ready --> picked_up: Admin completes pickup
   picked_up --> [*]
   cancelled --> [*]
 ```
 
-## Reservation
+## Reservation Lifecycle
+
 ```mermaid
 stateDiagram-v2
-  [*] --> pending
-  pending --> confirmed
-  pending --> cancelled
-  confirmed --> cancelled
+  [*] --> pending: Customer submits request
+  pending --> confirmed: Admin confirms
+  pending --> cancelled: Customer or Admin cancels
+  confirmed --> cancelled: Admin cancels
+  confirmed --> [*]
+  cancelled --> [*]
 ```

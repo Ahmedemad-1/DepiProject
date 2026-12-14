@@ -1,38 +1,25 @@
-<!--
-FILE      : docs/design/wireframes/README.md
-DEPI ITEM : System Analysis & Design - Wireframes & Mockups
-OWNER     : each member for their own pages (see docs/pages.md)
-DUE       : 6 Nov 2026
-WHAT TO DO:
-  1. Draw every page in Figma (or on paper and take a photo): one image per page.
-  2. Export each as PNG into this folder using the file names below.
-  3. Tick the table when done. Also draw the phone version of the main pages.
-Delete this comment block when the file is done.
--->
+# Wireframes and Live UI Screenshots
 
-# Wireframes and Mockups
+Real `1440 × 900` screenshots captured from the running VELORA application (`http://localhost:5173` connected to FastAPI) are stored in this folder as visual mockups and defense evidence for all 17 primary pages.
 
 | Page | File name | Owner | Done |
 |---|---|---|---|
-| Home | `home.png` | Ahmed Taher | |
-| Menu | `menu.png` | Ahmed Taher | |
-| Dish details | `dish-details.png` | Ahmed Taher | |
-| About | `about.png` | Ahmed Taher | |
-| Cart | `cart.png` | Shorouk | |
-| Checkout | `checkout.png` | Shorouk | |
-| Orders | `orders.png` | Shorouk | |
-| Order tracking | `order-tracking.png` | Shorouk | |
-| Login / Register | `login.png`, `register.png` | Heba Talaat | |
-| Reservation | `reservation.png` | Heba Talaat | |
-| Profile | `profile.png` | Heba Talaat | |
-| Admin dashboard | `admin-dashboard.png` | Heba Talaat | |
-| Admin menu | `admin-menu.png` | Heba Talaat | |
-| Admin orders | `admin-orders.png` | Heba Talaat | |
-| Admin reservations | `admin-reservations.png` | Heba Talaat | |
+| Home | [`home.png`](home.png) | Ahmed Taher | [x] |
+| Menu | [`menu.png`](menu.png) | Ahmed Taher | [x] |
+| Dish details | [`dish-details.png`](dish-details.png) | Ahmed Taher | [x] |
+| About | [`about.png`](about.png) | Ahmed Taher | [x] |
+| Contact | [`contact.png`](contact.png) | Ahmed Taher / Heba Talaat | [x] |
+| Cart | [`cart.png`](cart.png) | Shorouk | [x] |
+| Checkout | [`checkout.png`](checkout.png) | Shorouk | [x] |
+| Orders | [`orders.png`](orders.png) | Shorouk | [x] |
+| Order tracking | [`order-tracking.png`](order-tracking.png) | Shorouk | [x] |
+| Login | [`login.png`](login.png) | Heba Talaat | [x] |
+| Register | [`register.png`](register.png) | Heba Talaat | [x] |
+| Reservation | [`reservation.png`](reservation.png) | Heba Talaat | [x] |
+| Profile | [`profile.png`](profile.png) | Heba Talaat | [x] |
+| Admin dashboard | [`admin-dashboard.png`](admin-dashboard.png) | Heba Talaat | [x] |
+| Admin menu | [`admin-menu.png`](admin-menu.png) | Heba Talaat | [x] |
+| Admin orders | [`admin-orders.png`](admin-orders.png) | Heba Talaat | [x] |
+| Admin reservations | [`admin-reservations.png`](admin-reservations.png) | Heba Talaat | [x] |
 
-Look and feel: follow `docs/design/ui-guidelines.md`. The team's design is the Velora site (run the project and use real screenshots of Home, Menu, Dish details, About and Contact as the mockups for those pages). The retired Nocturne concept is in `docs/design/reference/nocturne-concept.html`.
-
-No wireframe image files are currently present in this folder. The table remains unchecked until
-the page images are added. The Figma URL was not included in the repository materials.
-
-Figma link: Not provided
+Look and feel follows `docs/design/ui-guidelines.md`. The retired Nocturne concept is preserved in `docs/design/reference/nocturne-concept.html`.

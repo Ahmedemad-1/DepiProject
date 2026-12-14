@@ -8,7 +8,7 @@ STATUS    : rewritten after the Velora merge. Review it as a team and adjust the
 
 # UI/UX Guidelines: "Velora"
 
-The website uses the **Velora** design by [FRIEND'S NAME]: a dark, warm, editorial look with cream text,
+The website uses the **Velora** design system: a dark, warm, editorial look with cream text,
 a serif for headings and a clean sans-serif for the body. This file turns the real code into rules every
 page follows. The code lives in `client/src/styles/`:
 

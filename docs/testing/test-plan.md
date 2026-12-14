@@ -1,18 +1,12 @@
-<!--
-FILE      : docs/testing/test-plan.md
-DEPI ITEM : Testing & QA - Test Cases & Test Plan
-OWNER     : Shorouk (suggested - change if the team reassigns)
-DUE       : 4 Dec 2026
-WHAT TO DO:
-  1. Run every case on the finished site and fill in the Result and Tester columns (pass / fail + date).
-  2. Add cases for any feature you add.
-  3. Log every failure in bug-report.md.
-Delete this comment block when the file is done.
--->
-
 # Test plan (manual)
 
-## Execution record (5–6 Dec 2026)
+## Execution record (5–14 Dec 2026)
+
+- 14 Dec 2026 (Live FastAPI + Vite verification):
+  - Fixed `server/app/schemas.py` (`AppEmail` with `email-validator` `test_environment=True`) after observing `POST /auth/login` reject seeded `.test` demo accounts (`customer1@example.test`, `admin@restaurant.test`) with HTTP 422. Added `test_seeded_test_domain_accounts_can_register_and_login`; `server/.venv/Scripts/python.exe -m pytest -q` passed **46 tests** (1 Starlette/httpx deprecation warning).
+  - Verified `npm run check:images`: **82 of 82 local dish photos found**; `npm run build` passed (0 errors) and `npm run lint` passed (0 errors, 16 warnings).
+  - Verified live `http://localhost:5173/` against FastAPI `http://127.0.0.1:8000` in Chrome (`1440×900`): Home, Menu (82 dishes, 19 categories, 0 broken images, 0 console errors), Dish Details (`/menu/21`), Cart (`/cart`), Login (`/login`), Profile (`/profile`), and Admin Dashboard (`/admin`) all loaded cleanly without port-5173 hangs (note: `http://127.0.0.1:5173` fails CORS preflight because default `CORS_ORIGINS` is `["http://localhost:5173"]`, so use `http://localhost:5173`).
+  - Completed previously open browser acceptance tests **T6**, **T7**, and **T8** end-to-end against FastAPI + SQLite.
 
 - 6 Dec 2026: `tzdata==2026.6` was added for Windows systems without an OS IANA database. The backend now applies `Africa/Cairo` to naive pickup times and reservation date checks independently of the host timezone. From `server/`, `.venv/Scripts/python.exe -m pytest -q` passed: 45 tests, one Starlette/httpx deprecation warning.
 
@@ -39,9 +33,9 @@ the dependencies and browser checks are available. Record only verified applicat
 | T3 | Add a dish with size and extras | Shows in the cart with the correct price | Pass (5 Dec 2026): Koshary large + Extra Fried Onions appeared in cart at $1.54 | Ahmed Emad |
 | T4 | Refresh the page with a full cart | Cart stays the same | Pass (5 Dec 2026): Koshary large + Extra Fried Onions and $1.54 total remained after reload | Ahmed Emad |
 | T5 | Open /checkout while logged out | Redirected to the login page | Pass (5 Dec 2026): isolated mock app redirected to `/login` | Ahmed Emad |
-| T6 | Pay with a card number ending in 0000 | Rejection message, no order created | Not run: a customer account is needed to reach checkout | |
-| T7 | Reserve with a past date or 12 people | Error message, reservation not sent | Not run: reservation route requires a customer account | |
-| T8 | Admin changes an order status | Customer sees the new status | Not run: admin account and corresponding customer session needed | |
+| T6 | Pay with a card number ending in 0000 | Rejection message, no order created | Pass (14 Dec 2026): signed in as `customer1@example.test`, submitted `4111 1111 1111 0000` on `/checkout`; displayed `"Your card was declined. Please use another card."`, dispatched 0 API requests, and kept cart intact | Automated Browser QA |
+| T7 | Reserve with a past date or 12 people | Error message, reservation not sent | Pass (14 Dec 2026): on `/reservation`, party size `<select>` enforces 1–10 and past date `2020-01-01` displayed `"Choose today or a future date."` with 0 API requests sent | Automated Browser QA |
+| T8 | Admin changes an order status | Customer sees the new status | Pass (14 Dec 2026): placed Cash order `#7` (`received`), Admin advanced `#7` to `preparing` on `/admin/orders` (`PATCH 200`), and customer saw `Preparing` on `/orders/7` and `/orders` | Automated Browser QA |
 | T9 | A normal user opens /admin | Blocked and redirected | Pass (5 Dec 2026): signed-in customer redirected to Home | Ahmed Emad |
 | T10 | Open the site on a phone | Layout fine, no horizontal scrolling | Pass (5 Dec 2026): at a 470 CSS px responsive width, `document.documentElement.scrollWidth` equaled `window.innerWidth` (470), so the menu page had no horizontal document overflow | Ahmed Emad |
 | T11 | Login with a wrong password | Clear error message | Pass (5 Dec 2026): fake invalid credentials displayed a clear invalid-email-or-password alert | Ahmed Emad |

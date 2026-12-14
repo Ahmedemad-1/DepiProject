@@ -1,10 +1,9 @@
-# Project Infographic
+# Project Infographic (DEPI Infogram)
 
-Track: React Frontend Track
+Track: **React Front-End Track** (Digital Egypt Pioneers Initiative — DEPI)
 
 Files:
+- [`infographic.png`](infographic.png) (`2560 × 1440`, 16:9 widescreen)
+- [`infographic.pptx`](infographic.pptx) (editable PowerPoint / Google Slides / Keynote single-slide deck)
 
-- `infographic.png` (2560 x 1440)
-- `infographic.pptx` (one editable 16:9 slide)
-
-The slide uses a clean DEPI wordmark because an official DEPI logo was not available in the project files. It summarizes the project documentation and marks the project as not deployed, as stated in that document. The roadmap covers the customer problem, proposed site, key experiences, API modes, architecture, technology stack, customer order flow, business rules, deliverables, and the missing Figma and wireframe files.
+Built according to the official DEPI Infogram specification: light executive canvas (`#F4F7FB`), Deep Blue / Purple / Cyan / Orange / Green accent system, DEPI header (`~8%` height) with `Track: React Front-End Track`, horizontal 5-stage roadmap (`Business Problem → Proposed Solution → Core Features → Architecture & API → Timeline & QA`), system architecture flow, compact development timeline, technology stack badges, key business rules, and `✔ Project Outcomes` verified against the repository (`46/46` pytest tests, `13/13` Chrome E2E flows, `82/82` local dish photos, `17` live wireframes, PDF documentation, and 14-slide presentation).

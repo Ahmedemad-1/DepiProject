@@ -6,14 +6,9 @@ OWNER     : Ahmed Taher (suggested)
 
 # Dish photos checklist
 
-69 dishes have no photo yet and show the Velora logo placeholder. Velora's own 13 dishes already have photos
-(remote Unsplash links) and are not listed here.
+**Status (updated 14 Dec 2026):** All **82 of 82** local dish photos are present in `client/public/images/` and verified via `npm run check:images` (`82 of 82 local dish photos found`) and live browser rendering on `/menu` (0 broken images).
 
-**How to finish**
-1. Photo of the real dish, landscape **4:3**, about **800 x 600 px**, JPG, ideally under 200 KB.
-2. Save it with the exact file name below inside `client/public/images/` (the name is the `image` field in `server/mock/db.json`).
-3. Run `npm run check:images` in `client/`: it lists the files that are still missing.
-4. Use photos you own or that are licensed for reuse (keep the license/credit if it requires one).
+The reference list below records the original 69 Egyptian dish photo filenames mapped in `server/mock/db.json`.
 
 | id | Dish | File | Done |
 |---|---|---|---|

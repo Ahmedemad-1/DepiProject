@@ -1,31 +1,30 @@
-<!--
-FILE      : docs/design/sequence-order.md
-DEPI ITEM : System Analysis & Design - Sequence Diagram (place an order)
-OWNER     : Shorouk (suggested - change if the team reassigns)
-DUE       : 6 Nov 2026
-WHAT TO DO:
-  1. Check the steps against what the code really does, and add the error paths (declined card, unavailable dish).
-Delete this comment block when the file is done.
--->
-
-# Sequence Diagram: Place an Order
+# Sequence Diagram: Place a Pickup Order
 
 ```mermaid
 sequenceDiagram
   actor Customer
-  participant UI as React site
-  participant API as API (json-server / backend)
-  participant DB as Database
-  Customer->>UI: Open checkout (cart has items)
-  UI->>Customer: Ask pickup time and payment method
-  Customer->>UI: Confirm order
-  UI->>UI: Validate (demo card: 0000 is declined)
-  UI->>API: POST /orders
-  API->>DB: Save order
-  loop each cart line
-    UI->>API: POST /orderItems
-    API->>DB: Save item
+  participant UI as React Client (Checkout)
+  participant Adapter as services/api.js
+  participant API as FastAPI Backend
+  participant DB as SQLite Database
+
+  Customer->>UI: Choose pickup time & payment method
+  Customer->>UI: Click Place Order
+  alt Demo card ending in 0000
+    UI-->>Customer: Show declined-card error (no API call)
+  else Valid Cash or Demo Card
+    UI->>Adapter: createOrder(payload)
+    Adapter->>API: POST /orders (Bearer JWT)
+    API->>DB: Load dishes & extras, check availability
+    alt Unavailable dish or invalid pickup time
+      API-->>Adapter: 400 / 409 error
+      Adapter-->>UI: Show error message
+    else Valid order
+      API->>API: Compute unit prices & total server-side
+      API->>DB: Insert orders + order_items snapshot
+      API-->>Adapter: 201 Created (order + nested items)
+      Adapter-->>UI: Clear cart & redirect to /orders/:id
+      UI-->>Customer: Show live StatusStepper (Received)
+    end
   end
-  API-->>UI: Order created
-  UI-->>Customer: Show order tracking page
 ```

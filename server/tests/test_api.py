@@ -824,3 +824,24 @@ def test_reservation_rejects_time_outside_opening_hours(client):
     )
 
     assert response.status_code == 400
+
+
+def test_seeded_test_domain_accounts_can_register_and_login(client):
+    register_res = client.post(
+        "/auth/register",
+        json={
+            "name": "Demo Guest",
+            "email": "guest@example.test",
+            "password": "GuestPassword123",
+            "phone": "01012345678",
+        },
+    )
+    assert register_res.status_code == 201
+    assert register_res.json()["user"]["email"] == "guest@example.test"
+
+    login_res = client.post(
+        "/auth/login",
+        json={"email": "guest@example.test", "password": "GuestPassword123"},
+    )
+    assert login_res.status_code == 200
+    assert login_res.json()["user"]["email"] == "guest@example.test"

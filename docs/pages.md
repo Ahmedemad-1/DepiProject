@@ -4,7 +4,7 @@ Every page and component below already exists. Some are implemented and some rem
 placeholders; check the current file before editing. All routes are already registered in
 `client/src/App.jsx`.
 
-Owners are suggestions (see `CLAUDE.md` section 3). Change the `OWNER` line in a file if the team reassigns it.
+Owners are listed in [`docs/planning/roles.md`](planning/roles.md). Change the `OWNER` line in a file if the team reassigns it.
 
 All paths are inside `client/src/`.
 
@@ -45,16 +45,12 @@ All paths are inside `client/src/`.
 | `Img.jsx`, `Dropdown.jsx`, `HeroBackdrop.jsx`, `MenuShowcase.jsx`, `WaitingTable.jsx` | Velora building blocks (**built**) | Ahmed Taher |
 | `ProtectedRoute.jsx` | route guard (checks login and admin role in development and production) | Heba Talaat |
 | `DishCard.jsx` | Home, Menu (**built**) | Ahmed Taher |
-| `CategoryTabs.jsx`, `SearchBar.jsx`, `FilterBar.jsx` | Menu (placeholders: Velora's Menu page already does this inline) | Ahmed Taher |
-| `SizeSelector.jsx`, `ExtrasSelector.jsx` | DishDetails (placeholders: done inline in the Velora page) | Ahmed Taher |
-| `QuantitySelector.jsx` | DishDetails, CartItem | Shared |
-| `CartItem.jsx`, `OrderSummary.jsx` | Cart | Shorouk (**built**) |
-| `OrderCard.jsx`, `StatusStepper.jsx` | Orders, OrderTracking | Shorouk (**built**) |
-| `StatusBadge.jsx` | Orders, Profile, admin pages | Shared |
-| `FormInput.jsx` | Login, Register, Reservation, Checkout | Heba Talaat |
-| `DishForm.jsx`, `ConfirmModal.jsx` | ManageMenu, Profile | Heba Talaat |
+| `CartItem.jsx`, `OrderSummary.jsx` | Cart (**built**) | Shorouk |
+| `OrderCard.jsx`, `StatusStepper.jsx` | Orders, OrderTracking (**built**) | Shorouk |
+| `StatusBadge.jsx` | Orders, Profile, admin pages (**built**) | Shared |
+| `FormInput.jsx` | Login, Register, Reservation, Checkout (**built**) | Heba Talaat |
+| `DishForm.jsx`, `ConfirmModal.jsx` | ManageMenu, Profile (**built**) | Heba Talaat |
 | `Loader.jsx`, `ErrorMessage.jsx` | any page that loads data (**built**, Velora style) | Shared |
-| `PagePlaceholder.jsx` | helper used by optional selector components that remain placeholders; required page flows are implemented inline | – |
 
 ## Context, services, utils
 | File | What it is |
@@ -73,6 +69,6 @@ All paths are inside `client/src/`.
 | `config/brand.js`, `config/photos.js` | restaurant name, tagline, address, phone, hours (one place); site photo paths. Owner: Ahmed Taher |
 | `styles/theme.css`, `layout.css`, `home.css`, `components.css`, `menu.css`, `dish-details.css`, `pages.css`, `fonts.css`, `loader.css` | the Velora design system (rules: `docs/design/ui-guidelines.md`). Do not edit. Owner: Ahmed Taher |
 | `styles/app.css` | the only place for NEW css (new class names). |
-| `../public/images/*`, `../public/fonts/*`, `../public/logo.svg` | Velora site photos, fonts and logo. Dish photos are missing: add them using the names in `db.json` |
+| `../public/images/*`, `../public/fonts/*`, `../public/logo.svg` | Velora site photos, fonts, logo, and all 82 local dish images (`npm run check:images`) | Ahmed Taher |
 
 Every document the project needs is listed in `docs/DELIVERABLES.md`.

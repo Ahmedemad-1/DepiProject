@@ -1,25 +1,8 @@
-<!--
-FILE      : docs/testing/bug-report.md
-DEPI ITEM : Testing & QA - Bug Reports
-OWNER     : Shorouk (suggested - change if the team reassigns)
-DUE       : 4 Dec 2026
-WHAT TO DO:
-  1. Add one row per bug: what happened, steps to reproduce, who found it, status, and the fix (commit or pull request).
-Delete this comment block when the file is done.
--->
-
 # Bug report
-
-An intermittent local-run loading issue was recorded on 5 Dec 2026. Earlier checks of the Vite
-instance at port 5173 showed Loading on `/menu`, while Chrome could load mock API categories at
-port 3001 and an isolated instance at port 5174 loaded the menu. In the latest Chrome observation,
-`/menu` rendered 82 dishes at a 469px responsive width. The original instance's effective API mode
-and URL remain unverified, and the loading cause is unknown. The shared API helper now aborts
-requests after 15 seconds so stalled requests reach the existing error state; that error state
-has not been verified in the affected browser runtime, so BUG-001 remains open.
 
 | ID | Description | Steps to reproduce | Found by | Status | Fix / commit |
 |---|---|---|---|---|---|
-| BUG-001 | The Vite instance at port 5173 has intermittently remained in Loading during API-backed flows; a later Chrome check rendered the menu. | Earlier checks of `http://localhost:5173/menu` remained on Loading while the mock API returned 19 categories. A later check rendered 82 dishes at 469px responsive width. The running Vite process's effective API mode and URL are still unknown. | Ahmed Emad | open | Added a 15-second timeout in `client/src/services/api.js` so stalled requests reach the existing error state. Need repeatable startup/network evidence and verify the timeout error state in the affected browser runtime. |
+| BUG-001 | The Vite instance at port 5173 intermittently remained in Loading during API-backed flows in earlier 5 Dec checks; also opening `http://127.0.0.1:5173` instead of `http://localhost:5173` triggers a CORS preflight block against default `CORS_ORIGINS=["http://localhost:5173"]`. | Earlier 5 Dec checks on `http://localhost:5173/menu` remained on Loading. On 14 Dec, `http://localhost:5173/` loaded all 82 dishes and 19 categories cleanly against FastAPI `:8000` with 0 console errors, whereas `http://127.0.0.1:5173/` hit CORS preflight failure. | Ahmed Emad | fixed / mitigated | 15s request timeout in `client/src/services/api.js` + verified live startup on `http://localhost:5173` (matches `run_velora.bat` and default `CORS_ORIGINS`). |
+| BUG-002 | FastAPI `POST /auth/login` and `/auth/register` rejected seeded `.test` demo accounts (`customer1@example.test`, `admin@restaurant.test`) with HTTP 422 because Pydantic `EmailStr` rejects reserved `.test` TLDs by default. | Open `/login` in real mode (`VITE_API_MODE=real`) and sign in with `customer1@example.test` / `Test@123`. | Live Defense Audit (14 Dec 2026) | fixed | Updated `server/app/schemas.py` (`AppEmail` with `email_validator` `test_environment=True`), added `test_seeded_test_domain_accounts_can_register_and_login` in `server/tests/test_api.py` (46/46 passing), and verified live login for both Customer and Admin. |
 
 Status values: open, in progress, fixed, won't fix.

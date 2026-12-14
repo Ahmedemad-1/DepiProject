@@ -1,7 +1,7 @@
 # Restaurant Website – DEPI Graduation Project
 
 A restaurant website with online pickup ordering and table reservation, plus an admin dashboard.
-Restaurant name: **VELORA** (one-line change in `client/src/config/brand.js`). Look: the Velora design by [FRIEND'S NAME] (dark, warm, cream and serif), see `docs/design/ui-guidelines.md`. Merge details: `docs/MERGE_REPORT.md`.
+Restaurant name: **VELORA** (one-line change in `client/src/config/brand.js`). Design system: dark, warm editorial look with cream and serif typography (see `docs/design/ui-guidelines.md`). Merge details: `docs/MERGE_REPORT.md`.
 
 ## Features
 - Browse the menu by category, search, and filter (price, vegetarian)
@@ -90,7 +90,7 @@ the Vite dev server. The backend's interactive API docs are at `http://localhost
 
 ## Documentation
 - Project overview PDF: `docs/project-documentation.pdf`
-- Final presentation draft: `docs/presentation/presentation.pptx`
+- Final presentation & defense guide: `docs/presentation/presentation.pptx`, `docs/presentation/presentation.pdf`, `docs/presentation/infographic.png`, `docs/presentation/defense-guide.md`
 - Project plan: `docs/planning/`
 - Design (wireframes, ERD, diagrams): `docs/design/`
 - Testing: `docs/testing/`
@@ -99,8 +99,7 @@ the Vite dev server. The backend's interactive API docs are at `http://localhost
 - API contract: `docs/api.md`
 - Backend setup: `server/README.md`
 - User manual: `docs/user-manual.md`
-- How we work on GitHub: `CONTRIBUTING.md`
-- AI assistant instructions (for Claude): `CLAUDE.md`
 
 ## Live demo
-Status: Not deployed yet. Add the public URL here after deployment is complete.
+- Local one-click launch (Windows): run `run_velora.bat` to start FastAPI (`http://localhost:8000`) and Vite (`http://localhost:5173`).
+- Public URL: Not deployed yet. Add the public URL here after deployment is complete.

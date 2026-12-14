@@ -1,25 +1,20 @@
-<!--
-FILE      : docs/design/activity-diagram.md
-DEPI ITEM : System Analysis & Design - Activity Diagram
-OWNER     : Shorouk (suggested - change if the team reassigns)
-DUE       : 6 Nov 2026
-WHAT TO DO:
-  1. Required only if the instructor asks. Draw the workflow of ordering (browse -> cart -> login -> checkout -> track).
-Delete this comment block when the file is done.
--->
-
-# Activity Diagram
+# Activity Diagram (Order & Pickup Flow)
 
 ```mermaid
 flowchart TD
-  A([Start]) --> B[Browse menu]
-  B --> C[Add dish to cart]
-  C --> D{Logged in?}
-  D -- No --> E[Login or register]
-  D -- Yes --> F[Checkout]
-  E --> F
-  F --> G[Place order]
-  G --> H([Track order])
+  A([Start]) --> B[Browse menu and filter dishes]
+  B --> C[Open dish details]
+  C --> D{Dish available?}
+  D -- No --> B
+  D -- Yes --> E[Select size and extras, add to cart]
+  E --> F{Logged in?}
+  F -- No --> G[Login or register account]
+  G --> H[Open Checkout]
+  F -- Yes --> H
+  H --> I[Select pickup time and payment method]
+  I --> J{Demo card ends in 0000?}
+  J -- Yes --> K[Show card declined error]
+  K --> I
+  J -- No --> L[POST /orders: server validates time and computes total]
+  L --> M([Track live order status])
 ```
-
-TODO: add decisions for unavailable dishes and declined payment.

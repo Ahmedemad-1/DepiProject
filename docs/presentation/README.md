@@ -1,29 +1,20 @@
-<!--
-FILE      : docs/presentation/README.md
-DEPI ITEM : Final Presentation & Reports - Project Presentation (PPT/PDF) + optional demo video
-OWNER     : All members (suggested - change if the team reassigns)
-DUE       : 4 Dec 2026
-WHAT TO DO:
-  1. Build the slides: problem, solution, features, architecture, challenges and solutions, outcomes, live demo.
-  2. One section per member: each person explains what they built (this is graded individually).
-  3. Save the file here as presentation.pptx (or .pdf).
-  4. Optional: record a short demo video and put the link below.
-Delete this comment block when the file is done.
--->
+# Presentation & Defense Assets
 
-# Presentation
+This folder contains the final graduation project presentation materials for **VELORA** (DEPI React Front-End Track):
 
-The editable PowerPoint draft is [`presentation.pptx`](presentation.pptx). It covers the project problem and response, user roles, features, technology stack, API modes, business rules, implementation stages, current delivery status, and the team ownership listed in `CLAUDE.md`.
+- [`presentation.pptx`](presentation.pptx) — 14-slide editable PowerPoint deck styled with VELORA's design system (`#0B0B0A` / `#E7DAC1`, Georgia & Segoe UI), real application screenshots, speaker notes, and dedicated sections for every team member.
+- [`presentation.pdf`](presentation.pdf) — Exported PDF copy for quick viewing or backup during the defense.
+- [`infographic.pptx`](infographic.pptx) & [`infographic.png`](infographic.png) — Single-slide 16:9 project overview (`2560 × 1440`) summarizing the problem, solution, architecture, business rules, stack, and verified QA outcomes.
+- [`defense-guide.md`](defense-guide.md) — Speaker scripts, 5-step live demo checklist, and expected committee Q&A.
 
-Before presenting, confirm the speaker order, add verified test outcomes, and demonstrate the running project. No deployed URL or demo video link is available in the repository yet.
+## Speaker Order (14 Slides)
 
-| Section | Speaker |
-|---|---|
-| Problem and solution | Confirm presenter |
-| Frontend: menu and dish pages | Ahmed Taher |
-| Frontend: cart, checkout, tracking | Shorouk |
-| Frontend: login, reservation, admin | Heba Talaat |
-| Backend, database, deployment | Ahmed Emad |
-| Challenges, testing, outcomes | Confirm presenter |
-
-Demo video link (optional): Not recorded
+| Slides | Section | Speaker |
+|---|---|---|
+| 1 – 4 | Cover, Agenda, Problem & Solution, Features & Roles | Opening Presenter (confirm within team) |
+| 5 – 6 | System Architecture, Dual-Mode API & Business Rules | Ahmed Emad |
+| 7 | Brand System, Home, Menu, Dish Details & 82 Dish Photos | Ahmed Taher |
+| 8 | Cart Persistence, Pickup Checkout & Live Order Tracking | Shorouk |
+| 9 | Auth, Protected Routes, Reservations, Profile & Admin UI | Heba Talaat |
+| 10 | FastAPI Backend, 7-Table SQLite Schema & Integration | Ahmed Emad |
+| 11 – 14 | Challenges, QA Results (46 Pytest + 13 E2E), Live Demo & Roadmap | Closing Presenter / Full Team |

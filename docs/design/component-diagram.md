@@ -1,22 +1,24 @@
-<!--
-FILE      : docs/design/component-diagram.md
-DEPI ITEM : System Analysis & Design - Component Diagram
-OWNER     : Ahmed Emad (suggested - change if the team reassigns)
-DUE       : 6 Nov 2026
-WHAT TO DO:
-  1. Required only if the instructor asks.
-  2. Show the main components (pages, shared components, contexts, services) and their dependencies.
-Delete this comment block when the file is done.
--->
-
 # Component Diagram
 
 ```mermaid
 flowchart TD
-  Pages --> Components
-  Pages --> Contexts[AuthContext / CartContext]
-  Pages --> Services[services/api.js]
-  Services --> API[(API)]
-```
+  App[App.jsx / React Router] --> Layout[Layout + Navbar + Footer]
+  App --> Public[Public Pages: Home, Menu, DishDetails, About, Contact, Login, Register]
+  App --> Protected[ProtectedRoute]
+  Protected --> Customer[Customer Pages: Cart, Checkout, Orders, OrderTracking, Reservation, Profile]
+  Protected --> Admin[Admin Pages: Dashboard, ManageMenu, ManageOrders, ManageReservations]
 
-TODO: refine with the real components.
+  Public --> Shared[Shared UI: DishCard, Img, Dropdown, FormInput, Loader, ErrorMessage]
+  Customer --> Shared
+  Admin --> Shared
+
+  Public --> Contexts[AuthContext & CartContext]
+  Customer --> Contexts
+  Admin --> Contexts
+
+  Public --> API[client/src/services/api.js]
+  Customer --> API
+  Admin --> API
+  API -->|VITE_API_MODE=mock| Mock[(json-server :3001)]
+  API -->|VITE_API_MODE=real| Real[(FastAPI + SQLite :8000)]
+```

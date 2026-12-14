@@ -2,9 +2,23 @@
 
 import json
 from datetime import date, datetime
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import AliasChoices, BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
+from email_validator import EmailNotValidError, validate_email
+from pydantic import AfterValidator, AliasChoices, BaseModel, ConfigDict, Field, field_validator, model_validator
+
+
+def _validate_app_email(value: str) -> str:
+    try:
+        # Allow reserved .test domains used by seeded demo accounts.
+        return validate_email(
+            value, check_deliverability=False, test_environment=True
+        ).normalized
+    except EmailNotValidError as exc:
+        raise ValueError(str(exc)) from exc
+
+
+AppEmail = Annotated[str, AfterValidator(_validate_app_email)]
 
 
 def _trim_name(value: str | None) -> str | None:
@@ -32,14 +46,14 @@ class ApiModel(BaseModel):
 class UserPublic(ApiModel):
     id: int
     name: str
-    email: EmailStr
+    email: AppEmail
     phone: str | None = None
     role: Literal["customer", "admin"]
 
 
 class RegisterRequest(BaseModel):
     name: str = Field(min_length=1, max_length=100)
-    email: EmailStr
+    email: AppEmail
     password: str = Field(min_length=6)
     phone: str | None = Field(default=None, pattern=r"^01[0-9]{9}$")
 
@@ -57,7 +71,7 @@ class RegisterRequest(BaseModel):
 
 
 class LoginRequest(BaseModel):
-    email: EmailStr
+    email: AppEmail
     password: str
 
 
