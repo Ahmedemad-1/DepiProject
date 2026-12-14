@@ -73,16 +73,16 @@ server/
 - Reservations with date, hours, party-size, duplicate, and access checks.
 - FastAPI interactive docs at `/docs`.
 
-## Backend release checklist (reviewed 5 Dec 2026)
+## Backend release checklist (reviewed 14 Dec 2026)
 - [ ] Set a private, high-entropy `SECRET_KEY` in the uncommitted `.env` or host secret settings. `app/config.py` now rejects a missing key, a key shorter than 32 characters, and the sample placeholder.
 - [ ] Set `CORS_ORIGINS` to the deployed frontend origin; the current default only allows `http://localhost:5173`.
 - [ ] Deploy SQLite on persistent storage and verify that data survives a restart/redeploy; document a backup and restore procedure.
 - [x] Pin the verified direct backend dependencies in `requirements.txt`; `pip check` reports no broken requirements in the existing environment.
-- [x] Run `python -m pytest -q` in the existing isolated `server/.venv`: 44 tests passed with one Starlette/httpx deprecation warning.
-- [x] Run API coverage for application table creation, schema/model parity, required-name, phone, duplicate-extra, nested card-data validation, pickup-time boundaries, strict reservation `HH:MM` validation, reservation date/time boundaries, reservation party-size boundaries, order-status transitions, menu permissions, reservation ownership/admin status changes, and seed reruns; all 44 tests passed.
+- [x] Run `python -m pytest -q` in the existing isolated `server/.venv`: 46 tests passed with one Starlette/httpx deprecation warning.
+- [x] Run API coverage for application table creation, schema/model parity, required-name, phone, duplicate-extra, nested card-data validation, pickup-time boundaries, strict reservation `HH:MM` validation, reservation date/time boundaries, reservation party-size boundaries, order-status transitions, menu permissions, reservation ownership/admin status changes, and seed reruns; all 46 tests passed.
 - [x] Verify `schema.sql` table/column, foreign-key, check-constraint, and named-index parity against SQLAlchemy models; keep the files synchronized whenever either changes.
 
-The automated API suite currently contains 44 passing tests. Run it from `server/` with
+The automated API suite contains 46 passing tests as of 14 Dec 2026. Run it from `server/` with
 `python -m pytest -q` in the configured virtual environment. One deprecation warning remains
 for Starlette's test client integration with httpx.
 

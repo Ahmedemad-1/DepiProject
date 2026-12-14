@@ -22,4 +22,3 @@ Delete this comment block when the file is done.
 - FR9: Admin changes order status and confirms or cancels reservations.
 - FR10: The API stores data in a database and protects admin endpoints.
 
-TODO: add anything missing.

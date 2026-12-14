@@ -1,105 +1,261 @@
-# Restaurant Website – DEPI Graduation Project
+# VELORA — DEPI Graduation Project
 
-A restaurant website with online pickup ordering and table reservation, plus an admin dashboard.
-Restaurant name: **VELORA** (one-line change in `client/src/config/brand.js`). Design system: dark, warm editorial look with cream and serif typography (see `docs/design/ui-guidelines.md`). Merge details: `docs/MERGE_REPORT.md`.
+**Track:** React Front-End Development | **Project type:** Responsive restaurant ordering and table reservation web application | **Repository:** [Ahmedemad-1/DepiProject](https://github.com/Ahmedemad-1/DepiProject)
 
-## Features
-- Browse the menu by category, search, and filter (price, vegetarian)
-- Dish details with size (small / medium / large) and optional extras
-- Cart saved in the browser, checkout for **pickup only**, demo payment (no real money)
-- Order tracking: received → preparing → ready → picked up
-- Table reservation
-- Admin: manage menu items, orders, and reservations
+VELORA brings a restaurant menu, pickup ordering, order tracking, table reservations, and staff administration together in one web application. The React client can use either a local json-server mock API or the project's FastAPI backend with a SQLite database.
 
-## Team
-| Member | Responsibility (proposed – edit as agreed) |
+> **Project status:** The application and project documents are available in this repository. A public deployment has not been completed, so the run instructions below use local URLs. The checkout is a demonstration flow; do not enter real payment-card details.
+
+## Project overview
+
+Customers can browse dishes, customize an item, keep a cart across page refreshes, submit a pickup order, follow its status, and request a table reservation. Staff with the admin role can manage menu items, orders, and reservations. The React client communicates with a centralized API adapter that supports both the mock API and the real FastAPI service.
+
+### Main features
+
+- Menu browsing by category, search, price, and vegetarian filters
+- Dish details with available sizes, optional extras, quantities, and calculated prices
+- Persistent shopping cart and pickup-only checkout
+- Demo cash/card payment selection; no real card data is processed or stored
+- Customer registration, sign-in, order history, and order status tracking
+- Table reservation requests with date, time, and party-size validation
+- Admin dashboard for menu, order, and reservation management
+- Responsive VELORA design system with local fonts, brand assets, and dish photography
+
+## Technology
+
+| Area | Technologies |
 |---|---|
-| Ahmed Emad | Backend and database, GitHub and deployment, README and API docs |
-| Ahmed Taher | Home, Menu, Dish details, Contact |
-| Shorouk | Cart, Checkout, Order tracking |
-| Heba Talaat | Login/Register, Reservation, Admin dashboard (UI) |
+| Frontend | React 19, JavaScript, Vite 8, React Router 7, Bootstrap 5.3, lucide-react |
+| Backend | Python, FastAPI, Pydantic, SQLAlchemy |
+| Database | SQLite (7 relational tables) |
+| Local mock API | json-server with `server/mock/db.json` |
+| Authentication | JWT and bcrypt password hashing in the real backend |
+| Quality and tooling | pytest, oxlint, Prettier |
+| Design | VELORA design system, project wireframes, Lora and Sora fonts |
 
-## Tech stack
-- Frontend: React 19, Vite 8, JavaScript, React Router 7, Bootstrap 5.3, lucide-react, Lora and Sora fonts
-- API for development: json-server 0.17.4 using `server/mock/db.json`
-- Real backend + database: Python, FastAPI, SQLAlchemy, Pydantic, and SQLite in `server/`
-- Design: Velora design system and project wireframes; the Figma URL has not been supplied
-- Deployment target: Netlify or Vercel; the project has not been deployed yet
+Declared client dependencies and versions are maintained in [`client/package.json`](client/package.json); backend dependencies are pinned in [`server/requirements.txt`](server/requirements.txt).
 
-### Client dependencies
+## Run locally
 
-Runtime dependencies (`client/package.json`):
+### Requirements
 
-- `react` and `react-dom` 19.3.1
-- `react-router-dom` 7.18.5
-- `bootstrap` 5.3.8
-- `lucide-react` 1.68.0
+- Node.js 20 or newer and npm
+- Python 3.10 or newer for the FastAPI backend
+- Git
 
-Development dependencies:
+### Quick start on Windows
 
-- `vite` 8.3.5 and `@vitejs/plugin-react` 6.2.1
-- `json-server` 0.17.4 (mock API)
-- `oxlint` 1.89.0 (lint)
-- `prettier` 3.6.2 (formatting)
-- `@fullhuman/postcss-purgecss` 9.1.0 (production CSS cleanup)
+Run the one-click launcher from the repository root:
 
-An optional Windows Rolldown binding is listed in `optionalDependencies` for Windows builds.
-The versions above are the package manifest's declared versions; the `^` prefix allows
-compatible updates when dependencies are installed.
+```bat
+run_velora.bat
+```
+
+It installs the client and backend dependencies, creates local environment files if needed, seeds the SQLite database, starts FastAPI and Vite, then opens the site. The site is at `http://localhost:5173/`; FastAPI is at `http://localhost:8000/` and its interactive API reference is at `http://localhost:8000/docs`.
+
+### Start the mock API and client manually
+
+```powershell
+cd client
+npm install
+Copy-Item .env.example .env
+npm run mock
+```
+
+In a second terminal:
+
+```powershell
+cd client
+npm run dev
+```
+
+Open `http://localhost:5173/`. The client environment defaults to `VITE_API_MODE=mock` and `VITE_API_URL=http://localhost:3001`. The mock API serves `server/mock/db.json`.
+
+### Start the real FastAPI backend
+
+In a terminal, prepare and run the backend:
+
+```powershell
+cd server
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+python seed.py
+uvicorn app.main:app --reload
+```
+
+In `client/.env`, select the real API and restart Vite:
+
+```dotenv
+VITE_API_MODE=real
+VITE_API_URL=http://localhost:8000
+```
+
+For macOS/Linux commands and backend details, see [`server/README.md`](server/README.md). Keep `.env` files and the generated SQLite database out of Git. The backend requires a private `SECRET_KEY` of at least 32 characters; `run_velora.bat` generates one for a local setup.
+
+### Demo accounts
+
+These credentials are for the seeded demonstration environment only. Change them before any shared or deployed use, and never reuse personal passwords.
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@restaurant.test` | `Admin@123` |
+| Customer | `customer1@example.test` | `Test@123` |
+
+### Useful client commands
+
+Run from `client/`:
+
+```bash
+npm run build       # create the production client build
+npm run lint        # lint the client source
+npm run check:images # check local menu image references
+```
 
 ## API integration
 
-All frontend API requests go through `client/src/services/api.js`. The adapter uses
-`VITE_API_MODE=mock` with json-server by default, or `VITE_API_MODE=real` to use FastAPI.
-Set `VITE_API_URL` in the local `client/.env` file and restart Vite after changing it.
-The mock API runs on port 3001 and FastAPI runs on port 8000. See [`docs/api.md`](docs/api.md)
-for endpoints, request behavior, authentication, and the differences between the two APIs.
+All client API calls are centralized in [`client/src/services/api.js`](client/src/services/api.js). Set `VITE_API_MODE=mock` to use json-server or `VITE_API_MODE=real` to use FastAPI. The adapter handles differences between the two APIs, including authentication and order-item response shapes.
 
-## Repository structure
-```
-client/      React website
-server/      backend, database schema, and mock data
-docs/        planning, design, testing, API docs, user manual
-.github/     pull request template
-```
+The real backend exposes registration and login, categories, settings, menu reads and admin edits, customer orders and order status actions, and reservations. Protected requests use `Authorization: Bearer <token>`. Customer routes are limited to the signed-in customer's data; admin operations require the admin role. The API calculates order prices from database menu data rather than trusting client totals. Endpoint details, payloads, permissions, and validation behavior are documented in [`docs/api.md`](docs/api.md).
 
-## Run it locally
-Requirements: Node.js 20+ and Git.
+The contact form uses Web3Forms when configured with `VITE_WEB3FORMS_KEY`. Do not commit API keys or secrets.
 
-```bash
-git clone <repo-url>
-cd restaurant-project/client
-npm install
-cp .env.example .env        # Windows: copy .env.example .env
-npm run mock                # terminal 1 – API on http://localhost:3001
-npm run dev                 # terminal 2 – site on http://localhost:5173
+## Architecture
+
+```text
+Browser
+  └── React 19 + React Router
+        ├── AuthContext / CartContext
+        └── services/api.js
+              ├── json-server (local mock mode)
+              └── FastAPI → SQLAlchemy → SQLite (real API mode)
 ```
 
-### Run the real backend
+The database contains users, categories, menu items, menu extras, orders, order items, and reservations. The FastAPI service validates inputs, authenticates users with JWTs, enforces admin access, and applies order and reservation rules. Restaurant settings are read from `server/mock/db.json` and must remain available to the backend.
 
-The mock API remains the default for frontend work. To start the real API, follow the
-Windows PowerShell or macOS/Linux steps in [`server/README.md`](server/README.md), then set
-`VITE_API_MODE=real` and `VITE_API_URL=http://localhost:8000` in `client/.env` and restart
-the Vite dev server. The backend's interactive API docs are at `http://localhost:8000/docs`.
+## Project documentation
 
-### Demo accounts (mock data only – never use real passwords)
-| Role | Email | Password |
-|---|---|---|
-| Admin | admin@restaurant.test | Admin@123 |
-| Customer | customer1@example.test | Test@123 |
+The `docs/requirements/` folder should be **kept**. It records what the system is meant to do and provides useful evidence of requirements analysis for project review. It contains:
 
-## Documentation
-- Project overview PDF: `docs/project-documentation.pdf`
-- Final presentation & defense guide: `docs/presentation/presentation.pptx`, `docs/presentation/presentation.pdf`, `docs/presentation/infographic.png`, `docs/presentation/defense-guide.md`
-- Project plan: `docs/planning/`
-- Design (wireframes, ERD, diagrams): `docs/design/`
-- Testing: `docs/testing/`
-- Every deliverable, owner, and due date: `docs/DELIVERABLES.md`
-- Pages, files, and owners: `docs/pages.md`
-- API contract: `docs/api.md`
-- Backend setup: `server/README.md`
-- User manual: `docs/user-manual.md`
+- [Functional requirements](docs/requirements/functional-requirements.md)
+- [Non-functional requirements](docs/requirements/non-functional-requirements.md)
+- [Stakeholder analysis](docs/requirements/stakeholders.md)
+- [User stories and use cases](docs/requirements/user-stories.md)
 
-## Live demo
-- Local one-click launch (Windows): run `run_velora.bat` to start FastAPI (`http://localhost:8000`) and Vite (`http://localhost:5173`).
-- Public URL: Not deployed yet. Add the public URL here after deployment is complete.
+Other submission materials:
+
+- [Project documentation PDF](docs/presentation/project-documentation.pdf)
+- [API contract](docs/api.md)
+- [Design diagrams, UI guidelines, and wireframes](docs/design/)
+- [Presentation PPTX](docs/presentation/presentation.pptx) and [PDF](docs/presentation/presentation.pdf)
+- [DEPI Infogram PNG](docs/presentation/infographic.png) and [editable PPTX](docs/presentation/infographic.pptx)
+- [Defense guide](docs/presentation/defense-guide.md)
+- [Deployment readiness notes](docs/deployment.md)
+- [Deliverables checklist](docs/DELIVERABLES.md)
+
+The project has design documents and wireframes; a Figma URL has not been provided. The application has not been deployed, so there is no public demo URL yet.
+
+## User manual
+
+Customer accounts are required to order, reserve a table, and view order history. Admin pages require an account with the admin role. Ask the project team for demo account details. Payment is for demonstration only; never enter real card details.
+
+### For customers
+
+#### Browse the menu and choose a dish
+
+1. Open **Menu** from the navigation bar.
+2. Search by dish name or use the category, price, and vegetarian filters.
+3. Open a dish to see its description, available sizes, extras, and price.
+4. Choose a size and any extras, set the quantity, then select **Add to Cart**.
+5. Open the cart to review items. Use the plus/minus controls to change quantity, **Remove** to delete an item, or **Clear Cart** to empty it. Different sizes or extra combinations appear as separate lines.
+
+#### Place a pickup order
+
+1. Open the cart and select **Proceed to Checkout**.
+2. Sign in or create a customer account if prompted. The cart is saved in this browser.
+3. Choose an available pickup time and one of the payment options shown on the checkout form.
+4. Review the order summary and submit the order.
+5. After confirmation, open the order to follow its status: **received**, **preparing**, **ready**, then **picked up**.
+
+Use only the demo payment inputs supplied by the application. A customer can cancel an order while its status is **received**.
+
+#### Track an order
+
+1. Select **My Orders** in the navigation bar.
+2. Open an order to see its items, pickup details, and status progress.
+3. The tracking page refreshes the order status periodically while open.
+4. If the order is still **received**, use the cancellation action if needed.
+
+Only the order owner and an admin can view an order.
+
+#### Reserve a table
+
+1. Select **Book a Table**.
+2. Sign in or create a customer account if prompted.
+3. Choose a date and time within the displayed opening hours, enter a party size, and provide a valid Egyptian mobile number. Add a note if needed.
+4. Submit the request. A new reservation starts as **pending**; restaurant staff may confirm or cancel it.
+5. Open **My Profile** to view reservations. A reservation can be cancelled while it is pending.
+
+### For administrators
+
+1. Sign in with an account that has the admin role. Customer accounts cannot open admin pages.
+2. Open **Admin** to view the dashboard.
+3. Open **Manage Menu** to add or edit dishes, change availability, or remove a dish.
+4. Open **Manage Orders** to review orders and advance their status. An order can be cancelled while it is **received**.
+5. Open **Manage Reservations** to review requests and confirm or cancel pending reservations.
+
+Instructions describe the current application flows. Production behavior and screenshots from a deployed site have not been verified because the project is not deployed.
+
+## Technical documentation
+
+### System architecture
+
+The client is a React 19 single-page application built with Vite. React Router maps pages, while React Context holds authentication and cart state. API calls are centralized in `client/src/services/api.js`; the adapter selects json-server or FastAPI through `VITE_API_MODE` and translates differences between their request and response formats. The mock API stores order items in a separate collection; FastAPI returns them nested in each order.
+
+The real API uses FastAPI, SQLAlchemy for relational persistence, and Pydantic for request and response validation. Request dependencies provide a database session and authenticated user. `server/app/main.py` creates missing tables from SQLAlchemy metadata at application startup. This is table creation, not a migration system: changes to existing tables require an explicit schema migration. `server/schema.sql` is the standalone SQLite schema reference and should stay aligned with the models.
+
+### Database and seed data
+
+The database stores users, categories, menu items, menu extras, orders, order items, and reservations. API properties use camelCase; SQLite columns use snake_case. See the [ERD](docs/design/erd.md) and [database schema notes](docs/design/database-schema.md) for relationships and fields.
+
+The default database is `server/restaurant.db`, configurable with `DATABASE_URL`. SQLite connections enable foreign keys. `server/seed.py` reads mock records, upserts them, and hashes imported demo passwords; it does not clear unrelated rows. Public restaurant settings are read from `server/mock/db.json`, so that file must be present when running the backend.
+
+### Authentication and access control
+
+Registration creates customer accounts only. Passwords are stored as bcrypt hashes. Login and registration return a short-lived JWT signed with `SECRET_KEY`; protected routes decode the token and load the current user from the database. Admin routes check the user's database role on each request. Missing or invalid authentication returns HTTP 401; a customer attempting an admin-only action receives HTTP 403.
+
+The API refuses to start without a private signing key of at least 32 characters and rejects the sample placeholder. Keep the real key in an uncommitted local environment file or the deployment host's secret settings. Configure `CORS_ORIGINS` with the deployed frontend origin; the default allows the local Vite origin.
+
+### Orders and reservations
+
+The API accepts pickup orders only. It rejects pickup times in the past or outside `settings.openingHours`. Naive pickup timestamps and reservation date checks use `Africa/Cairo`, independent of the backend host timezone. For each order line, the backend reloads the dish and extras, checks availability, supported size, and selected extras, then calculates the unit price from the base price, configured size multiplier, and extras. It ignores client-supplied user IDs, prices, and totals. Each order line stores a copy of the dish name and unit price so later menu edits do not rewrite order history.
+
+`card_demo` is only a payment-method label; the API does not accept or store card numbers, expiry dates, or security codes. Customers can read their own orders and reservations. Admins can read all records and change allowed statuses. Orders follow `received → preparing → ready → picked_up`; cancellation is allowed only while received. Reservations must use an allowed date and opening time, have a party size from 1 to 10, and cannot duplicate a customer's pending reservation for the same date and time.
+
+### API reference and release notes
+
+See [`docs/api.md`](docs/api.md) for endpoint paths, fields, permissions, and error responses. FastAPI provides interactive documentation at `/docs` while the backend is running. Settings are loaded from `server/mock/db.json`.
+
+No service has been deployed. Before release, select hosting providers, set the production signing key and CORS origin, configure persistent database storage, define a backup and restore process, and verify the frontend against the live API. Record provider details and URLs in [`docs/deployment.md`](docs/deployment.md) when chosen.
+
+## Repository layout
+
+```text
+client/                 React application, pages, components, assets
+server/                 FastAPI application, SQLite schema, seed data, mock API
+docs/requirements/      Functional/non-functional requirements, stakeholders, use cases
+docs/design/            Architecture, diagrams, design guidelines, wireframes
+docs/planning/          Proposal, plan, roles, risks, and project planning
+docs/presentation/      Presentation, Infogram, and defense guide
+docs/                   Manuals, technical docs, API docs, PDFs, deployment notes
+run_velora.bat          Windows local launcher
+```
+
+## Project team
+
+The current responsibility map is documented in [`docs/planning/roles.md`](docs/planning/roles.md). Confirm role assignments with the team before final submission. Contribution evidence and repository history are available through the [project GitHub repository](https://github.com/Ahmedemad-1/DepiProject).
+
+## License and deployment
+
+No license file or public deployment URL is currently recorded in this repository. Add the approved license and public URL if/when the team provides them.

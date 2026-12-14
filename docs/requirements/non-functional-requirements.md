@@ -21,4 +21,3 @@ Delete this comment block when the file is done.
 | NFR6 | Maintainability | Small components, clear names, consistent formatting (Prettier) |
 | NFR7 | Documentation | API paths are documented and match the implementation |
 
-TODO: add or adjust.
