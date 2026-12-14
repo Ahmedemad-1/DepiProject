@@ -1,8 +1,0 @@
-/* Global base only. The design system lives in styles/theme.css. */
-html {
-  scroll-behavior: smooth;
-}
-
-img {
-  max-width: 100%;
-}
