@@ -1,6 +1,6 @@
 # Database Schema
 
-The physical schema is `server/schema.sql` (SQLite). The diagram is `docs/design/erd.md`. The mock API (`server/mock/db.json`) has the same data in camelCase.
+The physical schema is `server/schema.sql` (SQLite). The diagram is `docs/design/erd.md`. The mock API (`server/mock/db.json`) is a separate development option; the FastAPI runtime uses the database.
 
 ## Tables
 
@@ -82,13 +82,13 @@ The physical schema is `server/schema.sql` (SQLite). The diagram is `docs/design
 SQLite also has a partial unique index on `(user_id, date, time)` for rows whose status is `pending`, so a customer cannot create two pending reservations for the same slot.
 
 ## Price rule
-Unit price = `base_price x size multiplier + selected extras`, rounded to cents (US dollars), with multipliers small 0.7, medium 1, large 1.2 (from `settings`, which is a fixed object in the API and not a table). The server must recompute the price and ignore the total sent by the browser.
+Unit price = `base_price x size multiplier + selected extras`, rounded to cents (US dollars), with multipliers stored in the restaurant settings row. The server must recompute the price and ignore the total sent by the browser.
 
 ## Normalization notes
 - **Extras have their own table.** A dish can have zero, one, or many extras, so putting them in a column would repeat groups of data. This follows first normal form.
 - **Orders and order items are separate.** One order holds many dishes, and one dish appears in many orders. `order_items` resolves that many-to-many relation.
 - **Categories are separate from dishes.** The category name is stored once, so renaming it changes one row.
 - **Two deliberate copies.** `order_items.name` and `order_items.price` copy values from the menu, and `order_items.extras` is a JSON list of names. This breaks strict normalization on purpose: an order is a record of what was sold, so later menu edits must not change old orders.
-- **Settings are not a table.** Opening hours, size multipliers, and status lists change rarely and live in one fixed object returned by `GET /settings`.
+- **Settings are stored in `restaurant_settings`.** The single row contains the restaurant configuration returned by `GET /settings`; admins can update it with `PUT /settings`.
 - **Naming.** The database uses snake_case (`base_price`); the API and the mock file use camelCase (`basePrice`). The backend converts between them.
 - Optional category descriptions/images and dish descriptions, square images, and available sizes are retained from the mock data.

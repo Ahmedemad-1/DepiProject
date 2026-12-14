@@ -6,7 +6,7 @@ The frontend can use either the real API or the mock API:
 `server/mock/db.json` served by json-server (see the frontend steps in the root `README.md`).
 
 ## The contract
-The real backend retains the mock data's camelCase fields. The frontend selects it with
+The real backend retains the API's camelCase fields. The frontend selects it with
 `VITE_API_MODE=real` and uses the endpoint differences documented in `docs/api.md`.
 
 ## Run the backend locally
@@ -21,7 +21,6 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 Copy-Item .env.example .env
-python seed.py
 uvicorn app.main:app --reload
 ```
 
@@ -33,14 +32,15 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 cp .env.example .env
-python seed.py
 uvicorn app.main:app --reload
 ```
 
 The API runs at `http://localhost:8000`; interactive documentation is at
-`http://localhost:8000/docs`. Keep the server terminal open. `seed.py` upserts the mock
-records and hashes demo passwords; it does not clear unrelated rows. Do not commit `.env`
-or the generated SQLite database.
+`http://localhost:8000/docs`. Keep the server terminal open. FastAPI initializes missing
+tables and default settings automatically. `seed.py` is optional: run it only if you
+intentionally want to import the bundled menu, demo users, orders, and reservations from
+`mock/db.json`. It can overwrite matching records, so the launcher does not run it. Do
+not commit `.env` or the generated SQLite database.
 
 To keep using json-server, follow the frontend steps in the root `README.md`. For FastAPI,
 set `VITE_API_MODE=real` and `VITE_API_URL=http://localhost:8000` in `client/.env`.
@@ -50,7 +50,7 @@ set `VITE_API_MODE=real` and `VITE_API_URL=http://localhost:8000` in `client/.en
 server/
 ├── mock/db.json            mock database for json-server (82 dishes, demo users, sample orders)
 ├── schema.sql              relational schema (SQLite)
-├── seed.py                 loads mock/db.json into the real database (hash the passwords!)
+├── seed.py                 optional one-time import of starter menu/demo records
 ├── requirements.txt        Python packages used by the backend
 ├── .env.example            settings template (copy to .env)
 ├── app/

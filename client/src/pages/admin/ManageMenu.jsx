@@ -27,6 +27,7 @@ export default function ManageMenu() {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [updatingAvailabilityId, setUpdatingAvailabilityId] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -100,16 +101,24 @@ export default function ManageMenu() {
   }
 
   async function toggleAvailability(item) {
+    const isAvailable = !item.isAvailable;
     setActionError("");
     setSuccess("");
+    setUpdatingAvailabilityId(item.id);
     try {
-      await updateMenuItem(item.id, { isAvailable: !item.isAvailable });
-      setSuccess(
-        `${item.name} is now ${item.isAvailable ? "unavailable" : "available"}.`,
+      const updatedItem = await updateMenuItem(item.id, { isAvailable });
+      setItems((currentItems) =>
+        currentItems.map((currentItem) =>
+          currentItem.id === item.id
+            ? { ...currentItem, ...updatedItem, isAvailable }
+            : currentItem,
+        ),
       );
-      load();
+      setSuccess(`${item.name} is now ${isAvailable ? "available" : "unavailable"}.`);
     } catch {
       setActionError("We couldn’t update dish availability. Try again.");
+    } finally {
+      setUpdatingAvailabilityId(null);
     }
   }
 
@@ -286,13 +295,18 @@ export default function ManageMenu() {
                           type="button"
                           className="btn-ghost sm"
                           onClick={() => toggleAvailability(item)}
+                          disabled={updatingAvailabilityId === item.id}
                         >
-                          {item.isAvailable ? (
+                          {updatingAvailabilityId === item.id ? null : item.isAvailable ? (
                             <EyeOff size={14} aria-hidden="true" />
                           ) : (
                             <Eye size={14} aria-hidden="true" />
                           )}
-                          {item.isAvailable ? "Disable" : "Enable"}
+                          {updatingAvailabilityId === item.id
+                            ? "Saving…"
+                            : item.isAvailable
+                              ? "Disable"
+                              : "Enable"}
                         </button>
                         <button
                           type="button"

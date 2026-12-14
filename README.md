@@ -51,7 +51,7 @@ Run the one-click launcher from the repository root:
 run_velora.bat
 ```
 
-It installs the client and backend dependencies, creates local environment files if needed, seeds the SQLite database, starts FastAPI and Vite, then opens the site. The site is at `http://localhost:5173/`; FastAPI is at `http://localhost:8000/` and its interactive API reference is at `http://localhost:8000/docs`.
+It installs the client and backend dependencies, creates local environment files if needed, starts FastAPI and Vite against the configured database, then opens the site. FastAPI creates missing tables and default restaurant settings at startup. The launcher does not import or overwrite records from `server/mock/db.json`. The site is at `http://localhost:5173/`; FastAPI is at `http://localhost:8000/` and its interactive API reference is at `http://localhost:8000/docs`.
 
 ### Start the mock API and client manually
 
@@ -81,7 +81,6 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 Copy-Item .env.example .env
-python seed.py
 uvicorn app.main:app --reload
 ```
 
@@ -132,7 +131,7 @@ Browser
               └── FastAPI → SQLAlchemy → SQLite (real API mode)
 ```
 
-The database contains users, categories, menu items, menu extras, orders, order items, and reservations. The FastAPI service validates inputs, authenticates users with JWTs, enforces admin access, and applies order and reservation rules. Restaurant settings are read from `server/mock/db.json` and must remain available to the backend.
+The database contains users, categories, menu items, menu extras, orders, order items, reservations, and restaurant settings. FastAPI reads and writes live application data in the configured database. `server/mock/db.json` is only an optional starter-data source for `seed.py`; it is not needed by the running API.
 
 ## Project documentation
 
@@ -219,7 +218,7 @@ The real API uses FastAPI, SQLAlchemy for relational persistence, and Pydantic f
 
 The database stores users, categories, menu items, menu extras, orders, order items, and reservations. API properties use camelCase; SQLite columns use snake_case. See the [ERD](docs/design/erd.md) and [database schema notes](docs/design/database-schema.md) for relationships and fields.
 
-The default database is `server/restaurant.db`, configurable with `DATABASE_URL`. SQLite connections enable foreign keys. `server/seed.py` reads mock records, upserts them, and hashes imported demo passwords; it does not clear unrelated rows. Public restaurant settings are read from `server/mock/db.json`, so that file must be present when running the backend.
+The default database is `server/restaurant.db`, configurable with `DATABASE_URL`. SQLite connections enable foreign keys. On startup, FastAPI creates missing tables and inserts default settings if needed. API requests do not read `server/mock/db.json`. An admin can update settings with `PUT /settings`. `server/seed.py` is optional: run it only if you intentionally want to import the bundled menu, demo users, orders, and reservations from the JSON file. It can overwrite matching records, so the launcher never runs it.
 
 ### Authentication and access control
 
@@ -235,7 +234,7 @@ The API accepts pickup orders only. It rejects pickup times in the past or outsi
 
 ### API reference and release notes
 
-See [`docs/api.md`](docs/api.md) for endpoint paths, fields, permissions, and error responses. FastAPI provides interactive documentation at `/docs` while the backend is running. Settings are loaded from `server/mock/db.json`.
+See [`docs/api.md`](docs/api.md) for endpoint paths, fields, permissions, and error responses. FastAPI provides interactive documentation at `/docs` while the backend is running. Restaurant settings are stored in the configured database and can be changed by an admin through `PUT /settings`.
 
 No service has been deployed. Before release, select hosting providers, set the production signing key and CORS origin, configure persistent database storage, define a backup and restore process, and verify the frontend against the live API. Record provider details and URLs in [`docs/deployment.md`](docs/deployment.md) when chosen.
 

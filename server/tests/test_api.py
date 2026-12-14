@@ -20,7 +20,7 @@ os.environ["SECRET_KEY"] = "test-only-signing-key-for-api-test-suite-2026"
 from app.database import Base, get_db
 from app.config import Settings
 from app.main import app
-from app.models import Category, MenuItem, MenuItemExtra, User
+from app.models import Category, MenuItem, MenuItemExtra, RestaurantSettings, User
 from app.schemas import (
     ExtraInput,
     MenuItemInput,
@@ -46,6 +46,22 @@ def client():
     Base.metadata.create_all(bind=engine)
 
     with TestingSessionLocal() as db:
+        db.add(
+            RestaurantSettings(
+                id=1,
+                data=json.dumps(
+                    {
+                        "restaurantName": "Test Restaurant",
+                        "currency": "USD",
+                        "openingHours": {"open": "08:00", "close": "23:59"},
+                        "sizeMultipliers": {"small": 0.7, "medium": 1, "large": 1.2},
+                        "reservation": {"minPartySize": 1, "maxPartySize": 10},
+                        "orderStatuses": ["received", "preparing", "ready", "picked_up", "cancelled"],
+                        "reservationStatuses": ["pending", "confirmed", "cancelled"],
+                    }
+                ),
+            )
+        )
         db.add_all(
             [
                 Category(id=1, name="Test category"),
@@ -178,7 +194,7 @@ def test_reservation_rejects_past_time_today(client, monkeypatch):
     monkeypatch.setattr("app.routers.reservations.datetime", FixedDateTime)
     monkeypatch.setattr(
         "app.routers.reservations.load_settings",
-        lambda: {"openingHours": {"open": "00:00", "close": "23:59"}},
+        lambda *_args: {"openingHours": {"open": "00:00", "close": "23:59"}},
     )
     customer = login(client, "customer@example.com", "Test@123")
 
@@ -313,6 +329,7 @@ def test_app_lifespan_creates_database_tables(monkeypatch):
             "order_items",
             "orders",
             "reservations",
+            "restaurant_settings",
             "users",
         }
     finally:
@@ -525,7 +542,7 @@ def test_order_price_is_computed_from_menu_data(client):
 def test_order_accepts_current_minute_pickup_time(client, monkeypatch):
     monkeypatch.setattr(
         "app.routers.orders.load_settings",
-        lambda: {
+        lambda *_args: {
             "openingHours": {"open": "00:00", "close": "23:59"},
             "sizeMultipliers": {"small": 0.7, "medium": 1, "large": 1.2},
         },
@@ -574,7 +591,7 @@ def test_order_rejects_pickup_time_in_the_past(client):
 def test_order_rejects_pickup_time_outside_opening_hours(client, monkeypatch):
     monkeypatch.setattr(
         "app.routers.orders.load_settings",
-        lambda: {"openingHours": {"open": "10:00", "close": "18:00"}},
+        lambda *_args: {"openingHours": {"open": "10:00", "close": "18:00"}},
     )
     result = login(client, "customer@example.com", "Test@123")
 

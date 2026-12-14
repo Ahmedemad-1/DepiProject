@@ -48,12 +48,9 @@ if not exist "%SERVER%\.env" (
 if not exist "%CLIENT%\.env" copy "%CLIENT%\.env.example" "%CLIENT%\.env" >nul
 if errorlevel 1 goto setup_failed
 
-echo Seeding the database...
-cd /d "%SERVER%"
-"%VENV_PYTHON%" seed.py
-if errorlevel 1 goto setup_failed
-
 echo Starting the backend and website...
+echo FastAPI will use the configured database and create any missing tables.
+echo The launcher will not import or overwrite data from server\mock\db.json.
 set "VITE_API_MODE=real"
 set "VITE_API_URL=http://localhost:8000"
 start "VELORA Backend" cmd /k "cd /d ""%SERVER%"" && ""%VENV_PYTHON%"" -m uvicorn app.main:app --reload"

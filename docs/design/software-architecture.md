@@ -16,11 +16,11 @@ flowchart LR
   API --> Routers[Auth, menu, orders, reservations, settings]
   Routers --> ORM[SQLAlchemy models and sessions]
   ORM --> DB[(SQLite database)]
-  Seed[seed.py] -->|reads| MockData
+  Seed[seed.py] -->|imports starter data once| MockData
   Seed -->|writes hashed users and project data| DB
 ```
 
-services/api.js adapts the mock and real endpoint shapes for the pages. In the real backend, FastAPI routers validate request data and apply authentication, role, ownership, pricing, and status rules. SQLAlchemy maps the validated operations to SQLite. The separate seed.py command loads the project's mock data into SQLite and hashes the demo account passwords. The settings endpoint currently reads settings from server/mock/db.json.
+services/api.js adapts the mock and real endpoint shapes for the pages. In the real backend, FastAPI routers validate request data and apply authentication, role, ownership, pricing, and status rules. SQLAlchemy maps the validated operations to SQLite, including restaurant settings. The separate seed.py command imports starter data into SQLite and hashes the demo account passwords. Runtime API requests do not read the mock JSON file.
 
 ## Technology stack
 | Layer | Technology | Why |

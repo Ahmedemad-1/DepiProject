@@ -33,7 +33,8 @@ Real backend base URL: `http://localhost:8000` (FastAPI). Set `VITE_API_MODE=rea
 | POST | `/auth/register` | Public; creates a customer and returns a token + safe user; 201, 409 duplicate email |
 | POST | `/auth/login` | Public; returns a token + safe user; 401 for invalid credentials |
 | GET | `/categories` | Public; includes optional `description` and `image` |
-| GET | `/settings` | Public; returns the settings object from `server/mock/db.json` |
+| GET | `/settings` | Public; returns settings stored in SQLite |
+| PUT | `/settings` | Admin; replaces settings stored in SQLite |
 | GET | `/menu` | Public; filters: `categoryId`, `isVegetarian`, `q` |
 | GET | `/menu/{id}` | Public; 404 when missing |
 | POST | `/menu` | Admin; creates a dish; 201 |
@@ -76,8 +77,8 @@ Validation errors use FastAPI's JSON `detail`; business-rule errors use a clear 
 - Each `availableSizes` array lists the sizes that dish actually offers; it can contain one or more of `small`, `medium`, and `large`.
 - SQL stores these JSON field names in snake_case columns: `categories.description`, `categories.image`, `menu_items.description_ar`, `menu_items.image_square`, and `menu_items.available_sizes`. `available_sizes` stores a JSON array of size names.
 - **Velora's 13 original dishes were added to `menuItems`** (ids 117-129, in Velora's order) with their original names, descriptions, vegetarian flags and local photo files in `client/public/images/`, plus 7 categories (ids 13-19: Starters, Salads, Pizza, Pasta, Burgers, Main Courses, Drinks). All 82 menu dishes now resolve to local image files under `client/public/images/` (`npm run check:images`). `nameAr` and `descriptionAr` are stored for future Arabic localization.
-- **Currency is now US dollars.** `settings.currency` = "USD". Velora's 13 dishes keep their original dollar prices. The original dishes, their extras and the 4 sample orders were converted from EGP at a flat **50 EGP = $1** (`price / 50`, 2 decimals), so most Egyptian dishes cost under $5 (range $0.20 to $19). Edit any price in `db.json` or with the menu editor. Prices may have cents; unit price is rounded to cents.
-- `settings.restaurantName` is now `"VELORA"`.
+- **Currency is now US dollars.** `settings.currency` = "USD". Velora's 13 dishes keep their original dollar prices. The original dishes, their extras and the 4 sample orders were converted from EGP at a flat **50 EGP = $1** (`price / 50`, 2 decimals), so most Egyptian dishes cost under $5 (range $0.20 to $19). Edit prices in the database or with the menu editor. Prices may have cents; unit price is rounded to cents.
+- `settings.restaurantName` defaults to `"VELORA"` in the database.
 - No field was renamed or removed. The website uses `categoryId`, `basePrice`, `availableSizes`, `extras`, `isVegetarian`, `isAvailable`, `image` of each menu item.
 - The contact form does not use this API: it posts to Web3forms (`sendContactMessage` in `services/api.js`, key from `VITE_WEB3FORMS_KEY`).
 

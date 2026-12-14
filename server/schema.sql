@@ -2,6 +2,11 @@
 
 PRAGMA foreign_keys = ON;
 
+CREATE TABLE restaurant_settings (
+  id   INTEGER PRIMARY KEY CHECK (id = 1),
+  data TEXT NOT NULL
+);
+
 CREATE TABLE users (
   id            INTEGER PRIMARY KEY AUTOINCREMENT,
   name          TEXT    NOT NULL,

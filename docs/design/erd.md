@@ -6,6 +6,7 @@ GitHub renders this diagram automatically. Keep it in sync with `server/schema.s
 erDiagram
   USERS ||--o{ ORDERS : places
   USERS ||--o{ RESERVATIONS : makes
+  RESTAURANT_SETTINGS { int id PK json data }
   CATEGORIES ||--o{ MENU_ITEMS : contains
   MENU_ITEMS ||--o{ MENU_ITEM_EXTRAS : offers
   ORDERS ||--|{ ORDER_ITEMS : includes

@@ -8,6 +8,14 @@ class Base(DeclarativeBase):
     """Shared metadata used by the database setup and seed script."""
 
 
+class RestaurantSettings(Base):
+    __tablename__ = "restaurant_settings"
+    __table_args__ = (CheckConstraint("id = 1", name="ck_restaurant_settings_singleton"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, default=1, autoincrement=False)
+    data: Mapped[str] = mapped_column(Text, nullable=False)
+
+
 class User(Base):
     __tablename__ = "users"
     __table_args__ = (

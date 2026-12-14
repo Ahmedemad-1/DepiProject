@@ -39,7 +39,7 @@ def create_reservation(
         raise HTTPException(status_code=400, detail="Choose today or a future date")
 
     try:
-        opening_hours = load_settings()["openingHours"]
+        opening_hours = load_settings(db)["openingHours"]
         requested_time = time.fromisoformat(payload.time)
         opening = time.fromisoformat(opening_hours["open"])
         closing = time.fromisoformat(opening_hours["close"])

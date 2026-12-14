@@ -39,7 +39,7 @@ def create_order(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
-    settings_data = load_settings()
+    settings_data = load_settings(db)
     local_now = datetime.now(RESTAURANT_TIMEZONE)
     pickup_time = payload.pickupTime
     if pickup_time.tzinfo is None:
