@@ -4,11 +4,11 @@
 
 VELORA brings a restaurant menu, pickup ordering, order tracking, table reservations, and staff administration together in one web application. The React client can use either a local json-server mock API or the project's FastAPI backend with a SQLite database.
 
-> **Project status:** The frontend is deployed at [depi-project-chi.vercel.app](https://depi-project-chi.vercel.app/). The checkout is a demonstration flow; do not enter real payment-card details.
+> **Project status:** The frontend is deployed at [restaurant-velora.vercel.app](https://restaurant-velora.vercel.app/). The checkout is a demonstration flow; do not enter real payment-card details.
 
 ## Live deployment
 
-[Open the VELORA website](https://depi-project-chi.vercel.app/)
+[Open the VELORA website](https://restaurant-velora.vercel.app/)
 
 ## Project overview
 
@@ -139,25 +139,21 @@ The database contains users, categories, menu items, menu extras, orders, order 
 
 ## Project documentation
 
-The `docs/requirements/` folder should be **kept**. It records what the system is meant to do and provides useful evidence of requirements analysis for project review. It contains:
+The repository includes the planning, analysis, design, and presentation materials for the project:
 
-- [Functional requirements](docs/requirements/functional-requirements.md)
-- [Non-functional requirements](docs/requirements/non-functional-requirements.md)
-- [Stakeholder analysis](docs/requirements/stakeholders.md)
-- [User stories and use cases](docs/requirements/user-stories.md)
-
-Other submission materials:
-
+- **Project planning:** [Planning index](docs/planning/README.md), [full project plan](docs/planning/PROJECT_PLAN.docx), [proposal](docs/planning/proposal.md), [team roles](docs/planning/roles.md), [risk assessment](docs/planning/risk-assessment.md), and [KPIs](docs/planning/kpis.md).
+- **Stakeholder analysis:** [Stakeholders](docs/requirements/stakeholders.md).
+- **Database design:** [ERD](docs/design/erd.md), [database schema](docs/design/database-schema.md), and [SQLite DDL](server/schema.sql).
+- **UI/UX design:** [UI guidelines](docs/design/ui-guidelines.md) and [wireframes and screenshots](docs/design/wireframes/README.md).
+- **Presentation:** [Editable PowerPoint](docs/presentation/presentation.pptx), [PDF copy](docs/presentation/presentation.pdf), and [defense guide](docs/presentation/defense-guide.md).
 - [Project documentation PDF](docs/presentation/project-documentation.pdf)
+- [Functional and non-functional requirements](docs/requirements/functional-requirements.md) and [user stories](docs/requirements/user-stories.md)
 - [API contract](docs/api.md)
-- [Design diagrams, UI guidelines, and wireframes](docs/design/)
-- [Presentation PPTX](docs/presentation/presentation.pptx) and [PDF](docs/presentation/presentation.pdf)
 - [DEPI Infogram PNG](docs/presentation/infographic.png) and [editable PPTX](docs/presentation/infographic.pptx)
-- [Defense guide](docs/presentation/defense-guide.md)
 - [Deployment readiness notes](docs/deployment.md)
 - [Deliverables checklist](docs/DELIVERABLES.md)
 
-The project has design documents and wireframes; a Figma URL has not been provided. The frontend is publicly available at [depi-project-chi.vercel.app](https://depi-project-chi.vercel.app/).
+The project has design documents and wireframes; a Figma URL has not been provided. The frontend is publicly available at [restaurant-velora.vercel.app](https://restaurant-velora.vercel.app/).
 
 ## User manual
 
@@ -261,4 +257,4 @@ The current responsibility map is documented in [`docs/planning/roles.md`](docs/
 
 ## License and deployment
 
-No license file is currently recorded in this repository. The public frontend URL is [depi-project-chi.vercel.app](https://depi-project-chi.vercel.app/).
+No license file is currently recorded in this repository. The public frontend URL is [restaurant-velora.vercel.app](https://restaurant-velora.vercel.app/).

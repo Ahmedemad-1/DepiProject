@@ -10,11 +10,11 @@ Status below reflects verified files and checks in this repository as of **14 De
 | Item | File | Owner | Status |
 |---|---|---|---|
 | Project proposal | `docs/planning/proposal.md` | Heba Talaat | done |
-| Project plan (Gantt, milestones) | `docs/planning/project-plan.md` | Heba Talaat | starter |
+| Project plan (Gantt, milestones) | `docs/planning/PROJECT_PLAN.docx` | Heba Talaat | available |
 | Task assignment and roles | `docs/planning/roles.md` | Ahmed Emad | done |
 | Risk assessment | `docs/planning/risk-assessment.md` | Heba Talaat | starter |
 | KPIs | `docs/planning/kpis.md` | Heba Talaat | done |
-| Literature review (instructor feedback, improvements, grading) | `docs/planning/literature-review.md` | Ahmed Emad | Pending instructor feedback and grading criteria; see the file for the outstanding information. |
+| Literature review (instructor feedback, improvements, grading) | Not in repository | Ahmed Emad | Pending instructor feedback and grading criteria. |
 | Stakeholder analysis | `docs/requirements/stakeholders.md` | Heba Talaat | starter |
 | User stories and use cases | `docs/requirements/user-stories.md` | Shorouk | done |
 | Functional requirements | `docs/requirements/functional-requirements.md` | Heba Talaat | starter |
@@ -29,9 +29,9 @@ See the full table in `docs/design/README.md` (minimum: wireframes, ERD, use cas
 | Frontend source code | `client/` (every page and component: see `docs/pages.md`) | Ahmed Taher, Shorouk, Heba Talaat | All pages implemented and verified on `http://localhost:5173` against FastAPI (`T1–T13` all passing, 0 console errors, 0 broken images). `vite build` passes (0 errors); `oxlint` passes (0 errors, 16 warnings). |
 | Backend + database | `server/` | Ahmed Emad | Implemented with FastAPI + SQLAlchemy + SQLite (`7` tables) and `Africa/Cairo` timezone validation. Fixed `.test` demo email login (`AppEmail`). Automated suite passes **46/46 tests** (`pytest` in `server/.venv`). |
 | Dish photos, logo, brand and design system | `client/public/images/`, `client/public/logo.svg`, `client/src/config/brand.js`, `client/src/styles/` | Ahmed Taher | Complete: `npm run check:images` reports **82 of 82 local dish photos found** and all render in `/menu`. |
-| README (install, requirements, configuration, run, API docs link, deployed link) | `README.md` | Ahmed Emad | Updated with declared client dependencies and API mode instructions; no deployment URL exists yet. |
+| README (install, requirements, configuration, run, API docs link, deployed link) | `README.md` | Ahmed Emad | Includes the deployed frontend link and documentation index; backend deployment details remain to be confirmed. |
 | Git workflow | `CONTRIBUTING.md`, pull requests, commit history | everyone | Confirm team branches, reviews, commits, and external GitHub uploads. |
-| Deployment | `docs/deployment.md` | Ahmed Emad | Readiness runbook is written; deployment remains incomplete because hosts, production settings, and live URLs are not selected or recorded. |
+| Deployment | `docs/deployment.md` | Ahmed Emad | Frontend is deployed on Vercel; backend host and production API configuration remain to be confirmed. |
 
 ## 14 Dec 2026 - Final status
 | Item | File | Owner | Current status |
